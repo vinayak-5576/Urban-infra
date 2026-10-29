@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Report, Issue, Category } from '../types';
-import { api } from '../api';
+import { api, getFileUrl } from '../api';
 import {
   CheckCircle2, RotateCcw, AlertTriangle, Clock, Calendar, Check, X,
-  ShieldCheck, ArrowRight, UserCheck, MessageSquare
+  ShieldCheck, ArrowRight, UserCheck, MessageSquare, Image as ImageIcon,
+  ExternalLink, Maximize2
 } from 'lucide-react';
 
 interface CitizenReportsProps {
@@ -23,6 +24,7 @@ export const CitizenReports: React.FC<CitizenReportsProps> = ({
   const [reopenReason, setReopenReason] = useState<string>('');
   const [showReopenModal, setShowReopenModal] = useState<string | null>(null);
   const [feedbackSuccess, setFeedbackSuccess] = useState<string | null>(null);
+  const [previewImage, setPreviewImage] = useState<{ url: string; title: string } | null>(null);
 
   const getIssueForReport = (issueId?: string) => {
     if (!issueId) return null;
@@ -145,6 +147,65 @@ export const CitizenReports: React.FC<CitizenReportsProps> = ({
                     <span style={{ color: '#fbbf24', fontWeight: 700 }}>DEMO DATA</span>
                   )}
                 </div>
+
+                {/* Uploaded Field Evidence Photo */}
+                {report.attachments && report.attachments.length > 0 && (
+                  <div style={{ marginBottom: '16px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>
+                      <ImageIcon size={14} color="#38bdf8" /> Uploaded Field Photo ({report.attachments.length})
+                    </div>
+                    <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                      {report.attachments.map((att) => {
+                        const imgUrl = getFileUrl(att.storage_path);
+                        return (
+                          <div
+                            key={att.id}
+                            style={{
+                              position: 'relative',
+                              borderRadius: '10px',
+                              overflow: 'hidden',
+                              border: '1px solid rgba(255, 255, 255, 0.12)',
+                              background: '#0f172a',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              flexDirection: 'column',
+                              boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+                              transition: 'transform 0.15s ease, border-color 0.15s ease'
+                            }}
+                            onClick={() => setPreviewImage({ url: imgUrl, title: report.description })}
+                            title="Click to view full photo"
+                          >
+                            <img
+                              src={imgUrl}
+                              alt={att.filename || 'Field photo'}
+                              style={{
+                                width: '160px',
+                                height: '110px',
+                                objectFit: 'cover',
+                                display: 'block'
+                              }}
+                            />
+                            <div style={{
+                              padding: '5px 8px',
+                              fontSize: '0.72rem',
+                              color: '#94a3b8',
+                              background: 'rgba(15, 23, 42, 0.95)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: '6px'
+                            }}>
+                              <span style={{ maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                {att.filename}
+                              </span>
+                              <Maximize2 size={12} color="#38bdf8" />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 {/* Visual Lifecycle Stepper */}
                 <div style={{
@@ -279,6 +340,89 @@ export const CitizenReports: React.FC<CitizenReportsProps> = ({
               >
                 Submit Dispute & Reopen
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox / Full Size Photo Modal */}
+      {previewImage && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0, 0, 0, 0.88)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 3000,
+            padding: '24px'
+          }}
+          onClick={() => setPreviewImage(null)}
+        >
+          <div
+            style={{
+              position: 'relative',
+              maxWidth: '90vw',
+              maxHeight: '85vh',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              width: '100%',
+              marginBottom: '10px',
+              color: '#f8fafc'
+            }}>
+              <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#cbd5e1' }}>
+                {previewImage.title}
+              </span>
+              <button
+                className="btn btn-sm btn-secondary"
+                style={{ padding: '4px 10px' }}
+                onClick={() => setPreviewImage(null)}
+              >
+                <X size={16} /> Close
+              </button>
+            </div>
+            <img
+              src={previewImage.url}
+              alt="Full Preview"
+              style={{
+                maxWidth: '100%',
+                maxHeight: '75vh',
+                borderRadius: '12px',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.6)',
+                objectFit: 'contain'
+              }}
+            />
+            <div style={{ marginTop: '12px' }}>
+              <a
+                href={previewImage.url}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  color: '#38bdf8',
+                  fontSize: '0.8rem',
+                  textDecoration: 'none'
+                }}
+              >
+                <ExternalLink size={14} /> Open original in new tab
+              </a>
             </div>
           </div>
         </div>

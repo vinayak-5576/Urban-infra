@@ -35,6 +35,8 @@ services:
       ENVIRONMENT: ${ENVIRONMENT:-development}
     ports:
       - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/backend/uploads
 
   web:
     build:

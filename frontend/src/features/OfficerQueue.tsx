@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Issue, Zone, Category, User } from '../types';
-import { api } from '../api';
+import { api, getFileUrl } from '../api';
 import {
   Shield, Info, ArrowUpRight, CheckCircle2, Play, Check, Clock, Filter,
-  AlertTriangle, RotateCcw, X, Calculator, Eye, Sliders
+  AlertTriangle, RotateCcw, X, Calculator, Eye, Sliders, Image as ImageIcon,
+  ExternalLink, Maximize2
 } from 'lucide-react';
 
 interface OfficerQueueProps {
@@ -39,6 +40,7 @@ export const OfficerQueue: React.FC<OfficerQueueProps> = ({
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [resolveModalIssue, setResolveModalIssue] = useState<Issue | null>(null);
   const [resolutionNote, setResolutionNote] = useState<string>('');
+  const [previewImage, setPreviewImage] = useState<{ url: string; title: string } | null>(null);
 
   const filteredIssues = issues.filter((issue) => {
     if (selectedZone && issue.zone_id !== selectedZone) return false;
@@ -249,6 +251,50 @@ export const OfficerQueue: React.FC<OfficerQueueProps> = ({
                     </span>
                   )}
                 </div>
+
+                {/* Ground Evidence Photos */}
+                {(() => {
+                  const issueAttachments = (issue.reports || []).flatMap((r) => r.attachments || []);
+                  if (issueAttachments.length === 0) return null;
+                  return (
+                    <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                        <ImageIcon size={13} color="#38bdf8" /> Field Photo ({issueAttachments.length}):
+                      </span>
+                      {issueAttachments.slice(0, 3).map((att) => {
+                        const imgUrl = getFileUrl(att.storage_path);
+                        return (
+                          <div
+                            key={att.id}
+                            style={{
+                              position: 'relative',
+                              borderRadius: '6px',
+                              overflow: 'hidden',
+                              border: '1px solid rgba(255, 255, 255, 0.2)',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
+                              transition: 'transform 0.15s ease'
+                            }}
+                            onClick={() => setPreviewImage({ url: imgUrl, title: `${getCategoryName(issue.category_id)} (${getZoneName(issue.zone_id)})` })}
+                            title="Click to view field photo"
+                          >
+                            <img
+                              src={imgUrl}
+                              alt={att.filename || 'Field defect photo'}
+                              style={{ width: '48px', height: '36px', objectFit: 'cover', display: 'block' }}
+                            />
+                          </div>
+                        );
+                      })}
+                      {issueAttachments.length > 3 && (
+                        <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 600 }}>
+                          +{issueAttachments.length - 3} more
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Status Badge & SLA */}
@@ -477,6 +523,89 @@ export const OfficerQueue: React.FC<OfficerQueueProps> = ({
               >
                 Submit Resolution
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox / Full Size Photo Modal */}
+      {previewImage && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0, 0, 0, 0.88)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 3000,
+            padding: '24px'
+          }}
+          onClick={() => setPreviewImage(null)}
+        >
+          <div
+            style={{
+              position: 'relative',
+              maxWidth: '90vw',
+              maxHeight: '85vh',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              width: '100%',
+              marginBottom: '10px',
+              color: '#f8fafc'
+            }}>
+              <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#cbd5e1' }}>
+                {previewImage.title}
+              </span>
+              <button
+                className="btn btn-sm btn-secondary"
+                style={{ padding: '4px 10px' }}
+                onClick={() => setPreviewImage(null)}
+              >
+                <X size={16} /> Close
+              </button>
+            </div>
+            <img
+              src={previewImage.url}
+              alt="Full Preview"
+              style={{
+                maxWidth: '100%',
+                maxHeight: '75vh',
+                borderRadius: '12px',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.6)',
+                objectFit: 'contain'
+              }}
+            />
+            <div style={{ marginTop: '12px' }}>
+              <a
+                href={previewImage.url}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  color: '#38bdf8',
+                  fontSize: '0.8rem',
+                  textDecoration: 'none'
+                }}
+              >
+                <ExternalLink size={14} /> Open original in new tab
+              </a>
             </div>
           </div>
         </div>

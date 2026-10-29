@@ -2,6 +2,16 @@ import { User, Zone, Category, Issue, Report, AnalyticsSummary } from './types';
 
 const API_BASE = 'http://127.0.0.1:8000/api/v1';
 
+export const getFileUrl = (storagePath?: string): string => {
+  if (!storagePath) return '';
+  if (storagePath.startsWith('http://') || storagePath.startsWith('https://')) {
+    return storagePath;
+  }
+  const host = typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : '127.0.0.1';
+  const cleanPath = storagePath.startsWith('/') ? storagePath.slice(1) : storagePath;
+  return `http://${host}:8000/${cleanPath}`;
+};
+
 export const getAuthToken = (): string | null => {
   return localStorage.getItem('urban_token');
 };
