@@ -141,3 +141,55 @@ export interface DemoPersona {
   corporation: string;
   department_id?: string;
 }
+
+export interface BacklogByAgeBand {
+  under_24h: number;
+  '24h_to_72h': number;
+  over_72h: number;
+}
+
+export interface MedianResolveHoursStratified {
+  overall: number | null;
+  low: number | null;
+  medium: number | null;
+  high: number | null;
+}
+
+export interface CityRateAverages {
+  verified_fix_rate: number;
+  reopen_rate: number;
+  sla_compliance: number;
+}
+
+export interface ZoneComparisonItem {
+  zone_id: string;
+  zone_name: string;
+  corporation: string;
+  n_issues: number;
+  n_resolved: number;
+  insufficient_data: boolean;
+  minimum_sample_threshold: number;
+  verified_fix_rate: number;
+  verified_fix_ci: [number, number];
+  verified_fix_funnel: 'above_band' | 'within_band' | 'below_band';
+  reopen_rate: number;
+  reopen_ci: [number, number];
+  reopen_funnel: 'above_band' | 'within_band' | 'below_band';
+  sla_compliance: number;
+  sla_compliance_ci: [number, number];
+  sla_compliance_funnel: 'above_band' | 'within_band' | 'below_band';
+  median_ack_hours: number | null;
+  median_resolve_hours: MedianResolveHoursStratified;
+  mean_rating: number | null;
+  n_ratings: number;
+  feedback_response_rate: number;
+  backlog_by_age_band: BacklogByAgeBand;
+  city_average: CityRateAverages;
+  is_demo: boolean;
+}
+
+export interface ZoneComparisonResponse {
+  city_averages: CityRateAverages;
+  zones: ZoneComparisonItem[];
+}
+

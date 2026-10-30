@@ -1,4 +1,4 @@
-import { User, Zone, Category, Issue, Report, AnalyticsSummary } from './types';
+import { User, Zone, Category, Issue, Report, AnalyticsSummary, ZoneComparisonResponse } from './types';
 
 const API_BASE = 'http://127.0.0.1:8000/api/v1';
 
@@ -216,6 +216,12 @@ export const api = {
   async getDemoPersonas(): Promise<any[]> {
     const res = await fetch(`${API_BASE}/analytics/demo-personas`);
     if (!res.ok) throw new Error('Failed to load personas');
+    return res.json();
+  },
+
+  async getZoneComparison(): Promise<ZoneComparisonResponse> {
+    const res = await fetch(`${API_BASE}/analytics/zone-comparison`);
+    if (!res.ok) throw new Error('Failed to load zone comparison');
     return res.json();
   }
 };

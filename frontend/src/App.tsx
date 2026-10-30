@@ -7,6 +7,7 @@ import { ReportForm } from './features/ReportForm';
 import { CitizenReports } from './features/CitizenReports';
 import { OfficerQueue } from './features/OfficerQueue';
 import { AnalyticsDashboard } from './features/AnalyticsDashboard';
+import { ZoneComparisonView } from './features/ZoneComparisonView';
 import { api, getStoredUser, clearAuth, setAuthToken } from './api';
 import { User, Zone, Category, Issue, Report, AnalyticsSummary, DemoPersona, ZonePerformance } from './types';
 
@@ -157,6 +158,10 @@ export const App: React.FC = () => {
             currentUser={currentUser}
             onSelectZoneHead={handleSelectZoneHeadFromAnalytics}
           />
+        )}
+
+        {activeTab === 'zone_comparison' && (
+          <ZoneComparisonView />
         )}
       </main>
 
