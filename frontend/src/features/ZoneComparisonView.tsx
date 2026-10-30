@@ -459,26 +459,7 @@ export const ZoneComparisonView: React.FC = () => {
         </p>
       </div>
 
-      {/* 1. Mandatory Synthetic / Demo Data Banner */}
-      <div style={{
-        padding: '14px 18px',
-        borderRadius: '12px',
-        background: 'rgba(120, 53, 15, 0.4)',
-        border: '1px solid rgba(245, 158, 11, 0.5)',
-        color: '#fef08a',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px',
-        marginBottom: '16px',
-        fontSize: '0.85rem'
-      }}>
-        <Radio size={18} color="#fde047" className="spin" style={{ animationDuration: '4s', flexShrink: 0 }} />
-        <span>
-          <b>Academic Evaluation Notice:</b> All municipal defect timelines, citizen verification records, and SLA durations displayed on this page are <b>synthetic or demo evaluation scenarios</b>. Boundaries represent approximate study sectors, not official GBA statutory wards.
-        </span>
-      </div>
-
-      {/* 2. Mandatory Comparative Sorting Caveat Banner */}
+      {/* Comparative Sorting Caveat Banner */}
       <div style={{
         padding: '14px 18px',
         borderRadius: '12px',

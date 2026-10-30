@@ -34,12 +34,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 1000, width: '100%' }}>
-      {/* Top Academic & Demo Banner */}
-      <div className="demo-banner" style={{ background: '#78350f', color: '#fef08a', fontWeight: 700, letterSpacing: '0.04em' }}>
-        <Radio size={14} color="#fde047" className="spin" style={{ animationDuration: '4s' }} />
-        <span>DEMO DATA — SYNTHETIC AND PILOT TEST SCENARIOS ONLY. NOT OFFICIAL GBA CIVIC DATA (APPROXIMATE BOUNDARIES).</span>
-      </div>
-
       <nav style={{
         background: 'rgba(7, 10, 18, 0.88)',
         backdropFilter: 'blur(20px)',
