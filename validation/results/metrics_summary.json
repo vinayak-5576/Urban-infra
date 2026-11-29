@@ -1,0 +1,483 @@
+{
+  "timestamp_utc": "2026-11-29T14:26:00.141741+00:00",
+  "coordinate_clumping_nyc_311": {
+    "total_records": 10000,
+    "unique_coordinates": 8097,
+    "clumped_records": 1903,
+    "clumping_percentage": 19.03
+  },
+  "spatial_deduplication": {
+    "total_test_pairs": 750,
+    "planted_positives": 300,
+    "hard_negatives_diff_category": 150,
+    "hard_negatives_time_expired": 150,
+    "hard_negatives_outside_radius": 150,
+    "production_threshold_25m": {
+      "radius_m": 25.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 300,
+      "fp": 0,
+      "tn": 450,
+      "fn": 0
+    },
+    "radius_sweep": {
+      "10m": {
+        "radius_m": 10.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 104,
+        "fp": 0,
+        "tn": 646,
+        "fn": 0
+      },
+      "15m": {
+        "radius_m": 15.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 178,
+        "fp": 0,
+        "tn": 572,
+        "fn": 0
+      },
+      "20m": {
+        "radius_m": 20.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 240,
+        "fp": 0,
+        "tn": 510,
+        "fn": 0
+      },
+      "25m": {
+        "radius_m": 25.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "tn": 450,
+        "fn": 0
+      },
+      "35m": {
+        "radius_m": 35.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "tn": 450,
+        "fn": 0
+      },
+      "50m": {
+        "radius_m": 50.0,
+        "precision": 0.7576,
+        "recall": 1.0,
+        "f1": 0.8621,
+        "tp": 300,
+        "fp": 96,
+        "tn": 354,
+        "fn": 0
+      }
+    },
+    "label": "logic checks on planted data"
+  },
+  "bbmp_ward_analytics": {
+    "dataset_source": "volunteer-compiled dataset of BBMP grievances (Vonter/bbmp-citizen-grievances)",
+    "total_records_loaded": 207016,
+    "censored_records_last_60_days": 37323,
+    "evaluated_records": 169693,
+    "rating_coverage_records": 8947,
+    "rating_coverage_pct": 4.32,
+    "total_distinct_wards": 198,
+    "wards_flagged_insufficient_data": 0,
+    "citywide_closure_rate_pct": 92.34,
+    "citywide_reopen_rate_pct": 0.22,
+    "top_categories": [
+      [
+        "Electrical",
+        59842
+      ],
+      [
+        "Solid Waste (Garbage) Related",
+        47539
+      ],
+      [
+        "Road Maintenance(Engg)",
+        20299
+      ],
+      [
+        "Health Dept",
+        14016
+      ],
+      [
+        "Forest",
+        10471
+      ],
+      [
+        "veterinary",
+        3891
+      ],
+      [
+        "Road Infrastructure",
+        3885
+      ],
+      [
+        "Others",
+        2013
+      ],
+      [
+        "Town Planning",
+        1516
+      ],
+      [
+        "Storm  Water Drain(SWD)",
+        1507
+      ]
+    ],
+    "sample_ward_analytics": [
+      {
+        "ward_name": "Jnanabharathi Ward",
+        "n_grievances": 4033,
+        "insufficient_data": false,
+        "closure_rate_pct": 86.5,
+        "closure_wilson_ci_95": [
+          85.4,
+          87.6
+        ],
+        "closure_funnel_limits": [
+          91.5,
+          93.2
+        ],
+        "closure_funnel_flag": "below_band",
+        "reopen_rate_pct": 0.4,
+        "reopen_wilson_ci_95": [
+          0.2,
+          0.6
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 134,
+        "mean_rating": 3.05
+      },
+      {
+        "ward_name": "Horamavu",
+        "n_grievances": 3618,
+        "insufficient_data": false,
+        "closure_rate_pct": 92.3,
+        "closure_wilson_ci_95": [
+          91.4,
+          93.1
+        ],
+        "closure_funnel_limits": [
+          91.5,
+          93.2
+        ],
+        "closure_funnel_flag": "within_band",
+        "reopen_rate_pct": 0.2,
+        "reopen_wilson_ci_95": [
+          0.1,
+          0.5
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 172,
+        "mean_rating": 3.07
+      },
+      {
+        "ward_name": "Rajarajeshwari Nagar",
+        "n_grievances": 3206,
+        "insufficient_data": false,
+        "closure_rate_pct": 84.7,
+        "closure_wilson_ci_95": [
+          83.4,
+          85.9
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "below_band",
+        "reopen_rate_pct": 0.7,
+        "reopen_wilson_ci_95": [
+          0.5,
+          1.1
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "above_band",
+        "ratings_count": 186,
+        "mean_rating": 2.92
+      },
+      {
+        "ward_name": "Jakkur",
+        "n_grievances": 3176,
+        "insufficient_data": false,
+        "closure_rate_pct": 92.3,
+        "closure_wilson_ci_95": [
+          91.4,
+          93.2
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "within_band",
+        "reopen_rate_pct": 0.3,
+        "reopen_wilson_ci_95": [
+          0.1,
+          0.5
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 129,
+        "mean_rating": 3.32
+      },
+      {
+        "ward_name": "Hemmigepura",
+        "n_grievances": 3159,
+        "insufficient_data": false,
+        "closure_rate_pct": 91.6,
+        "closure_wilson_ci_95": [
+          90.6,
+          92.5
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "within_band",
+        "reopen_rate_pct": 0.0,
+        "reopen_wilson_ci_95": [
+          0.0,
+          0.2
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "below_band",
+        "ratings_count": 103,
+        "mean_rating": 3.35
+      },
+      {
+        "ward_name": "Begur",
+        "n_grievances": 3113,
+        "insufficient_data": false,
+        "closure_rate_pct": 90.6,
+        "closure_wilson_ci_95": [
+          89.5,
+          91.6
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "below_band",
+        "reopen_rate_pct": 0.1,
+        "reopen_wilson_ci_95": [
+          0.0,
+          0.3
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 206,
+        "mean_rating": 3.05
+      },
+      {
+        "ward_name": "Bellandur",
+        "n_grievances": 3052,
+        "insufficient_data": false,
+        "closure_rate_pct": 91.5,
+        "closure_wilson_ci_95": [
+          90.5,
+          92.5
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "within_band",
+        "reopen_rate_pct": 0.3,
+        "reopen_wilson_ci_95": [
+          0.2,
+          0.6
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 164,
+        "mean_rating": 3.05
+      },
+      {
+        "ward_name": "Thanisandra",
+        "n_grievances": 3037,
+        "insufficient_data": false,
+        "closure_rate_pct": 93.5,
+        "closure_wilson_ci_95": [
+          92.6,
+          94.3
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "above_band",
+        "reopen_rate_pct": 0.2,
+        "reopen_wilson_ci_95": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_limits": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 166,
+        "mean_rating": 3.05
+      },
+      {
+        "ward_name": "Doddanekkundi",
+        "n_grievances": 2872,
+        "insufficient_data": false,
+        "closure_rate_pct": 96.4,
+        "closure_wilson_ci_95": [
+          95.7,
+          97.0
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "above_band",
+        "reopen_rate_pct": 0.2,
+        "reopen_wilson_ci_95": [
+          0.1,
+          0.4
+        ],
+        "reopen_funnel_limits": [
+          0.0,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 100,
+        "mean_rating": 2.94
+      },
+      {
+        "ward_name": "Ullalu",
+        "n_grievances": 2818,
+        "insufficient_data": false,
+        "closure_rate_pct": 95.4,
+        "closure_wilson_ci_95": [
+          94.5,
+          96.1
+        ],
+        "closure_funnel_limits": [
+          91.4,
+          93.3
+        ],
+        "closure_funnel_flag": "above_band",
+        "reopen_rate_pct": 0.1,
+        "reopen_wilson_ci_95": [
+          0.0,
+          0.3
+        ],
+        "reopen_funnel_limits": [
+          0.0,
+          0.4
+        ],
+        "reopen_funnel_flag": "within_band",
+        "ratings_count": 96,
+        "mean_rating": 3.43
+      }
+    ],
+    "methodological_caveats": [
+      "Right-censoring handled: records filed in the final 60 days (Nov-Dec 2024) excluded from resolution metrics.",
+      "ReOpen is a static snapshot status code in Sahaaya, representing a strict undercount of actual recurrences.",
+      "'Closed' status reflects administrative closure by municipal staff, not verified ground repair.",
+      "Citizen rating coverage is sparse at 4.3% across the dataset."
+    ]
+  },
+  "priority_scoring": {
+    "dataset": "NYC 311 public infrastructure complaints sample",
+    "fixed_calendar_snapshot_time": "2026-11-15T00:00:00",
+    "sample_size_n": 7897,
+    "spearman_rank_correlation": 0.4178,
+    "precision_at_top_10pct_faster_than_median": 0.7579,
+    "median_resolution_duration_hours": 130.22,
+    "mean_priority_score": 50.9,
+    "methodological_caveats": [
+      "Evaluated at a fixed snapshot time (2026-11-15T00:00:00); age varies based on filing date.",
+      "Severity S mapped from category hazard weight; Exposure E held constant at neutral 0.50.",
+      "Corroboration C computed from real spatial clustering of concurrent nearby reports (< 25m).",
+      "This metric measures agreement with historical municipal agency resolution speed, not objective defect correctness.",
+      "BBMP Sahaaya cannot be evaluated for priority correlation due to complete absence of closure timestamps in the public export."
+    ]
+  },
+  "classifier_secondary": {
+    "dataset": "NYC 311 free-text descriptors sample (secondary benchmark)",
+    "total_test_samples": 6075,
+    "abstention_count": 573,
+    "abstention_rate_pct": 9.43,
+    "macro_f1": 0.9057,
+    "per_class_metrics": {
+      "cat-pothole": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1454
+      },
+      "cat-garbage": {
+        "precision": 0.617,
+        "recall": 1.0,
+        "f1": 0.7632,
+        "support": 58
+      },
+      "cat-drainage": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "cat-streetlight": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2087
+      },
+      "cat-footpath": {
+        "precision": 1.0,
+        "recall": 0.754,
+        "f1": 0.8598,
+        "support": 2476
+      },
+      "cat-excavation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "circularity_caveat": "Circular/Self-referential caveat: In 311 datasets, complaint descriptors frequently contain the explicit category keyword (e.g., 'Pothole in street', 'Street light out'), which inflates lexical keyword matching scores. This evaluation is presented strictly as a secondary reference. Primary zero-shot validation requires human-annotated field complaints via validation/data/classifier_hand_labelled_template.csv."
+  }
+}

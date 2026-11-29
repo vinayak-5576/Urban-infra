@@ -1,0 +1,10 @@
+# Ignore all raw data and downloaded datasets
+data/*
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/classifier_hand_labelled_template.csv
+
+# Ignore generated validation plots
+results/*.png
