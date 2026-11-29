@@ -1,0 +1,70 @@
+{
+  "corridor_name": "Whitefield ITPL Corridor",
+  "bbox": [
+    12.982,
+    77.725,
+    13.002,
+    77.76
+  ],
+  "osm_cache_file": "simulation/traffic/networks/osm/whitefield_corridor.osm.xml",
+  "net_file": "simulation/traffic/networks/whitefield_corridor.net.xml",
+  "network_statistics": {
+    "total_road_edges": 1593,
+    "internal_junction_edges": 0,
+    "total_junctions": 708,
+    "total_lane_kilometers": 149.67,
+    "traffic_lights_osm_tagged": 6,
+    "traffic_lights_guessed_topology": 0,
+    "total_potential_traffic_lights": 6
+  },
+  "connectivity": {
+    "total_sccs": 27,
+    "largest_scc_edge_count": 1459,
+    "largest_scc_share_pct": 91.6
+  },
+  "landmarks": [
+    {
+      "name": "Hope Farm Junction",
+      "target_lat": 12.9839,
+      "target_lon": 77.7517,
+      "is_inside_bbox": true,
+      "inside_lat": true,
+      "inside_lon": true,
+      "nearest_network_edge_id": "1196267096",
+      "nearest_edge_name": "Unnamed",
+      "distance_to_nearest_edge_meters": 6.0,
+      "role": "Eastern corridor terminal & metro interchange",
+      "in_largest_scc": true
+    },
+    {
+      "name": "International Tech Park Bangalore (ITPL)",
+      "target_lat": 12.986,
+      "target_lon": 77.738,
+      "is_inside_bbox": true,
+      "inside_lat": true,
+      "inside_lon": true,
+      "nearest_network_edge_id": "1084458390#0",
+      "nearest_edge_name": "Unnamed",
+      "distance_to_nearest_edge_meters": 154.5,
+      "role": "Major demand attractor / tech park gate",
+      "in_largest_scc": true
+    },
+    {
+      "name": "Hoodi Junction / Railway Flyover",
+      "target_lat": 12.9915,
+      "target_lon": 77.716,
+      "is_inside_bbox": false,
+      "inside_lat": true,
+      "inside_lon": false,
+      "nearest_network_edge_id": "1084450326#1",
+      "nearest_edge_name": "Unnamed",
+      "distance_to_nearest_edge_meters": 757.4,
+      "role": "Western corridor gateway & bottleneck",
+      "in_largest_scc": false
+    }
+  ],
+  "edge_count_sanity_notes": [
+    "Edge count (1593) is high because OSM models dual-carriageway divided arterials (e.g. ITPL Main Road) as separate directional one-way edges with distinct turning slip lanes at every junction."
+  ],
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+}

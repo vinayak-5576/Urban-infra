@@ -5,3 +5,4 @@ sumo-data==1.28.0
 sumolib==1.28.0
 traci==1.28.0
 PyYAML==6.0.4
+pyproj==3.8.0

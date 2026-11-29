@@ -1,0 +1,61 @@
+# CivicIntel Traffic Scenario Simulator: Stage S2 Config
+version: "1.0"
+
+metadata:
+  corridor_name: "Whitefield ITPL Corridor"
+  pilot_zone: "Mahadevapura / Whitefield"
+  description: "ITPL Main Road connecting Hope Farm Junction towards Hoodi"
+  label: "simulated"
+  data_attribution: "OpenStreetMap contributors (ODbL 1.0 license, https://www.openstreetmap.org/copyright)"
+
+engine:
+  name: "sumo"
+  version: "1.28.0"
+  binary: "sumo"
+
+study_area:
+  # OpenStreetMap Bounding Box: [min_lat, min_lon, max_lat, max_lon]
+  # Note: Must remain fixed unless explicitly approved for expansion.
+  bbox: [12.9820, 77.7250, 13.0020, 77.7600]
+  corridor_axis: "East-West (Hope Farm <-> ITPL <-> Hoodi)"
+  intended_landmarks:
+    - name: "Hope Farm Junction"
+      expected_coords: [12.9839, 77.7517]
+    - name: "International Tech Park Bangalore (ITPL)"
+      expected_coords: [12.9860, 77.7380]
+    - name: "Hoodi Junction / Railway Flyover"
+      expected_coords: [12.9915, 77.7160]
+
+network:
+  osm_cache_path: "simulation/traffic/networks/osm/whitefield_corridor.osm.xml"
+  net_output_path: "simulation/traffic/networks/whitefield_corridor.net.xml"
+  metadata_output_path: "simulation/traffic/networks/network_stats.json"
+  filter_options:
+    keep_vehicle_roads_only: true
+    exclude_footways: true
+    exclude_cycleways: true
+    exclude_service_roads: true
+    remove_isolated_edges: true
+
+assumptions:
+  # Explicitly documented baseline simulation assumptions (not real-time sensor feeds)
+  vehicle_mix:
+    passenger_car: 0.55
+    two_wheeler: 0.30
+    auto_rickshaw: 0.10
+    bus: 0.05
+  time_of_day_profile:
+    type: "morning_peak"
+    peak_start_second: 1800
+    peak_end_second: 5400
+    peak_factor: 1.65
+    trough_factor: 0.60
+  signal_timings: "OSM-tagged when present; default 90s fixed-time cycle where unconfigured"
+  sublane_model:
+    enabled: true
+    lateral_resolution_meters: 0.8  # Permits realistic motorcycle sublane filtering
+
+outputs:
+  results_dir: "simulation/traffic/results"
+  save_trip_info: true
+  save_junction_queues: true

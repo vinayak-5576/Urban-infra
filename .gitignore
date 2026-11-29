@@ -63,3 +63,11 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Validation & Simulation raw data (reproducible via download scripts)
+validation/data/raw/
+simulation/traffic/networks/osm/
+simulation/traffic/data/raw/
+*.osm.xml
+*.osm
+*.net.xml
