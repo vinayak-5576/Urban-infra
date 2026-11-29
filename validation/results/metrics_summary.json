@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-29T14:26:00.141741+00:00",
+  "timestamp_utc": "2026-11-29T14:32:42.197870+00:00",
   "coordinate_clumping_nyc_311": {
     "total_records": 10000,
     "unique_coordinates": 8097,
@@ -87,7 +87,7 @@
     "label": "logic checks on planted data"
   },
   "bbmp_ward_analytics": {
-    "dataset_source": "volunteer-compiled dataset of BBMP grievances (Vonter/bbmp-citizen-grievances)",
+    "dataset_source": "volunteer-compiled dataset of BBMP Sahaaya 2.0 grievances (Vonter/bbmp-citizen-grievances)",
     "total_records_loaded": 207016,
     "censored_records_last_60_days": 37323,
     "evaluated_records": 169693,
@@ -97,6 +97,28 @@
     "wards_flagged_insufficient_data": 0,
     "citywide_closure_rate_pct": 92.34,
     "citywide_reopen_rate_pct": 0.22,
+    "funnel_distribution": {
+      "closure_rate_funnel_counts": {
+        "above_band": 69,
+        "within_band": 84,
+        "below_band": 45
+      },
+      "reopen_rate_funnel_counts": {
+        "above_band": 12,
+        "within_band": 185,
+        "below_band": 1
+      },
+      "lowest_10pct_by_raw_closure_rate": {
+        "sample_count": 19,
+        "statistically_within_band": 0,
+        "statistically_below_band": 19
+      },
+      "lowest_10pct_by_raw_reopen_rate": {
+        "sample_count": 19,
+        "statistically_within_band": 18,
+        "statistically_below_band": 1
+      }
+    },
     "top_categories": [
       [
         "Electrical",
@@ -139,295 +161,83 @@
         1507
       ]
     ],
-    "sample_ward_analytics": [
-      {
-        "ward_name": "Jnanabharathi Ward",
-        "n_grievances": 4033,
-        "insufficient_data": false,
-        "closure_rate_pct": 86.5,
-        "closure_wilson_ci_95": [
-          85.4,
-          87.6
-        ],
-        "closure_funnel_limits": [
-          91.5,
-          93.2
-        ],
-        "closure_funnel_flag": "below_band",
-        "reopen_rate_pct": 0.4,
-        "reopen_wilson_ci_95": [
-          0.2,
-          0.6
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 134,
-        "mean_rating": 3.05
-      },
-      {
-        "ward_name": "Horamavu",
-        "n_grievances": 3618,
-        "insufficient_data": false,
-        "closure_rate_pct": 92.3,
-        "closure_wilson_ci_95": [
-          91.4,
-          93.1
-        ],
-        "closure_funnel_limits": [
-          91.5,
-          93.2
-        ],
-        "closure_funnel_flag": "within_band",
-        "reopen_rate_pct": 0.2,
-        "reopen_wilson_ci_95": [
-          0.1,
-          0.5
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 172,
-        "mean_rating": 3.07
-      },
-      {
-        "ward_name": "Rajarajeshwari Nagar",
-        "n_grievances": 3206,
-        "insufficient_data": false,
-        "closure_rate_pct": 84.7,
-        "closure_wilson_ci_95": [
-          83.4,
-          85.9
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "below_band",
-        "reopen_rate_pct": 0.7,
-        "reopen_wilson_ci_95": [
-          0.5,
-          1.1
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "above_band",
-        "ratings_count": 186,
-        "mean_rating": 2.92
-      },
-      {
-        "ward_name": "Jakkur",
-        "n_grievances": 3176,
-        "insufficient_data": false,
-        "closure_rate_pct": 92.3,
-        "closure_wilson_ci_95": [
-          91.4,
-          93.2
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "within_band",
-        "reopen_rate_pct": 0.3,
-        "reopen_wilson_ci_95": [
-          0.1,
-          0.5
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 129,
-        "mean_rating": 3.32
-      },
-      {
-        "ward_name": "Hemmigepura",
-        "n_grievances": 3159,
-        "insufficient_data": false,
-        "closure_rate_pct": 91.6,
-        "closure_wilson_ci_95": [
-          90.6,
-          92.5
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "within_band",
-        "reopen_rate_pct": 0.0,
-        "reopen_wilson_ci_95": [
-          0.0,
-          0.2
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "below_band",
-        "ratings_count": 103,
-        "mean_rating": 3.35
-      },
-      {
-        "ward_name": "Begur",
-        "n_grievances": 3113,
-        "insufficient_data": false,
-        "closure_rate_pct": 90.6,
-        "closure_wilson_ci_95": [
-          89.5,
-          91.6
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "below_band",
-        "reopen_rate_pct": 0.1,
-        "reopen_wilson_ci_95": [
-          0.0,
-          0.3
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 206,
-        "mean_rating": 3.05
-      },
-      {
-        "ward_name": "Bellandur",
-        "n_grievances": 3052,
-        "insufficient_data": false,
-        "closure_rate_pct": 91.5,
-        "closure_wilson_ci_95": [
-          90.5,
-          92.5
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "within_band",
-        "reopen_rate_pct": 0.3,
-        "reopen_wilson_ci_95": [
-          0.2,
-          0.6
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 164,
-        "mean_rating": 3.05
-      },
-      {
-        "ward_name": "Thanisandra",
-        "n_grievances": 3037,
-        "insufficient_data": false,
-        "closure_rate_pct": 93.5,
-        "closure_wilson_ci_95": [
-          92.6,
-          94.3
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "above_band",
-        "reopen_rate_pct": 0.2,
-        "reopen_wilson_ci_95": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_limits": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 166,
-        "mean_rating": 3.05
-      },
-      {
-        "ward_name": "Doddanekkundi",
-        "n_grievances": 2872,
-        "insufficient_data": false,
-        "closure_rate_pct": 96.4,
-        "closure_wilson_ci_95": [
-          95.7,
-          97.0
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "above_band",
-        "reopen_rate_pct": 0.2,
-        "reopen_wilson_ci_95": [
-          0.1,
-          0.4
-        ],
-        "reopen_funnel_limits": [
-          0.0,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 100,
-        "mean_rating": 2.94
-      },
-      {
-        "ward_name": "Ullalu",
-        "n_grievances": 2818,
-        "insufficient_data": false,
-        "closure_rate_pct": 95.4,
-        "closure_wilson_ci_95": [
-          94.5,
-          96.1
-        ],
-        "closure_funnel_limits": [
-          91.4,
-          93.3
-        ],
-        "closure_funnel_flag": "above_band",
-        "reopen_rate_pct": 0.1,
-        "reopen_wilson_ci_95": [
-          0.0,
-          0.3
-        ],
-        "reopen_funnel_limits": [
-          0.0,
-          0.4
-        ],
-        "reopen_funnel_flag": "within_band",
-        "ratings_count": 96,
-        "mean_rating": 3.43
-      }
-    ],
     "methodological_caveats": [
       "Right-censoring handled: records filed in the final 60 days (Nov-Dec 2024) excluded from resolution metrics.",
-      "ReOpen is a static snapshot status code in Sahaaya, representing a strict undercount of actual recurrences.",
+      "ReOpen is an instantaneous snapshot status code in Sahaaya, representing a strict undercount of actual recurrences.",
       "'Closed' status reflects administrative closure by municipal staff, not verified ground repair.",
-      "Citizen rating coverage is sparse at 4.3% across the dataset."
+      "Citizen rating coverage is sparse at 4.3% across the dataset.",
+      "No ward rankings or officer leaderboards are computed, in adherence to docs/AGENT_RULES.md."
     ]
   },
   "priority_scoring": {
     "dataset": "NYC 311 public infrastructure complaints sample",
-    "fixed_calendar_snapshot_time": "2026-11-15T00:00:00",
-    "sample_size_n": 7897,
-    "spearman_rank_correlation": 0.4178,
-    "precision_at_top_10pct_faster_than_median": 0.7579,
-    "median_resolution_duration_hours": 130.22,
-    "mean_priority_score": 50.9,
+    "sample_selection_metadata": {
+      "source": "NYC Open Data Socrata API (endpoint: erm2-nwe9)",
+      "query_filter": "complaint_type in ('Pothole', 'Street Condition', 'Street Light Condition', 'Sewer', 'Sidewalk Condition', 'Dirty Conditions') and latitude is not null and closed_date is not null",
+      "sort_order": "created_date DESC",
+      "limit": 10000,
+      "sample_date_range": "2026-10-20T13:25:00 to 2026-11-27T16:33:42"
+    },
+    "snapshot_evaluation_metadata": {
+      "fixed_calendar_snapshot_time": "2026-11-15T00:00:00",
+      "total_tickets_created_before_snapshot": 7897,
+      "tickets_already_closed_before_snapshot": 6341,
+      "tickets_active_in_flight_at_snapshot": 1556,
+      "unresolved_tickets_censoring_handling": "Tickets created before the snapshot date that were closed before the snapshot date (N=6,341) represent completed prior cases. Tickets actively in-flight at the snapshot date (N=1,556) were pending in the queue at T_snapshot and their eventual closure duration (T_closed - T_created) measures downstream resolution time. Tickets with null closed_date were completely unresolved at data export time and are excluded (right-censored on resolution time)."
+    },
+    "ablations_overall_cohort_n7897": {
+      "full_priority_formula": {
+        "spearman_rank_correlation": 0.4178,
+        "precision_at_top_10pct": 0.7579,
+        "description": "Full CivicIntel multi-factor formula: S=0.30, E=0.20, C=0.20, R=0.15, A=0.15 with E=0.50"
+      },
+      "category_only_score": {
+        "spearman_rank_correlation": 0.4792,
+        "precision_at_top_10pct": 1.0,
+        "description": "Category hazard severity S alone (S * 100)"
+      },
+      "age_only_score_fifo": {
+        "spearman_rank_correlation": 0.039,
+        "precision_at_top_10pct": 1.0,
+        "description": "Ticket age vs SLA deadline alone (A * 100)"
+      }
+    },
+    "ablations_active_in_flight_queue_n1556": {
+      "full_priority_formula": {
+        "spearman_rank_correlation": 0.3758,
+        "precision_at_top_10pct": 0.6645
+      },
+      "category_only_score": {
+        "spearman_rank_correlation": 0.6275,
+        "precision_at_top_10pct": 1.0
+      },
+      "age_only_score_fifo": {
+        "spearman_rank_correlation": 0.8439,
+        "precision_at_top_10pct": 1.0
+      }
+    },
+    "within_category_correlations": {
+      "Street Condition": {
+        "sample_size": 3680,
+        "spearman_rank_correlation": 0.0761,
+        "precision_at_top_10pct": 0.5652,
+        "median_duration_hours": 49.2
+      },
+      "Street Light Condition": {
+        "sample_size": 2252,
+        "spearman_rank_correlation": 0.2226,
+        "precision_at_top_10pct": 0.7644,
+        "median_duration_hours": 239.3
+      },
+      "Sidewalk Condition": {
+        "sample_size": 1965,
+        "spearman_rank_correlation": 0.0502,
+        "precision_at_top_10pct": 0.5714,
+        "median_duration_hours": 146.0
+      }
+    },
     "methodological_caveats": [
-      "Evaluated at a fixed snapshot time (2026-11-15T00:00:00); age varies based on filing date.",
+      "Evaluated at a fixed calendar snapshot time (2026-11-15T00:00:00); age varies based on filing date.",
       "Severity S mapped from category hazard weight; Exposure E held constant at neutral 0.50.",
       "Corroboration C computed from real spatial clustering of concurrent nearby reports (< 25m).",
       "This metric measures agreement with historical municipal agency resolution speed, not objective defect correctness.",
