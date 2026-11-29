@@ -1,0 +1,7 @@
+# CivicIntel Stage S2 Simulation Requirements
+# Pinned from pip freeze on Windows x86_64
+eclipse-sumo==1.28.0
+sumo-data==1.28.0
+sumolib==1.28.0
+traci==1.28.0
+PyYAML==6.0.4
