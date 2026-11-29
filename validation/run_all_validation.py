@@ -58,7 +58,7 @@ def run_all():
     ab = priority_results["ablations"]
     ch = priority_results["cohort_filtering"]
     print(f"  Cohort still open at +24h: {ch['scored_cohort_still_open_at_24h']} (censored share: {ch['censoring_share_pct']}%)")
-    print(f"  Harrell's C-index (censoring-aware): {ch['harrells_concordance_index']}")
+    print(f"  Harrell's C-index: Full Priority={ch.get('harrells_concordance_index_full_priority', ch['harrells_concordance_index'])} | Category-Only={ch.get('harrells_concordance_index_category_only', 'N/A')}")
     print(f"  Full Priority: Spearman={ab['full_priority_formula']['spearman_rank_correlation']} | Prec@10%={ab['full_priority_formula']['precision_at_top_10pct']}")
     print(f"  Category-Only: Spearman={ab['category_only_score']['spearman_rank_correlation']} | Prec@10%={ab['category_only_score']['precision_at_top_10pct']}")
     print(f"  Age-Only FIFO: Spearman={ab['age_only_score_fifo']['spearman_rank_correlation']} | Prec@10%={ab['age_only_score_fifo']['precision_at_top_10pct']}")
@@ -190,15 +190,29 @@ Evaluated on $N = 750$ paired test cases combining planted duplicates ($0 - 24.9
 | **ReOpen Rate (%)** | {bbmp["citywide_reopen_rate_pct"]}% | Standard Binomial | {f_dist["standard_binomial_reopen"]["above_band"]} | {f_dist["standard_binomial_reopen"]["within_band"]} | {f_dist["standard_binomial_reopen"]["below_band"]} | {bbmp["total_distinct_wards"]} | 1.00 |
 | **ReOpen Rate (%)** | {bbmp["citywide_reopen_rate_pct"]}% | **Overdispersion-Adjusted** | **{f_dist["overdispersion_adjusted_reopen"]["counts"]["above_band"]}** | **{f_dist["overdispersion_adjusted_reopen"]["counts"]["within_band"]}** | **{f_dist["overdispersion_adjusted_reopen"]["counts"]["below_band"]}** | {bbmp["total_distinct_wards"]} | **{f_dist["overdispersion_adjusted_reopen"]["phi_dispersion_factor"]}** |
 
+### Stratified Closure-Rate Funnel by Major Category Group
+*Testing whether wide dispersion (\\phi = {f_dist["overdispersion_adjusted_closure"]["phi_dispersion_factor"]}) reflects heterogeneous complaint mix across wards:*
+
+| Complaint Category | Total Complaints | Citywide Baseline | Wards ($n \\ge 20$) | Wards ($n < 20$) | Overdispersion $\\phi$ | Adjusted Above | Adjusted Within | Adjusted Below |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+"""
+    strat_data = f_dist.get("stratified_closure_funnels", {})
+    for cat_name, c_res in strat_data.items():
+        adj = c_res["overdispersion_adjusted_counts"]
+        md_content += f"| **{cat_name}** | {c_res['total_complaints']} | {c_res['citywide_closure_rate_pct']}% | {c_res['eligible_wards_n_ge_20']} | {c_res['wards_with_n_lt_20']} | **{c_res['phi_dispersion_factor']}** | {adj['above_band']} | **{adj['within_band']}** | {adj['below_band']} |\n"
+
+    md_content += f"""
 ### Statistical Analysis of Lowest 10% by Raw Point Rates
 - **Lowest 10% by Raw Closure Rate ($N = {f_dist["lowest_10pct_by_raw_closure_rate"]["sample_count"]}$ wards):**
   - Statistically Within Band (Standard): `{f_dist["lowest_10pct_by_raw_closure_rate"]["statistically_within_band"]}` wards
   - Statistically Lower than City Rate (Standard): `{f_dist["lowest_10pct_by_raw_closure_rate"]["statistically_lower_than_city_rate"]}` wards
-  - *With Overdispersion Adjustment:* Under the adjusted funnel (\\phi = {f_dist["overdispersion_adjusted_closure"]["phi_dispersion_factor"]}), only **{f_dist["overdispersion_adjusted_closure"]["counts"]["below_band"]} wards total** are statistically lower than the city rate, preventing false alarm penalization of normal institutional variance.
+  - *With Overdispersion Adjustment:* Under the adjusted funnel (\\phi = {f_dist["overdispersion_adjusted_closure"]["phi_dispersion_factor"]}), only **{f_dist["overdispersion_adjusted_closure"]["counts"]["below_band"]} wards total** are statistically lower than the city rate, accounting for variation wider than binomial (which may reflect real ward differences or complaint mix rather than true underperformance).
 - **Lowest 10% by Raw ReOpen Rate ($N = {f_dist["lowest_10pct_by_raw_reopen_rate"]["sample_count"]}$ wards, raw rate = 0.0%):**
-  - Statistically Within Band: **`{f_dist["lowest_10pct_by_raw_reopen_rate"]["statistically_within_band"]}` of {f_dist["lowest_10pct_by_raw_reopen_rate"]["sample_count"]} wards (100%)**
-  - Statistically Lower than City Rate: `0` wards
-- *Key Takeaway:* In moderate sample sizes with a low citywide recurrence baseline ({bbmp["citywide_reopen_rate_pct"]}%), observing 0 reopens is statistically expected and falls inside the binomial control band. Naively ranking these wards as "top zero-defect performers" is statistically deceptive; the funnel plot correctly identifies that they are statistically `within_band`.
+  - **Sample Size Reconciliation ($n \\ge 20$):** All `{bbmp["total_distinct_wards"]}` distinct wards in the BBMP 2024 uncensored dataset meet the minimum threshold ($n \\ge 20$), with **`0` wards flagged as insufficient data** (`wards_flagged_insufficient_data = 0`).
+  - Statistically Within Band (Standard Binomial): **`{f_dist["lowest_10pct_by_raw_reopen_rate"]["statistically_within_band"]}` of {f_dist["lowest_10pct_by_raw_reopen_rate"]["sample_count"]} wards (94.7%)**. The 1 remaining ward had an exceptionally large volume of complaints ($n > 1,500$) with 0 reopens, which caused its upper binomial control limit to fall below the citywide baseline ($0.22\\%$), flagging it below band.
+  - Statistically Lower than City Rate (Standard Binomial): `1` ward
+  - *With Overdispersion Adjustment (\\phi = {f_dist["overdispersion_adjusted_reopen"]["phi_dispersion_factor"]}):* **All {f_dist["lowest_10pct_by_raw_reopen_rate"]["sample_count"]} wards (100%)** of the lowest 10% are statistically `within_band` (0 below band citywide).
+- *Key Takeaway:* In moderate sample sizes with a low citywide recurrence baseline ({bbmp["citywide_reopen_rate_pct"]}%), observing 0 reopens is statistically expected and falls inside the control band. Naively ranking these wards as "top zero-defect performers" is statistically deceptive; the funnel plot correctly identifies that they are statistically `within_band`.
 
 ---
 
@@ -210,17 +224,20 @@ Evaluated on $N = 750$ paired test cases combining planted duplicates ($0 - 24.9
 - **Scored Cohort:** $N = {ch["scored_cohort_still_open_at_24h"]}$ tickets still open at $\\text{{created\\_at}} + 24\\text{{ hours}}$.
   - Resolved Tickets in Cohort: $N = {ch["resolved_tickets_in_cohort"]}$
   - Right-Censored (Unresolved at Export): $N = {ch["unresolved_tickets_censored"]}$ (**{ch["censoring_share_pct"]}%**)
-  - **Harrell's Concordance Index (Censoring-Aware):** `{ch["harrells_concordance_index"]}`
+  - **Harrell's Concordance Index (Censoring-Aware, Full Priority):** `{ch.get("harrells_concordance_index_full_priority", ch.get("harrells_concordance_index"))}`
+  - **Harrell's Concordance Index (Censoring-Aware, Category-Only):** `{ch.get("harrells_concordance_index_category_only", "N/A")}`
 - **Sign Convention:** Resolution speed is ranked ascending (shortest duration = rank 1). Therefore, a **positive correlation ($\\rho > 0$)** means higher priority corresponds to **faster agency resolution**.
 - **Tie-Breaking Rule:** Primary sort by score descending. Ties broken deterministically by ticket ID (`unique_key`) descending.
 
+> **Degeneracy of Age-Only Baseline ($A$):** In this protocol, each ticket is evaluated at exactly $\\text{{created\\_at}} + 24\\text{{ hours}}$. Because elapsed ticket age is identically 24 hours for all tickets in the scored cohort, the Age-Only (FIFO) baseline is degenerate under this experimental design and should not be interpreted as an evaluation of FIFO dispatch.
+
 ### Priority Ablation Results (Scored Cohort $N = {ch["resolved_tickets_in_cohort"]}$)
 
-| Scoring Policy | Spearman Rank Correlation ($\\rho$) | Precision@Top 10% | Top Score Value | Tickets Sharing Top Score | Cutoff Score Value | Tickets Sharing Cutoff Score |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **(a) Category-Only ($S$)** | **`{ab["category_only_score"]["spearman_rank_correlation"]}`** | **`{ab["category_only_score"]["precision_at_top_10pct"] * 100:.1f}%`** | `{ab["category_only_score"]["top_score_value"]}` | `{ab["category_only_score"]["tickets_sharing_top_score"]}` | `{ab["category_only_score"]["cutoff_score_value"]}` | `{ab["category_only_score"]["tickets_sharing_cutoff_score"]}` |
-| **(b) Age-Only (FIFO, $A$)** | `{ab["age_only_score_fifo"]["spearman_rank_correlation"]}` | `{ab["age_only_score_fifo"]["precision_at_top_10pct"] * 100:.1f}%` | `{ab["age_only_score_fifo"]["top_score_value"]}` | `{ab["age_only_score_fifo"]["tickets_sharing_top_score"]}` | `{ab["age_only_score_fifo"]["cutoff_score_value"]}` | `{ab["age_only_score_fifo"]["tickets_sharing_cutoff_score"]}` |
-| **(c) Full CivicIntel Priority** | `{ab["full_priority_formula"]["spearman_rank_correlation"]}` | `{ab["full_priority_formula"]["precision_at_top_10pct"] * 100:.1f}%` | `{ab["full_priority_formula"]["top_score_value"]}` | `{ab["full_priority_formula"]["tickets_sharing_top_score"]}` | `{ab["full_priority_formula"]["cutoff_score_value"]}` | `{ab["full_priority_formula"]["tickets_sharing_cutoff_score"]}` |
+| Scoring Policy | Spearman Rank Correlation ($\\rho$) | Precision@Top 10% | Harrell's C-Index | Top Score Value | Tickets Sharing Top Score | Cutoff Score Value | Tickets Sharing Cutoff Score |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Category-Only ($S$)** | **`{ab["category_only_score"]["spearman_rank_correlation"]}`** | **`{ab["category_only_score"]["precision_at_top_10pct"] * 100:.1f}%`** | **`{ab["category_only_score"].get("harrells_c_index", "N/A")}`** | `{ab["category_only_score"]["top_score_value"]}` | `{ab["category_only_score"]["tickets_sharing_top_score"]}` | `{ab["category_only_score"]["cutoff_score_value"]}` | `{ab["category_only_score"]["tickets_sharing_cutoff_score"]}` |
+| **(b) Full CivicIntel Priority** | `{ab["full_priority_formula"]["spearman_rank_correlation"]}` | `{ab["full_priority_formula"]["precision_at_top_10pct"] * 100:.1f}%` | `{ab["full_priority_formula"].get("harrells_c_index", "N/A")}` | `{ab["full_priority_formula"]["top_score_value"]}` | `{ab["full_priority_formula"]["tickets_sharing_top_score"]}` | `{ab["full_priority_formula"]["cutoff_score_value"]}` | `{ab["full_priority_formula"]["tickets_sharing_cutoff_score"]}` |
+| **(c) Age-Only (FIFO, $A$)** | `{ab["age_only_score_fifo"]["spearman_rank_correlation"]}` | `{ab["age_only_score_fifo"]["precision_at_top_10pct"] * 100:.1f}%` | *Degenerate ($A\\equiv 24\\text{{h}}$)* | `{ab["age_only_score_fifo"]["top_score_value"]}` | `{ab["age_only_score_fifo"]["tickets_sharing_top_score"]}` | `{ab["age_only_score_fifo"]["cutoff_score_value"]}` | `{ab["age_only_score_fifo"]["tickets_sharing_cutoff_score"]}` |
 
 ### Within-Category Correlations (Bootstrap 95% Confidence Intervals)
 *Testing whether intra-category score variations (from Corroboration $C$) correlate with resolution speed within individual categories:*
@@ -271,6 +288,8 @@ Evaluated on $N = 750$ paired test cases combining planted duplicates ($0 - 24.9
    - Deduplication metrics represent logic checks on planted synthetic duplicates and hard negative boundary perturbations. They validate mathematical consistency of the 25m buffer and cross-category rejection, but cannot account for real-world GPS multi-path errors in dense urban street canyons.
 6. **No Officer or Ward Rankings:**
    - In accordance with `docs/AGENT_RULES.md`, comparative scorecards, gamified officer leaderboards, and raw ward rankings are explicitly omitted to prevent perverse municipal incentives.
+7. **Corroboration ($C$) Confounding & Uncalibrated Weights:**
+   - Corroboration count $C$ is likely confounded with chronic or complex problem areas (where unresolved complaints accumulate more citizen reports over time), and priority engine weights were not tuned to these empirical proxy results.
 """
 
     with open(doc_path, "w", encoding="utf-8") as f:

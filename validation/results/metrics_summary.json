@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-29T14:48:16.118584+00:00",
+  "timestamp_utc": "2026-11-29T16:18:23.008568+00:00",
   "coordinate_clumping_nyc_311": {
     "total_records": 10000,
     "unique_coordinates": 8097,
@@ -133,6 +133,59 @@
         "sample_count": 19,
         "statistically_within_band": 18,
         "statistically_lower_than_city_rate": 1
+      },
+      "stratified_closure_funnels": {
+        "Electrical": {
+          "total_complaints": 59842,
+          "citywide_closure_rate_pct": 98.43,
+          "eligible_wards_n_ge_20": 198,
+          "wards_with_n_lt_20": 0,
+          "phi_dispersion_factor": 32.93,
+          "standard_binomial_counts": {
+            "above_band": 46,
+            "within_band": 141,
+            "below_band": 11
+          },
+          "overdispersion_adjusted_counts": {
+            "above_band": 0,
+            "within_band": 193,
+            "below_band": 5
+          }
+        },
+        "Solid Waste (Garbage) Related": {
+          "total_complaints": 47539,
+          "citywide_closure_rate_pct": 98.74,
+          "eligible_wards_n_ge_20": 194,
+          "wards_with_n_lt_20": 4,
+          "phi_dispersion_factor": 9.93,
+          "standard_binomial_counts": {
+            "above_band": 19,
+            "within_band": 152,
+            "below_band": 23
+          },
+          "overdispersion_adjusted_counts": {
+            "above_band": 0,
+            "within_band": 187,
+            "below_band": 7
+          }
+        },
+        "Road Maintenance(Engg)": {
+          "total_complaints": 20299,
+          "citywide_closure_rate_pct": 83.19,
+          "eligible_wards_n_ge_20": 186,
+          "wards_with_n_lt_20": 12,
+          "phi_dispersion_factor": 19.57,
+          "standard_binomial_counts": {
+            "above_band": 69,
+            "within_band": 75,
+            "below_band": 42
+          },
+          "overdispersion_adjusted_counts": {
+            "above_band": 1,
+            "within_band": 177,
+            "below_band": 8
+          }
+        }
       }
     },
     "top_categories": [
@@ -181,7 +234,7 @@
       "Right-censoring handled: records filed in the final 60 days (Nov-Dec 2024) excluded from resolution metrics.",
       "ReOpen is an instantaneous snapshot status code in Sahaaya, representing a strict undercount of actual recurrences.",
       "'Closed' status reflects administrative closure by municipal staff, not verified ground repair.",
-      "Overdispersion phi accounts for institutional and spatial heterogeneity across wards (Spiegelhalter 2005).",
+      "Overdispersion phi accounts for variation wider than binomial, which may reflect real ward differences or complaint mix (Spiegelhalter 2005).",
       "Citizen rating coverage is sparse at 4.3% across the dataset.",
       "No ward rankings or officer leaderboards are computed, in adherence to docs/AGENT_RULES.md."
     ]
@@ -196,7 +249,9 @@
       "resolved_tickets_in_cohort": 10076,
       "unresolved_tickets_censored": 562,
       "censoring_share_pct": 5.28,
-      "harrells_concordance_index": 0.615
+      "harrells_concordance_index": 0.6025,
+      "harrells_concordance_index_full_priority": 0.6025,
+      "harrells_concordance_index_category_only": 0.6284
     },
     "evaluation_protocol": {
       "evaluation_time": "Fixed time at created_at + 24 hours per ticket",
@@ -207,6 +262,7 @@
       "full_priority_formula": {
         "spearman_rank_correlation": 0.3465,
         "precision_at_top_10pct": 0.7249,
+        "harrells_c_index": 0.6025,
         "top_score_value": 64.5,
         "tickets_sharing_top_score": 4,
         "cutoff_score_value": 50.3,
@@ -216,6 +272,7 @@
       "category_only_score": {
         "spearman_rank_correlation": 0.4116,
         "precision_at_top_10pct": 0.7845,
+        "harrells_c_index": 0.6284,
         "top_score_value": 90.0,
         "tickets_sharing_top_score": 823,
         "cutoff_score_value": 75.0,
@@ -229,7 +286,7 @@
         "tickets_sharing_top_score": 2351,
         "cutoff_score_value": 66.7,
         "tickets_sharing_cutoff_score": 2351,
-        "description": "Age vs SLA deadline alone (A * 100)"
+        "description": "Age vs SLA deadline alone (A * 100) [Degenerate baseline: age is constant 24h for all tickets]"
       }
     },
     "within_category_correlations": {

@@ -118,7 +118,7 @@ def run_priority_evaluation(
                     "lat": lat,
                     "lon": lon,
                     "category": ctype,
-                    "dur_hours": dur_hours,
+                    "dur_hours": dur_hours if dur_hours is not None else 5000.0,
                     "is_censored": (dur_hours is None)
                 })
             except (ValueError, KeyError):
@@ -223,31 +223,49 @@ def run_priority_evaluation(
         age_vs_sla = min(1.0, 24.0 / float(sla_h))
         sev = CATEGORY_SEVERITY_MAP.get(r["category"], 0.5)
         full_score = compute_priority_score(sev, 0.5, r["c"], 0, age_vs_sla)["total_score"]
-        scored_all.append({"score": full_score, "dur": r["dur_hours"], "censored": r["is_censored"]})
+        cat_score = round(100.0 * sev, 1)
+        scored_all.append({
+            "full_score": full_score,
+            "cat_score": cat_score,
+            "dur": r["dur_hours"],
+            "censored": r["is_censored"]
+        })
 
     random.seed(42)
-    usable_pairs, concordant_pairs, tied_pairs = 0, 0, 0
     sample_pairs = random.sample(scored_all, min(2000, len(scored_all)))
 
-    for i in range(len(sample_pairs)):
-        for j in range(i + 1, len(sample_pairs)):
-            p1, p2 = sample_pairs[i], sample_pairs[j]
-            if not p1["censored"] and not p2["censored"]:
-                if p1["dur"] == p2["dur"]:
-                    continue
-                usable_pairs += 1
-                if (p1["score"] > p2["score"] and p1["dur"] < p2["dur"]) or (p2["score"] > p1["score"] and p2["dur"] < p1["dur"]):
-                    concordant_pairs += 1
-                elif p1["score"] == p2["score"]:
-                    tied_pairs += 1
-            elif not p1["censored"] and p2["censored"]:
-                usable_pairs += 1
-                if p1["score"] >= p2["score"]:
-                    concordant_pairs += 1
-                elif p1["score"] == p2["score"]:
-                    tied_pairs += 1
+    def calc_harrell_c(score_key):
+        usable, concordant, tied = 0, 0, 0
+        for i in range(len(sample_pairs)):
+            for j in range(i + 1, len(sample_pairs)):
+                p1, p2 = sample_pairs[i], sample_pairs[j]
+                s1, s2 = p1[score_key], p2[score_key]
+                if not p1["censored"] and not p2["censored"]:
+                    if p1["dur"] == p2["dur"]:
+                        continue
+                    usable += 1
+                    if (s1 > s2 and p1["dur"] < p2["dur"]) or (s2 > s1 and p2["dur"] < p1["dur"]):
+                        concordant += 1
+                    elif s1 == s2:
+                        tied += 1
+                elif not p1["censored"] and p2["censored"]:
+                    if p1["dur"] < p2["dur"]:
+                        usable += 1
+                        if s1 > s2:
+                            concordant += 1
+                        elif s1 == s2:
+                            tied += 1
+                elif p1["censored"] and not p2["censored"]:
+                    if p2["dur"] < p1["dur"]:
+                        usable += 1
+                        if s2 > s1:
+                            concordant += 1
+                        elif s1 == s2:
+                            tied += 1
+        return round((concordant + 0.5 * tied) / max(1, usable), 4)
 
-    c_index = round((concordant_pairs + 0.5 * tied_pairs) / max(1, usable_pairs), 4)
+    c_index_full = calc_harrell_c("full_score")
+    c_index_cat = calc_harrell_c("cat_score")
 
     return {
         "dataset_window": "NYC 311 older window (June 2026, ~150 days before today)",
@@ -259,7 +277,9 @@ def run_priority_evaluation(
             "resolved_tickets_in_cohort": uncensored_count,
             "unresolved_tickets_censored": censored_count,
             "censoring_share_pct": round((censored_count / scored_cohort_size) * 100.0, 2),
-            "harrells_concordance_index": c_index
+            "harrells_concordance_index": c_index_full,
+            "harrells_concordance_index_full_priority": c_index_full,
+            "harrells_concordance_index_category_only": c_index_cat
         },
         "evaluation_protocol": {
             "evaluation_time": "Fixed time at created_at + 24 hours per ticket",
@@ -270,6 +290,7 @@ def run_priority_evaluation(
             "full_priority_formula": {
                 "spearman_rank_correlation": full_rho,
                 "precision_at_top_10pct": full_p10,
+                "harrells_c_index": c_index_full,
                 "top_score_value": f_top_s,
                 "tickets_sharing_top_score": f_top_cnt,
                 "cutoff_score_value": f_cut_s,
@@ -279,6 +300,7 @@ def run_priority_evaluation(
             "category_only_score": {
                 "spearman_rank_correlation": cat_rho,
                 "precision_at_top_10pct": cat_p10,
+                "harrells_c_index": c_index_cat,
                 "top_score_value": c_top_s,
                 "tickets_sharing_top_score": c_top_cnt,
                 "cutoff_score_value": c_cut_s,
@@ -292,7 +314,7 @@ def run_priority_evaluation(
                 "tickets_sharing_top_score": a_top_cnt,
                 "cutoff_score_value": a_cut_s,
                 "tickets_sharing_cutoff_score": a_cut_cnt,
-                "description": "Age vs SLA deadline alone (A * 100)"
+                "description": "Age vs SLA deadline alone (A * 100) [Degenerate baseline: age is constant 24h for all tickets]"
             }
         },
         "within_category_correlations": within_cat_results,

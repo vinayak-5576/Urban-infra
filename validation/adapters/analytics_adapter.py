@@ -24,6 +24,7 @@ def run_bbmp_ward_analytics(csv_path: str = "validation/data/raw/bbmp_sahaaya_20
     rated_count = 0
 
     ward_counts = defaultdict(lambda: {"total": 0, "closed": 0, "reopened": 0, "ratings": []})
+    ward_cat_counts = defaultdict(lambda: defaultdict(lambda: {"total": 0, "closed": 0}))
     category_counts = defaultdict(int)
 
     # Right-censoring boundary: grievances filed before 2024-11-01 have at least 60 days to resolve
@@ -59,10 +60,12 @@ def run_bbmp_ward_analytics(csv_path: str = "validation/data/raw/bbmp_sahaaya_20
 
             category_counts[cat] += 1
             ward_counts[ward]["total"] += 1
+            ward_cat_counts[cat][ward]["total"] += 1
 
             # Closed status reflects administrative closure
             if status in ("Closed", "Resolved"):
                 ward_counts[ward]["closed"] += 1
+                ward_cat_counts[cat][ward]["closed"] += 1
             elif status == "ReOpen":
                 ward_counts[ward]["reopened"] += 1
 
@@ -154,6 +157,55 @@ def run_bbmp_ward_analytics(csv_path: str = "validation/data/raw/bbmp_sahaaya_20
     reopen_lowest_within = sum(1 for w in reopen_lowest_10pct if w["flag"] == "within_band")
     reopen_lowest_below = sum(1 for w in reopen_lowest_10pct if w["flag"] == "below_band")
 
+    # Category-stratified closure funnels for top 3 categories
+    top_3_cats = ["Electrical", "Solid Waste (Garbage) Related", "Road Maintenance(Engg)"]
+    stratified_category_funnels = {}
+    for c_name in top_3_cats:
+        c_wards = ward_cat_counts[c_name]
+        c_tot_closed = sum(w["closed"] for w in c_wards.values())
+        c_tot_n = sum(w["total"] for w in c_wards.values())
+        if c_tot_n == 0:
+            continue
+        p_c = c_tot_closed / c_tot_n
+
+        # Wards with n >= 20 in this category
+        eligible_c_wards = {w: stats for w, stats in c_wards.items() if stats["total"] >= 20}
+        n_below_20 = len(c_wards) - len(eligible_c_wards)
+        k_c = len(eligible_c_wards)
+
+        if k_c > 1:
+            chi2_c = sum(((stats["closed"] - stats["total"] * p_c)**2) /
+                         max(1e-6, (stats["total"] * p_c * (1.0 - p_c)))
+                         for stats in eligible_c_wards.values())
+            phi_c = chi2_c / max(1, k_c - 1)
+        else:
+            phi_c = 1.0
+        se_mult_c = math.sqrt(max(1.0, phi_c))
+
+        c_std_counts = {"above_band": 0, "within_band": 0, "below_band": 0}
+        c_adj_counts = {"above_band": 0, "within_band": 0, "below_band": 0}
+
+        for w, stats in eligible_c_wards.items():
+            wn = stats["total"]
+            wpct = round((stats["closed"] / wn) * 100.0, 1)
+            # standard
+            lims = compute_funnel_limits(p_c * 100.0, wn)
+            c_std_counts[get_funnel_flag(wpct, lims[0], lims[1])] += 1
+            # overdispersion adjusted
+            se_adj = se_mult_c * math.sqrt((p_c * (1.0 - p_c)) / wn)
+            adj_lims = (max(0.0, p_c - 1.96 * se_adj) * 100.0, min(1.0, p_c + 1.96 * se_adj) * 100.0)
+            c_adj_counts[get_funnel_flag(wpct, adj_lims[0], adj_lims[1])] += 1
+
+        stratified_category_funnels[c_name] = {
+            "total_complaints": c_tot_n,
+            "citywide_closure_rate_pct": round(p_c * 100.0, 2),
+            "eligible_wards_n_ge_20": k_c,
+            "wards_with_n_lt_20": n_below_20,
+            "phi_dispersion_factor": round(phi_c, 2),
+            "standard_binomial_counts": c_std_counts,
+            "overdispersion_adjusted_counts": c_adj_counts
+        }
+
     rating_coverage_pct = round((rated_count / max(1, total_loaded)) * 100.0, 2)
 
     return {
@@ -187,14 +239,15 @@ def run_bbmp_ward_analytics(csv_path: str = "validation/data/raw/bbmp_sahaaya_20
                 "sample_count": k_10pct,
                 "statistically_within_band": reopen_lowest_within,
                 "statistically_lower_than_city_rate": reopen_lowest_below
-            }
+            },
+            "stratified_closure_funnels": stratified_category_funnels
         },
         "top_categories": sorted(category_counts.items(), key=lambda x: x[1], reverse=True)[:10],
         "methodological_caveats": [
             "Right-censoring handled: records filed in the final 60 days (Nov-Dec 2024) excluded from resolution metrics.",
             "ReOpen is an instantaneous snapshot status code in Sahaaya, representing a strict undercount of actual recurrences.",
             "'Closed' status reflects administrative closure by municipal staff, not verified ground repair.",
-            "Overdispersion phi accounts for institutional and spatial heterogeneity across wards (Spiegelhalter 2005).",
+            "Overdispersion phi accounts for variation wider than binomial, which may reflect real ward differences or complaint mix (Spiegelhalter 2005).",
             "Citizen rating coverage is sparse at 4.3% across the dataset.",
             "No ward rankings or officer leaderboards are computed, in adherence to docs/AGENT_RULES.md."
         ]
