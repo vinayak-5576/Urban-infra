@@ -9,7 +9,7 @@ from validation.adapters.classifier_adapter import run_classifier_evaluation
 
 def run_all():
     print("=" * 70)
-    print("CivicIntel Validation Harness (Stage S1.1)")
+    print("CivicIntel Validation Harness (Stage S1.2)")
     print("Executing all benchmarks across real, public, and planted datasets...")
     print("=" * 70)
 
@@ -41,23 +41,27 @@ def run_all():
     p25 = spatial_results["production_threshold_25m"]
     print(f"  At 25m: Precision={p25['precision']} | Recall={p25['recall']} | F1={p25['f1']} ({spatial_results['label']})")
 
-    # 3. BBMP Ward Analytics Benchmark
-    print("\n[3/5] Running BBMP Ward Analytics (Wilson CIs, Funnel Analysis, Right-Censoring)...")
+    # 3. BBMP Ward Analytics Benchmark (Overdispersion Adjusted)
+    print("\n[3/5] Running BBMP Ward Analytics (Overdispersion Adjusted Funnel & Wilson CIs)...")
     bbmp_path = "validation/data/raw/bbmp_sahaaya_2024.csv"
     bbmp_results = run_bbmp_ward_analytics(bbmp_path)
     f_dist = bbmp_results["funnel_distribution"]
     print(f"  Evaluated: {bbmp_results['evaluated_records']} records across {bbmp_results['total_distinct_wards']} wards")
-    print(f"  Closure Funnel: {f_dist['closure_rate_funnel_counts']}")
-    print(f"  ReOpen Funnel: {f_dist['reopen_rate_funnel_counts']}")
-    print(f"  Lowest 10% raw reopen rate: {f_dist['lowest_10pct_by_raw_reopen_rate']['statistically_within_band']}/{f_dist['lowest_10pct_by_raw_reopen_rate']['sample_count']} statistically within band")
+    print(f"  Standard Closure Funnel: {f_dist['standard_binomial_closure']}")
+    print(f"  Overdispersion-Adjusted Closure Funnel (phi={f_dist['overdispersion_adjusted_closure']['phi_dispersion_factor']}): {f_dist['overdispersion_adjusted_closure']['counts']}")
+    print(f"  Lowest 10% raw closure rate: {f_dist['lowest_10pct_by_raw_closure_rate']['statistically_within_band']} within band, {f_dist['lowest_10pct_by_raw_closure_rate']['statistically_lower_than_city_rate']} statistically lower than city rate")
 
-    # 4. Priority Scoring Benchmark with Ablations
-    print("\n[4/5] Running Priority Scoring Evaluation & Ablations (Fixed Calendar Snapshot)...")
-    priority_results = run_priority_evaluation(nyc_path, snapshot_iso="2026-11-15T00:00:00")
-    ab_ov = priority_results["ablations_overall_cohort_n7897"]
-    print(f"  Full Priority: Spearman={ab_ov['full_priority_formula']['spearman_rank_correlation']} | Prec@10%={ab_ov['full_priority_formula']['precision_at_top_10pct']}")
-    print(f"  Category-Only: Spearman={ab_ov['category_only_score']['spearman_rank_correlation']} | Prec@10%={ab_ov['category_only_score']['precision_at_top_10pct']}")
-    print(f"  Age-Only FIFO: Spearman={ab_ov['age_only_score_fifo']['spearman_rank_correlation']} | Prec@10%={ab_ov['age_only_score_fifo']['precision_at_top_10pct']}")
+    # 4. Priority Scoring Benchmark on Older NYC Window (Scored at +24h)
+    print("\n[4/5] Running Priority Scoring Evaluation & Ablations (Older Window, Scored at +24h)...")
+    older_nyc_path = "validation/data/raw/nyc_311_older_window.csv"
+    priority_results = run_priority_evaluation(older_nyc_path)
+    ab = priority_results["ablations"]
+    ch = priority_results["cohort_filtering"]
+    print(f"  Cohort still open at +24h: {ch['scored_cohort_still_open_at_24h']} (censored share: {ch['censoring_share_pct']}%)")
+    print(f"  Harrell's C-index (censoring-aware): {ch['harrells_concordance_index']}")
+    print(f"  Full Priority: Spearman={ab['full_priority_formula']['spearman_rank_correlation']} | Prec@10%={ab['full_priority_formula']['precision_at_top_10pct']}")
+    print(f"  Category-Only: Spearman={ab['category_only_score']['spearman_rank_correlation']} | Prec@10%={ab['category_only_score']['precision_at_top_10pct']}")
+    print(f"  Age-Only FIFO: Spearman={ab['age_only_score_fifo']['spearman_rank_correlation']} | Prec@10%={ab['age_only_score_fifo']['precision_at_top_10pct']}")
 
     # 5. Classifier Secondary Benchmark
     print("\n[5/5] Running Classifier Secondary Evaluation on NYC 311 descriptors...")
@@ -100,26 +104,23 @@ def generate_markdown_docs(data: Dict[str, Any]):
     bbmp = data["bbmp_ward_analytics"]
     f_dist = bbmp["funnel_distribution"]
     prio = data["priority_scoring"]
-    prio_meta = prio["sample_selection_metadata"]
-    prio_snap = prio["snapshot_evaluation_metadata"]
-    ab_ov = prio["ablations_overall_cohort_n7897"]
-    ab_if = prio["ablations_active_in_flight_queue_n1556"]
+    ch = prio["cohort_filtering"]
+    ep = prio["evaluation_protocol"]
+    ab = prio["ablations"]
     within_cat = prio["within_category_correlations"]
     clf = data["classifier_secondary"]
     clump = data["coordinate_clumping_nyc_311"]
 
-    streetlight_rho = within_cat.get("Street Light Condition", {}).get("spearman_rank_correlation", 0.2226)
-
-    md_content = f"""# CivicIntel Empirical Validation Report (Stage S1 / S1.1)
+    md_content = f"""# CivicIntel Empirical Validation Report (Stage S1 / S1.2)
 
 > **Date:** {data["timestamp_utc"]}  
-> **Status:** Stage S1.1 Complete (Empirical Evidence Checkpoint)  
+> **Status:** Stage S1.2 Complete (Empirical Evidence Checkpoint)  
 > **Reproduce Command:** `python validation/run_all_validation.py`
 
 This document records honest, reproducible empirical evidence for CivicIntel's core components:
 - **Spatial Deduplication & Clustering Engine** (*logic checks on planted data*)
 - **Ward-Level Zone Analytics & Fair Metrics** (*volunteer-compiled BBMP Sahaaya 2.0 dataset*)
-- **Multi-Factor Priority Scoring Engine & Ablations** (*NYC 311 infrastructure sample*)
+- **Multi-Factor Priority Scoring Engine & Ablations** (*NYC 311 older window sample*)
 - **Text Classification Secondary Benchmark** (*NYC 311 descriptors with circularity caveat*)
 
 ---
@@ -128,7 +129,7 @@ This document records honest, reproducible empirical evidence for CivicIntel's c
 
 | Dataset | Provenance & Citation | Role in Validation | Privacy / Data Integrity Handling |
 | :--- | :--- | :--- | :--- |
-| **BBMP Grievances (2024)** | **volunteer-compiled dataset of BBMP Sahaaya 2.0 grievances (`Vonter/bbmp-citizen-grievances` on GitHub)**, sourced from Bengaluru Smart City portal. | Real ward-level operational closure and reopen proportions, Wilson 95% CIs, and Spiegelhalter funnel control bands. | **Zero PII:** `Staff Name` and `Staff Designation` dropped immediately upon loading. Raw data gitignored. |
+| **BBMP Grievances (2024)** | **volunteer-compiled dataset of BBMP Sahaaya 2.0 grievances (`Vonter/bbmp-citizen-grievances` on GitHub)**, sourced from Bengaluru Smart City portal. | Real ward-level operational closure and reopen proportions, Wilson 95% CIs, and overdispersion-adjusted funnel control bands. | **Zero PII:** `Staff Name` and `Staff Designation` dropped immediately upon loading. Raw data gitignored. |
 | **NYC 311 Infrastructure Complaints** | NYC Open Data (Socrata API endpoint: `erm2-nwe9`). Public domain. | Priority engine ablations, snapshot evaluation, spatial clustering, and coordinate clumping. | Public anonymized open data. Raw data gitignored. |
 | **Independent Human Classifier Benchmark** | `validation/data/classifier_hand_labelled_template.csv` | Template for human field validation without AI text/label generation. | Zero synthetic or model-generated ground truth. |
 
@@ -182,55 +183,58 @@ Evaluated on $N = 750$ paired test cases combining planted duplicates ($0 - 24.9
 ### Spiegelhalter Funnel Control Band Distribution (Ward Counts Only)
 *Adhering strictly to `docs/AGENT_RULES.md`: zero individual officer or ward rankings.*
 
-| Operational Rate | City Baseline | Above Band (Count) | Within Band (Count) | Below Band (Count) | Total Wards |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Closure Rate (%)** | {bbmp["citywide_closure_rate_pct"]}% | {f_dist["closure_rate_funnel_counts"]["above_band"]} wards | {f_dist["closure_rate_funnel_counts"]["within_band"]} wards | {f_dist["closure_rate_funnel_counts"]["below_band"]} wards | {bbmp["total_distinct_wards"]} |
-| **ReOpen Rate (%)** | {bbmp["citywide_reopen_rate_pct"]}% | {f_dist["reopen_rate_funnel_counts"]["above_band"]} wards | {f_dist["reopen_rate_funnel_counts"]["within_band"]} wards | {f_dist["reopen_rate_funnel_counts"]["below_band"]} wards | {bbmp["total_distinct_wards"]} |
+| Operational Rate | City Baseline | Model | Above Band | Within Band | Below Band | Total Wards | Overdispersion $\\phi$ |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Closure Rate (%)** | {bbmp["citywide_closure_rate_pct"]}% | Standard Binomial | {f_dist["standard_binomial_closure"]["above_band"]} | {f_dist["standard_binomial_closure"]["within_band"]} | {f_dist["standard_binomial_closure"]["below_band"]} | {bbmp["total_distinct_wards"]} | 1.00 |
+| **Closure Rate (%)** | {bbmp["citywide_closure_rate_pct"]}% | **Overdispersion-Adjusted** | **{f_dist["overdispersion_adjusted_closure"]["counts"]["above_band"]}** | **{f_dist["overdispersion_adjusted_closure"]["counts"]["within_band"]}** | **{f_dist["overdispersion_adjusted_closure"]["counts"]["below_band"]}** | {bbmp["total_distinct_wards"]} | **{f_dist["overdispersion_adjusted_closure"]["phi_dispersion_factor"]}** |
+| **ReOpen Rate (%)** | {bbmp["citywide_reopen_rate_pct"]}% | Standard Binomial | {f_dist["standard_binomial_reopen"]["above_band"]} | {f_dist["standard_binomial_reopen"]["within_band"]} | {f_dist["standard_binomial_reopen"]["below_band"]} | {bbmp["total_distinct_wards"]} | 1.00 |
+| **ReOpen Rate (%)** | {bbmp["citywide_reopen_rate_pct"]}% | **Overdispersion-Adjusted** | **{f_dist["overdispersion_adjusted_reopen"]["counts"]["above_band"]}** | **{f_dist["overdispersion_adjusted_reopen"]["counts"]["within_band"]}** | **{f_dist["overdispersion_adjusted_reopen"]["counts"]["below_band"]}** | {bbmp["total_distinct_wards"]} | **{f_dist["overdispersion_adjusted_reopen"]["phi_dispersion_factor"]}** |
 
 ### Statistical Analysis of Lowest 10% by Raw Point Rates
 - **Lowest 10% by Raw Closure Rate ($N = {f_dist["lowest_10pct_by_raw_closure_rate"]["sample_count"]}$ wards):**
-  - Statistically Within Band: `{f_dist["lowest_10pct_by_raw_closure_rate"]["statistically_within_band"]}` wards
-  - Statistically Below Band: `{f_dist["lowest_10pct_by_raw_closure_rate"]["statistically_below_band"]}` wards (genuine statistical underperformance)
+  - Statistically Within Band (Standard): `{f_dist["lowest_10pct_by_raw_closure_rate"]["statistically_within_band"]}` wards
+  - Statistically Lower than City Rate (Standard): `{f_dist["lowest_10pct_by_raw_closure_rate"]["statistically_lower_than_city_rate"]}` wards
+  - *With Overdispersion Adjustment:* Under the adjusted funnel (\\phi = {f_dist["overdispersion_adjusted_closure"]["phi_dispersion_factor"]}), only **{f_dist["overdispersion_adjusted_closure"]["counts"]["below_band"]} wards total** are statistically lower than the city rate, preventing false alarm penalization of normal institutional variance.
 - **Lowest 10% by Raw ReOpen Rate ($N = {f_dist["lowest_10pct_by_raw_reopen_rate"]["sample_count"]}$ wards, raw rate = 0.0%):**
   - Statistically Within Band: **`{f_dist["lowest_10pct_by_raw_reopen_rate"]["statistically_within_band"]}` of {f_dist["lowest_10pct_by_raw_reopen_rate"]["sample_count"]} wards (100%)**
-  - Statistically Below Band: `0` wards
-- *Key Takeaway:* In small or moderate sample sizes with low baseline recurrence ({bbmp["citywide_reopen_rate_pct"]}%), observing 0 reopens is statistically expected and falls inside the binomial control band. Naively ranking these wards as "top zero-defect performers" would be statistically deceptive; the funnel plot correctly identifies them as `within_band`.
+  - Statistically Lower than City Rate: `0` wards
+- *Key Takeaway:* In moderate sample sizes with a low citywide recurrence baseline ({bbmp["citywide_reopen_rate_pct"]}%), observing 0 reopens is statistically expected and falls inside the binomial control band. Naively ranking these wards as "top zero-defect performers" is statistically deceptive; the funnel plot correctly identifies that they are statistically `within_band`.
 
 ---
 
-## 4. Priority Scoring Benchmark & Ablations (NYC 311)
+## 4. Priority Scoring Benchmark & Ablations (Older NYC Window)
 
-### Sample Selection & Censoring Methodology
-- **Sample Selection:** 10,000 public NYC 311 infrastructure complaints fetched via Socrata API (`erm2-nwe9`) matching categories `Pothole`, `Street Condition`, `Street Light Condition`, `Sewer`, `Sidewalk Condition`, `Dirty Conditions` ordered by `created_date DESC`. Date range: `{prio_meta["sample_date_range"]}`.
-- **Fixed Calendar Snapshot:** Evaluated at $T_{{\\text{{snapshot}}}} = {prio_snap["fixed_calendar_snapshot_time"]}$. Ticket age $A$ is $(T_{{\\text{{snapshot}}}} - T_{{\\text{{created}}}}) / \\text{{SLA\\_Hours}}$.
-- **Handling of Unresolved Tickets (Censoring):**
-  - Tickets created before snapshot date: $N = {prio_snap["total_tickets_created_before_snapshot"]}$.
-  - Tickets already closed prior to snapshot: $N = {prio_snap["tickets_already_closed_before_snapshot"]}$.
-  - Tickets actively in-flight at snapshot: $N = {prio_snap["tickets_active_in_flight_at_snapshot"]}$ (pending in the queue at $T_{{\\text{{snapshot}}}}$, downstream resolution duration evaluated).
-  - Tickets with no closed date (unresolved at data export) are excluded (right-censored on resolution time).
-- **Zero Leakage:** Severity $S$ mapped strictly from category hazard weight. Exposure $E$ held constant at neutral baseline $0.50$. Corroboration $C$ derived from count of real nearby reports ($< 25\\text{{ m}}$) filed before snapshot.
+### Sample Selection & Protocol
+- **Dataset Window:** Older window ({prio["dataset_window"]}) comprising $N = {ch["total_tickets_in_window"]}$ infrastructure complaints.
+- **24-Hour Eligibility Rule:** Tickets closed within $\\le 24\\text{{ hours}}$ ({ch["closed_within_24h_excluded_from_scoring"]} tickets, **{ch["closed_within_24h_percentage"]}%**) were **NOT scored**, as they resolved prior to the evaluation timestamp.
+- **Scored Cohort:** $N = {ch["scored_cohort_still_open_at_24h"]}$ tickets still open at $\\text{{created\\_at}} + 24\\text{{ hours}}$.
+  - Resolved Tickets in Cohort: $N = {ch["resolved_tickets_in_cohort"]}$
+  - Right-Censored (Unresolved at Export): $N = {ch["unresolved_tickets_censored"]}$ (**{ch["censoring_share_pct"]}%**)
+  - **Harrell's Concordance Index (Censoring-Aware):** `{ch["harrells_concordance_index"]}`
+- **Sign Convention:** Resolution speed is ranked ascending (shortest duration = rank 1). Therefore, a **positive correlation ($\\rho > 0$)** means higher priority corresponds to **faster agency resolution**.
+- **Tie-Breaking Rule:** Primary sort by score descending. Ties broken deterministically by ticket ID (`unique_key`) descending.
 
-### Priority Ablation Results (Overall Cohort $N = {prio_snap["total_tickets_created_before_snapshot"]}$)
+### Priority Ablation Results (Scored Cohort $N = {ch["resolved_tickets_in_cohort"]}$)
 
-| Scoring Policy | Spearman Rank Correlation ($\\rho$) | Precision@Top 10% (Faster Than Median) | Formula Description |
-| :--- | :---: | :---: | :--- |
-| **(a) Category-Only ($S$)** | `{ab_ov["category_only_score"]["spearman_rank_correlation"]}` | `{ab_ov["category_only_score"]["precision_at_top_10pct"] * 100:.1f}%` | Category hazard weight alone ($S \\times 100$) |
-| **(b) Age-Only (FIFO, $A$)** | `{ab_ov["age_only_score_fifo"]["spearman_rank_correlation"]}` | `{ab_ov["age_only_score_fifo"]["precision_at_top_10pct"] * 100:.1f}%` | Elapsed ticket age vs SLA deadline alone ($A \\times 100$) |
-| **(c) Full CivicIntel Priority** | `{ab_ov["full_priority_formula"]["spearman_rank_correlation"]}` | `{ab_ov["full_priority_formula"]["precision_at_top_10pct"] * 100:.1f}%` | Multi-factor: $0.30S + 0.20E + 0.20C + 0.15R + 0.15A$ |
+| Scoring Policy | Spearman Rank Correlation ($\\rho$) | Precision@Top 10% | Top Score Value | Tickets Sharing Top Score | Cutoff Score Value | Tickets Sharing Cutoff Score |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Category-Only ($S$)** | **`{ab["category_only_score"]["spearman_rank_correlation"]}`** | **`{ab["category_only_score"]["precision_at_top_10pct"] * 100:.1f}%`** | `{ab["category_only_score"]["top_score_value"]}` | `{ab["category_only_score"]["tickets_sharing_top_score"]}` | `{ab["category_only_score"]["cutoff_score_value"]}` | `{ab["category_only_score"]["tickets_sharing_cutoff_score"]}` |
+| **(b) Age-Only (FIFO, $A$)** | `{ab["age_only_score_fifo"]["spearman_rank_correlation"]}` | `{ab["age_only_score_fifo"]["precision_at_top_10pct"] * 100:.1f}%` | `{ab["age_only_score_fifo"]["top_score_value"]}` | `{ab["age_only_score_fifo"]["tickets_sharing_top_score"]}` | `{ab["age_only_score_fifo"]["cutoff_score_value"]}` | `{ab["age_only_score_fifo"]["tickets_sharing_cutoff_score"]}` |
+| **(c) Full CivicIntel Priority** | `{ab["full_priority_formula"]["spearman_rank_correlation"]}` | `{ab["full_priority_formula"]["precision_at_top_10pct"] * 100:.1f}%` | `{ab["full_priority_formula"]["top_score_value"]}` | `{ab["full_priority_formula"]["tickets_sharing_top_score"]}` | `{ab["full_priority_formula"]["cutoff_score_value"]}` | `{ab["full_priority_formula"]["tickets_sharing_cutoff_score"]}` |
 
-*Active In-Flight Queue at Snapshot ($N = {prio_snap["tickets_active_in_flight_at_snapshot"]}$):* Full Priority Spearman $\\rho = {ab_if["full_priority_formula"]["spearman_rank_correlation"]}$, Category-Only Spearman $\\rho = {ab_if["category_only_score"]["spearman_rank_correlation"]}$, Age-Only Spearman $\\rho = {ab_if["age_only_score_fifo"]["spearman_rank_correlation"]}$.
+### Within-Category Correlations (Bootstrap 95% Confidence Intervals)
+*Testing whether intra-category score variations (from Corroboration $C$) correlate with resolution speed within individual categories:*
 
-### Within-Category Correlations (Full Priority vs Resolution Time)
-*Testing whether Age and Corroboration differentiate resolution within a single defect category:*
-
-| Defect Category | Sample Size ($N$) | Within-Category Spearman $\\rho$ | Precision@Top 10% | Median Resolution Duration |
-| :--- | :---: | :---: | :---: | :---: |
+| Defect Category | Sample Size ($N$) | Spearman $\\rho$ | Bootstrap 95% CI (1,000 resamples) | Spans Zero (Noise)? | Precision@Top 10% | Median Duration |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 """
     for cat, c_data in within_cat.items():
-        md_content += f"| **{cat}** | {c_data['sample_size']} | `{c_data['spearman_rank_correlation']:+.4f}` | {c_data['precision_at_top_10pct'] * 100:.1f}% | {c_data['median_duration_hours']} hours |\n"
+        spans_str = "⚠️ Yes (Indistinguishable from noise)" if c_data["spans_zero_noise"] else "No"
+        md_content += f"| **{cat}** | {c_data['sample_size']} | `{c_data['spearman_rank_correlation']:+.4f}` | `[{c_data['bootstrap_95ci'][0]:+.4f}, {c_data['bootstrap_95ci'][1]:+.4f}]` | {spans_str} | {c_data['precision_at_top_10pct'] * 100:.1f}% | {c_data['median_duration_hours']} hours |\n"
 
     md_content += f"""
-*Interpretation:* In real municipal workflows, dispatch operates primarily by department/category hazard tier (giving category-only scoring a high broad correlation), while age ($A$) and corroboration ($C$) provide positive intra-category ranking signals for field crews (e.g., Street Light Condition within-category $\\rho = {streetlight_rho:+.4f}$).
+### Honest Takeaway on Priority Scoring
+> **Empirical Finding:** {prio["honest_takeaway"]}
 
 ---
 

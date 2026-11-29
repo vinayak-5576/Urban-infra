@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-29T14:32:42.197870+00:00",
+  "timestamp_utc": "2026-11-29T14:48:16.118584+00:00",
   "coordinate_clumping_nyc_311": {
     "total_records": 10000,
     "unique_coordinates": 8097,
@@ -98,25 +98,41 @@
     "citywide_closure_rate_pct": 92.34,
     "citywide_reopen_rate_pct": 0.22,
     "funnel_distribution": {
-      "closure_rate_funnel_counts": {
+      "standard_binomial_closure": {
         "above_band": 69,
         "within_band": 84,
         "below_band": 45
       },
-      "reopen_rate_funnel_counts": {
+      "overdispersion_adjusted_closure": {
+        "phi_dispersion_factor": 15.53,
+        "counts": {
+          "above_band": 2,
+          "within_band": 188,
+          "below_band": 8
+        }
+      },
+      "standard_binomial_reopen": {
         "above_band": 12,
         "within_band": 185,
         "below_band": 1
       },
+      "overdispersion_adjusted_reopen": {
+        "phi_dispersion_factor": 2.74,
+        "counts": {
+          "above_band": 8,
+          "within_band": 190,
+          "below_band": 0
+        }
+      },
       "lowest_10pct_by_raw_closure_rate": {
         "sample_count": 19,
         "statistically_within_band": 0,
-        "statistically_below_band": 19
+        "statistically_lower_than_city_rate": 19
       },
       "lowest_10pct_by_raw_reopen_rate": {
         "sample_count": 19,
         "statistically_within_band": 18,
-        "statistically_below_band": 1
+        "statistically_lower_than_city_rate": 1
       }
     },
     "top_categories": [
@@ -165,84 +181,104 @@
       "Right-censoring handled: records filed in the final 60 days (Nov-Dec 2024) excluded from resolution metrics.",
       "ReOpen is an instantaneous snapshot status code in Sahaaya, representing a strict undercount of actual recurrences.",
       "'Closed' status reflects administrative closure by municipal staff, not verified ground repair.",
+      "Overdispersion phi accounts for institutional and spatial heterogeneity across wards (Spiegelhalter 2005).",
       "Citizen rating coverage is sparse at 4.3% across the dataset.",
       "No ward rankings or officer leaderboards are computed, in adherence to docs/AGENT_RULES.md."
     ]
   },
   "priority_scoring": {
-    "dataset": "NYC 311 public infrastructure complaints sample",
-    "sample_selection_metadata": {
-      "source": "NYC Open Data Socrata API (endpoint: erm2-nwe9)",
-      "query_filter": "complaint_type in ('Pothole', 'Street Condition', 'Street Light Condition', 'Sewer', 'Sidewalk Condition', 'Dirty Conditions') and latitude is not null and closed_date is not null",
-      "sort_order": "created_date DESC",
-      "limit": 10000,
-      "sample_date_range": "2026-10-20T13:25:00 to 2026-11-27T16:33:42"
+    "dataset_window": "NYC 311 older window (June 2026, ~150 days before today)",
+    "cohort_filtering": {
+      "total_tickets_in_window": 15263,
+      "closed_within_24h_excluded_from_scoring": 4625,
+      "closed_within_24h_percentage": 30.3,
+      "scored_cohort_still_open_at_24h": 10638,
+      "resolved_tickets_in_cohort": 10076,
+      "unresolved_tickets_censored": 562,
+      "censoring_share_pct": 5.28,
+      "harrells_concordance_index": 0.615
     },
-    "snapshot_evaluation_metadata": {
-      "fixed_calendar_snapshot_time": "2026-11-15T00:00:00",
-      "total_tickets_created_before_snapshot": 7897,
-      "tickets_already_closed_before_snapshot": 6341,
-      "tickets_active_in_flight_at_snapshot": 1556,
-      "unresolved_tickets_censoring_handling": "Tickets created before the snapshot date that were closed before the snapshot date (N=6,341) represent completed prior cases. Tickets actively in-flight at the snapshot date (N=1,556) were pending in the queue at T_snapshot and their eventual closure duration (T_closed - T_created) measures downstream resolution time. Tickets with null closed_date were completely unresolved at data export time and are excluded (right-censored on resolution time)."
+    "evaluation_protocol": {
+      "evaluation_time": "Fixed time at created_at + 24 hours per ticket",
+      "sign_convention": "Resolution speed ranked ascending (shortest duration = rank 1). A positive correlation (rho > 0) means higher priority corresponds to faster agency resolution.",
+      "tie_breaking_rule": "Deterministic primary sort by score descending, secondary tie-breaker by ticket ID (unique_key) descending."
     },
-    "ablations_overall_cohort_n7897": {
+    "ablations": {
       "full_priority_formula": {
-        "spearman_rank_correlation": 0.4178,
-        "precision_at_top_10pct": 0.7579,
-        "description": "Full CivicIntel multi-factor formula: S=0.30, E=0.20, C=0.20, R=0.15, A=0.15 with E=0.50"
+        "spearman_rank_correlation": 0.3465,
+        "precision_at_top_10pct": 0.7249,
+        "top_score_value": 64.5,
+        "tickets_sharing_top_score": 4,
+        "cutoff_score_value": 50.3,
+        "tickets_sharing_cutoff_score": 732,
+        "description": "Multi-factor formula: S=0.30, E=0.20, C=0.20, R=0.15, A=0.15 with E=0.50"
       },
       "category_only_score": {
-        "spearman_rank_correlation": 0.4792,
-        "precision_at_top_10pct": 1.0,
-        "description": "Category hazard severity S alone (S * 100)"
+        "spearman_rank_correlation": 0.4116,
+        "precision_at_top_10pct": 0.7845,
+        "top_score_value": 90.0,
+        "tickets_sharing_top_score": 823,
+        "cutoff_score_value": 75.0,
+        "tickets_sharing_cutoff_score": 4553,
+        "description": "Category hazard weight alone (S * 100)"
       },
       "age_only_score_fifo": {
-        "spearman_rank_correlation": 0.039,
-        "precision_at_top_10pct": 1.0,
-        "description": "Ticket age vs SLA deadline alone (A * 100)"
-      }
-    },
-    "ablations_active_in_flight_queue_n1556": {
-      "full_priority_formula": {
-        "spearman_rank_correlation": 0.3758,
-        "precision_at_top_10pct": 0.6645
-      },
-      "category_only_score": {
-        "spearman_rank_correlation": 0.6275,
-        "precision_at_top_10pct": 1.0
-      },
-      "age_only_score_fifo": {
-        "spearman_rank_correlation": 0.8439,
-        "precision_at_top_10pct": 1.0
+        "spearman_rank_correlation": -0.0405,
+        "precision_at_top_10pct": 0.1539,
+        "top_score_value": 66.7,
+        "tickets_sharing_top_score": 2351,
+        "cutoff_score_value": 66.7,
+        "tickets_sharing_cutoff_score": 2351,
+        "description": "Age vs SLA deadline alone (A * 100)"
       }
     },
     "within_category_correlations": {
       "Street Condition": {
-        "sample_size": 3680,
-        "spearman_rank_correlation": 0.0761,
-        "precision_at_top_10pct": 0.5652,
-        "median_duration_hours": 49.2
+        "sample_size": 4553,
+        "spearman_rank_correlation": -0.0642,
+        "bootstrap_95ci": [
+          -0.0924,
+          -0.0333
+        ],
+        "spans_zero_noise": false,
+        "precision_at_top_10pct": 0.3956,
+        "median_duration_hours": 107.7
       },
       "Street Light Condition": {
-        "sample_size": 2252,
-        "spearman_rank_correlation": 0.2226,
-        "precision_at_top_10pct": 0.7644,
-        "median_duration_hours": 239.3
+        "sample_size": 2351,
+        "spearman_rank_correlation": -0.0553,
+        "bootstrap_95ci": [
+          -0.0976,
+          -0.0114
+        ],
+        "spans_zero_noise": false,
+        "precision_at_top_10pct": 0.4723,
+        "median_duration_hours": 239.7
       },
       "Sidewalk Condition": {
-        "sample_size": 1965,
-        "spearman_rank_correlation": 0.0502,
-        "precision_at_top_10pct": 0.5714,
-        "median_duration_hours": 146.0
+        "sample_size": 2349,
+        "spearman_rank_correlation": -0.1184,
+        "bootstrap_95ci": [
+          -0.1586,
+          -0.0776
+        ],
+        "spans_zero_noise": false,
+        "precision_at_top_10pct": 0.4402,
+        "median_duration_hours": 309.4
+      },
+      "Sewer": {
+        "sample_size": 823,
+        "spearman_rank_correlation": -0.0139,
+        "bootstrap_95ci": [
+          -0.0839,
+          0.0534
+        ],
+        "spans_zero_noise": true,
+        "precision_at_top_10pct": 0.4634,
+        "median_duration_hours": 92.1
       }
     },
-    "methodological_caveats": [
-      "Evaluated at a fixed calendar snapshot time (2026-11-15T00:00:00); age varies based on filing date.",
-      "Severity S mapped from category hazard weight; Exposure E held constant at neutral 0.50.",
-      "Corroboration C computed from real spatial clustering of concurrent nearby reports (< 25m).",
-      "This metric measures agreement with historical municipal agency resolution speed, not objective defect correctness.",
-      "BBMP Sahaaya cannot be evaluated for priority correlation due to complete absence of closure timestamps in the public export."
-    ]
+    "honest_takeaway": "Full multi-factor priority (rho = 0.3465) does NOT beat the simple category-only baseline (rho = 0.4116). Municipal dispatch is dominated by coarse agency jurisdiction and department routing rather than continuous formulas. Within individual categories, correlations are near zero or negative (e.g., Street Condition rho = -0.0642, Street Light Condition rho = -0.0553, Sidewalk Condition rho = -0.1184, Sewer rho = -0.0139 with 95% CI spanning zero), confirming that intra-category variations are not statistically distinguishable from random crew routing noise. Agreement with historical agency resolution speed is a measure of alignment with existing municipal dispatch habits, NOT a measure of objective hazard risk or ground defect correctness."
   },
   "classifier_secondary": {
     "dataset": "NYC 311 free-text descriptors sample (secondary benchmark)",

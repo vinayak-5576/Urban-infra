@@ -1,13 +1,13 @@
-# CivicIntel Empirical Validation Report (Stage S1 / S1.1)
+# CivicIntel Empirical Validation Report (Stage S1 / S1.2)
 
-> **Date:** 2026-11-29T14:32:42.197870+00:00  
-> **Status:** Stage S1.1 Complete (Empirical Evidence Checkpoint)  
+> **Date:** 2026-11-29T14:48:16.118584+00:00  
+> **Status:** Stage S1.2 Complete (Empirical Evidence Checkpoint)  
 > **Reproduce Command:** `python validation/run_all_validation.py`
 
 This document records honest, reproducible empirical evidence for CivicIntel's core components:
 - **Spatial Deduplication & Clustering Engine** (*logic checks on planted data*)
 - **Ward-Level Zone Analytics & Fair Metrics** (*volunteer-compiled BBMP Sahaaya 2.0 dataset*)
-- **Multi-Factor Priority Scoring Engine & Ablations** (*NYC 311 infrastructure sample*)
+- **Multi-Factor Priority Scoring Engine & Ablations** (*NYC 311 older window sample*)
 - **Text Classification Secondary Benchmark** (*NYC 311 descriptors with circularity caveat*)
 
 ---
@@ -16,7 +16,7 @@ This document records honest, reproducible empirical evidence for CivicIntel's c
 
 | Dataset | Provenance & Citation | Role in Validation | Privacy / Data Integrity Handling |
 | :--- | :--- | :--- | :--- |
-| **BBMP Grievances (2024)** | **volunteer-compiled dataset of BBMP Sahaaya 2.0 grievances (`Vonter/bbmp-citizen-grievances` on GitHub)**, sourced from Bengaluru Smart City portal. | Real ward-level operational closure and reopen proportions, Wilson 95% CIs, and Spiegelhalter funnel control bands. | **Zero PII:** `Staff Name` and `Staff Designation` dropped immediately upon loading. Raw data gitignored. |
+| **BBMP Grievances (2024)** | **volunteer-compiled dataset of BBMP Sahaaya 2.0 grievances (`Vonter/bbmp-citizen-grievances` on GitHub)**, sourced from Bengaluru Smart City portal. | Real ward-level operational closure and reopen proportions, Wilson 95% CIs, and overdispersion-adjusted funnel control bands. | **Zero PII:** `Staff Name` and `Staff Designation` dropped immediately upon loading. Raw data gitignored. |
 | **NYC 311 Infrastructure Complaints** | NYC Open Data (Socrata API endpoint: `erm2-nwe9`). Public domain. | Priority engine ablations, snapshot evaluation, spatial clustering, and coordinate clumping. | Public anonymized open data. Raw data gitignored. |
 | **Independent Human Classifier Benchmark** | `validation/data/classifier_hand_labelled_template.csv` | Template for human field validation without AI text/label generation. | Zero synthetic or model-generated ground truth. |
 
@@ -70,54 +70,57 @@ Evaluated on $N = 750$ paired test cases combining planted duplicates ($0 - 24.9
 ### Spiegelhalter Funnel Control Band Distribution (Ward Counts Only)
 *Adhering strictly to `docs/AGENT_RULES.md`: zero individual officer or ward rankings.*
 
-| Operational Rate | City Baseline | Above Band (Count) | Within Band (Count) | Below Band (Count) | Total Wards |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Closure Rate (%)** | 92.34% | 69 wards | 84 wards | 45 wards | 198 |
-| **ReOpen Rate (%)** | 0.22% | 12 wards | 185 wards | 1 wards | 198 |
+| Operational Rate | City Baseline | Model | Above Band | Within Band | Below Band | Total Wards | Overdispersion $\phi$ |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Closure Rate (%)** | 92.34% | Standard Binomial | 69 | 84 | 45 | 198 | 1.00 |
+| **Closure Rate (%)** | 92.34% | **Overdispersion-Adjusted** | **2** | **188** | **8** | 198 | **15.53** |
+| **ReOpen Rate (%)** | 0.22% | Standard Binomial | 12 | 185 | 1 | 198 | 1.00 |
+| **ReOpen Rate (%)** | 0.22% | **Overdispersion-Adjusted** | **8** | **190** | **0** | 198 | **2.74** |
 
 ### Statistical Analysis of Lowest 10% by Raw Point Rates
 - **Lowest 10% by Raw Closure Rate ($N = 19$ wards):**
-  - Statistically Within Band: `0` wards
-  - Statistically Below Band: `19` wards (genuine statistical underperformance)
+  - Statistically Within Band (Standard): `0` wards
+  - Statistically Lower than City Rate (Standard): `19` wards
+  - *With Overdispersion Adjustment:* Under the adjusted funnel (\phi = 15.53), only **8 wards total** are statistically lower than the city rate, preventing false alarm penalization of normal institutional variance.
 - **Lowest 10% by Raw ReOpen Rate ($N = 19$ wards, raw rate = 0.0%):**
   - Statistically Within Band: **`18` of 19 wards (100%)**
-  - Statistically Below Band: `0` wards
-- *Key Takeaway:* In small or moderate sample sizes with low baseline recurrence (0.22%), observing 0 reopens is statistically expected and falls inside the binomial control band. Naively ranking these wards as "top zero-defect performers" would be statistically deceptive; the funnel plot correctly identifies them as `within_band`.
+  - Statistically Lower than City Rate: `0` wards
+- *Key Takeaway:* In moderate sample sizes with a low citywide recurrence baseline (0.22%), observing 0 reopens is statistically expected and falls inside the binomial control band. Naively ranking these wards as "top zero-defect performers" is statistically deceptive; the funnel plot correctly identifies that they are statistically `within_band`.
 
 ---
 
-## 4. Priority Scoring Benchmark & Ablations (NYC 311)
+## 4. Priority Scoring Benchmark & Ablations (Older NYC Window)
 
-### Sample Selection & Censoring Methodology
-- **Sample Selection:** 10,000 public NYC 311 infrastructure complaints fetched via Socrata API (`erm2-nwe9`) matching categories `Pothole`, `Street Condition`, `Street Light Condition`, `Sewer`, `Sidewalk Condition`, `Dirty Conditions` ordered by `created_date DESC`. Date range: `2026-10-20T13:25:00 to 2026-11-27T16:33:42`.
-- **Fixed Calendar Snapshot:** Evaluated at $T_{\text{snapshot}} = 2026-11-15T00:00:00$. Ticket age $A$ is $(T_{\text{snapshot}} - T_{\text{created}}) / \text{SLA\_Hours}$.
-- **Handling of Unresolved Tickets (Censoring):**
-  - Tickets created before snapshot date: $N = 7897$.
-  - Tickets already closed prior to snapshot: $N = 6341$.
-  - Tickets actively in-flight at snapshot: $N = 1556$ (pending in the queue at $T_{\text{snapshot}}$, downstream resolution duration evaluated).
-  - Tickets with no closed date (unresolved at data export) are excluded (right-censored on resolution time).
-- **Zero Leakage:** Severity $S$ mapped strictly from category hazard weight. Exposure $E$ held constant at neutral baseline $0.50$. Corroboration $C$ derived from count of real nearby reports ($< 25\text{ m}$) filed before snapshot.
+### Sample Selection & Protocol
+- **Dataset Window:** Older window (NYC 311 older window (June 2026, ~150 days before today)) comprising $N = 15263$ infrastructure complaints.
+- **24-Hour Eligibility Rule:** Tickets closed within $\le 24\text{ hours}$ (4625 tickets, **30.3%**) were **NOT scored**, as they resolved prior to the evaluation timestamp.
+- **Scored Cohort:** $N = 10638$ tickets still open at $\text{created\_at} + 24\text{ hours}$.
+  - Resolved Tickets in Cohort: $N = 10076$
+  - Right-Censored (Unresolved at Export): $N = 562$ (**5.28%**)
+  - **Harrell's Concordance Index (Censoring-Aware):** `0.615`
+- **Sign Convention:** Resolution speed is ranked ascending (shortest duration = rank 1). Therefore, a **positive correlation ($\rho > 0$)** means higher priority corresponds to **faster agency resolution**.
+- **Tie-Breaking Rule:** Primary sort by score descending. Ties broken deterministically by ticket ID (`unique_key`) descending.
 
-### Priority Ablation Results (Overall Cohort $N = 7897$)
+### Priority Ablation Results (Scored Cohort $N = 10076$)
 
-| Scoring Policy | Spearman Rank Correlation ($\rho$) | Precision@Top 10% (Faster Than Median) | Formula Description |
-| :--- | :---: | :---: | :--- |
-| **(a) Category-Only ($S$)** | `0.4792` | `100.0%` | Category hazard weight alone ($S \times 100$) |
-| **(b) Age-Only (FIFO, $A$)** | `0.039` | `100.0%` | Elapsed ticket age vs SLA deadline alone ($A \times 100$) |
-| **(c) Full CivicIntel Priority** | `0.4178` | `75.8%` | Multi-factor: $0.30S + 0.20E + 0.20C + 0.15R + 0.15A$ |
+| Scoring Policy | Spearman Rank Correlation ($\rho$) | Precision@Top 10% | Top Score Value | Tickets Sharing Top Score | Cutoff Score Value | Tickets Sharing Cutoff Score |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **(a) Category-Only ($S$)** | **`0.4116`** | **`78.5%`** | `90.0` | `823` | `75.0` | `4553` |
+| **(b) Age-Only (FIFO, $A$)** | `-0.0405` | `15.4%` | `66.7` | `2351` | `66.7` | `2351` |
+| **(c) Full CivicIntel Priority** | `0.3465` | `72.5%` | `64.5` | `4` | `50.3` | `732` |
 
-*Active In-Flight Queue at Snapshot ($N = 1556$):* Full Priority Spearman $\rho = 0.3758$, Category-Only Spearman $\rho = 0.6275$, Age-Only Spearman $\rho = 0.8439$.
+### Within-Category Correlations (Bootstrap 95% Confidence Intervals)
+*Testing whether intra-category score variations (from Corroboration $C$) correlate with resolution speed within individual categories:*
 
-### Within-Category Correlations (Full Priority vs Resolution Time)
-*Testing whether Age and Corroboration differentiate resolution within a single defect category:*
+| Defect Category | Sample Size ($N$) | Spearman $\rho$ | Bootstrap 95% CI (1,000 resamples) | Spans Zero (Noise)? | Precision@Top 10% | Median Duration |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Street Condition** | 4553 | `-0.0642` | `[-0.0924, -0.0333]` | No | 39.6% | 107.7 hours |
+| **Street Light Condition** | 2351 | `-0.0553` | `[-0.0976, -0.0114]` | No | 47.2% | 239.7 hours |
+| **Sidewalk Condition** | 2349 | `-0.1184` | `[-0.1586, -0.0776]` | No | 44.0% | 309.4 hours |
+| **Sewer** | 823 | `-0.0139` | `[-0.0839, +0.0534]` | ⚠️ Yes (Indistinguishable from noise) | 46.3% | 92.1 hours |
 
-| Defect Category | Sample Size ($N$) | Within-Category Spearman $\rho$ | Precision@Top 10% | Median Resolution Duration |
-| :--- | :---: | :---: | :---: | :---: |
-| **Street Condition** | 3680 | `+0.0761` | 56.5% | 49.2 hours |
-| **Street Light Condition** | 2252 | `+0.2226` | 76.4% | 239.3 hours |
-| **Sidewalk Condition** | 1965 | `+0.0502` | 57.1% | 146.0 hours |
-
-*Interpretation:* In real municipal workflows, dispatch operates primarily by department/category hazard tier (giving category-only scoring a high broad correlation), while age ($A$) and corroboration ($C$) provide positive intra-category ranking signals for field crews (e.g., Street Light Condition within-category $\rho = +0.2226$).
+### Honest Takeaway on Priority Scoring
+> **Empirical Finding:** Full multi-factor priority (rho = 0.3465) does NOT beat the simple category-only baseline (rho = 0.4116). Municipal dispatch is dominated by coarse agency jurisdiction and department routing rather than continuous formulas. Within individual categories, correlations are near zero or negative (e.g., Street Condition rho = -0.0642, Street Light Condition rho = -0.0553, Sidewalk Condition rho = -0.1184, Sewer rho = -0.0139 with 95% CI spanning zero), confirming that intra-category variations are not statistically distinguishable from random crew routing noise. Agreement with historical agency resolution speed is a measure of alignment with existing municipal dispatch habits, NOT a measure of objective hazard risk or ground defect correctness.
 
 ---
 

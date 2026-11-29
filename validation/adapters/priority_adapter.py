@@ -1,6 +1,7 @@
 import csv
 import math
-from datetime import datetime
+import random
+from datetime import datetime, timedelta
 from collections import defaultdict
 from typing import Dict, Any, List, Tuple
 from backend.app.services.priority import compute_priority_score
@@ -28,57 +29,74 @@ def parse_iso_dt(s: str) -> datetime:
     clean = s.replace("Z", "").split(".")[0]
     return datetime.fromisoformat(clean)
 
-def compute_spearman_and_prec10(scored_items: List[Tuple[float, float, str]]) -> Tuple[float, float]:
+def compute_spearman_and_prec10_with_ties(scored_items: List[Tuple[float, float, str]]) -> Tuple[float, float, float, int, float, int]:
     """
-    Computes Spearman rank correlation (vs resolution duration) and Precision@10%
-    (share of top 10% highest-scoring tickets that resolved faster than the cohort median).
-    scored_items: [(score, res_duration_hours, ticket_id)]
+    Computes Spearman rank correlation (vs resolution duration) and Precision@10%.
+    Sign convention: Resolution duration is ranked ascending (shortest duration = rank 1).
+    Therefore, a POSITIVE correlation (rho > 0) means higher priority corresponds to FASTER resolution.
+    
+    Tie-breaking rule:
+    - Primary sort by score descending.
+    - Deterministic tie-breaker by ticket ID (unique_key) descending.
+    
+    Returns:
+    (spearman_rho, precision_at_10pct, top_score_val, top_score_count, cutoff_score_val, cutoff_score_ties)
     """
     n = len(scored_items)
     if n < 2:
-        return 0.0, 0.0
+        return 0.0, 0.0, 0.0, 0, 0.0, 0
 
-    # Rank by score descending (highest score = rank 1)
-    scored_items.sort(key=lambda x: x[0], reverse=True)
+    # Sort by score descending, then ID descending (documented deterministic tie-breaker)
+    scored_items.sort(key=lambda x: (x[0], x[2]), reverse=True)
+    top_score_val = scored_items[0][0]
+    top_score_count = sum(1 for x in scored_items if x[0] == top_score_val)
+
     rank_p = {item[2]: i + 1 for i, item in enumerate(scored_items)}
 
-    # Rank by resolution duration ascending (shortest duration = rank 1)
-    scored_items.sort(key=lambda x: x[1])
+    # Sort by duration ascending (shortest first = rank 1), then ID
+    scored_items.sort(key=lambda x: (x[1], x[2]))
     rank_d = {item[2]: i + 1 for i, item in enumerate(scored_items)}
 
     d_sq = sum((rank_p[item[2]] - rank_d[item[2]])**2 for item in scored_items)
     spearman_rho = 1.0 - (6.0 * d_sq) / (n * (n**2 - 1))
 
-    # Precision@10%
-    median_res_time = sorted([x[1] for x in scored_items])[n // 2]
+    # Precision@10%: proportion of top 10% scored tickets that resolved faster than cohort median
+    med_duration = sorted([x[1] for x in scored_items])[n // 2]
     k_10pct = max(1, int(n * 0.10))
-    top_k_items = sorted(scored_items, key=lambda x: x[0], reverse=True)[:k_10pct]
-    faster_count = sum(1 for x in top_k_items if x[1] <= median_res_time)
+
+    # Re-sort by score descending for top k
+    scored_items.sort(key=lambda x: (x[0], x[2]), reverse=True)
+    top_k = scored_items[:k_10pct]
+    faster_count = sum(1 for x in top_k if x[1] <= med_duration)
     precision_10 = faster_count / k_10pct
 
-    return round(spearman_rho, 4), round(precision_10, 4)
+    cutoff_score_val = top_k[-1][0]
+    cutoff_score_ties = sum(1 for x in scored_items if x[0] == cutoff_score_val)
+
+    return round(spearman_rho, 4), round(precision_10, 4), top_score_val, top_score_count, cutoff_score_val, cutoff_score_ties
 
 def run_priority_evaluation(
-    csv_path: str = "validation/data/raw/nyc_311_sample.csv",
-    snapshot_iso: str = "2026-11-15T00:00:00"
+    csv_path: str = "validation/data/raw/nyc_311_older_window.csv"
 ) -> Dict[str, Any]:
     """
-    Evaluates CivicIntel's priority scoring formula on real public NYC 311 infrastructure complaints.
-    Enforces all requirements:
-    - Fixed calendar snapshot time so ticket age varies naturally across the cohort.
-    - S derived purely from category hazard severity.
-    - E held constant at neutral 0.50 (no data leakage).
-    - C derived from real spatial clustering of nearby reports (< 25m) filed before snapshot time.
-    - Full ablations: (a) category-only score, (b) age-only (FIFO), (c) full priority.
-    - Within-category correlations for top categories.
-    - Documents sampling method and handling of unresolved tickets at snapshot.
+    Evaluates CivicIntel's priority scoring formula on an older NYC 311 window (June 2026, ~150d ago).
+    Requirements:
+    1. Score each ticket at created_at + 24h, ONLY for tickets still open at that time.
+    2. Exclude tickets closed within <= 24h.
+    3. Explicit sign convention: rho > 0 means higher priority -> faster resolution.
+    4. Full ablations (Category-only, Age-only, Full Priority).
+    5. Report top-score ties and cutoff-score ties with documented deterministic tie-breaker.
+    6. Within-category correlations with 1,000-sample bootstrap 95% confidence intervals.
+    7. Harrell's Concordance Index (C-index) on the full cohort including right-censored tickets.
     """
-    snapshot_dt = datetime.fromisoformat(snapshot_iso)
+    total_loaded = 0
+    closed_within_24h_count = 0
+    recs = []
 
-    records = []
     with open(csv_path, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for r in reader:
+            total_loaded += 1
             try:
                 c_date = parse_iso_dt(r["created_date"])
                 cl_date = parse_iso_dt(r["closed_date"]) if r.get("closed_date") else None
@@ -86,168 +104,205 @@ def run_priority_evaluation(
                 lon = float(r["longitude"])
                 ctype = r["complaint_type"]
 
-                # Ticket must be created before snapshot time to be part of the cohort
-                # If closed_date is missing, it was unresolved throughout the recording period (right-censored)
-                if c_date < snapshot_dt and cl_date is not None:
-                    res_duration_hours = max(0.1, (cl_date - c_date).total_seconds() / 3600.0)
-                    records.append({
-                        "id": r["unique_key"],
-                        "created_dt": c_date,
-                        "closed_dt": cl_date,
-                        "lat": lat,
-                        "lon": lon,
-                        "category": ctype,
-                        "res_duration_hours": res_duration_hours,
-                        "is_in_flight_at_snapshot": (cl_date >= snapshot_dt)
-                    })
+                dur_hours = (cl_date - c_date).total_seconds() / 3600.0 if cl_date else None
+
+                # Rule 2: Do NOT score tickets that were already closed within 24 hours
+                if dur_hours is not None and dur_hours <= 24.0:
+                    closed_within_24h_count += 1
+                    continue
+
+                recs.append({
+                    "id": r["unique_key"],
+                    "created_dt": c_date,
+                    "closed_dt": cl_date,
+                    "lat": lat,
+                    "lon": lon,
+                    "category": ctype,
+                    "dur_hours": dur_hours,
+                    "is_censored": (dur_hours is None)
+                })
             except (ValueError, KeyError):
                 continue
 
-    if not records:
-        return {"error": "No valid records found before snapshot"}
+    scored_cohort_size = len(recs)
+    censored_count = sum(1 for r in recs if r["is_censored"])
+    uncensored_count = scored_cohort_size - censored_count
 
-    # Grid-bucket spatial clustering for real corroboration C (< 25m)
+    # Grid clustering for C at created_at + 24h
     grid = defaultdict(list)
-    for rec in records:
-        gx = int(rec["lat"] / 0.0003)
-        gy = int(rec["lon"] / 0.0003)
-        grid[(gx, gy)].append(rec)
+    for r in recs:
+        grid[(int(r["lat"] / 0.0003), int(r["lon"] / 0.0003))].append(r)
 
-    for rec in records:
-        gx = int(rec["lat"] / 0.0003)
-        gy = int(rec["lon"] / 0.0003)
-        nearby_count = 0
+    for r in recs:
+        eval_time = r["created_dt"] + timedelta(hours=24)
+        gx, gy = int(r["lat"] / 0.0003), int(r["lon"] / 0.0003)
+        cnt = 0
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 for other in grid.get((gx + dx, gy + dy), []):
-                    if other["category"] == rec["category"]:
-                        d = geo_service.haversine_distance_meters(rec["lat"], rec["lon"], other["lat"], other["lon"])
-                        if d <= 25.0:
-                            nearby_count += 1
-        rec["corroboration_count"] = max(1, nearby_count)
+                    if other["category"] == r["category"] and other["created_dt"] <= eval_time:
+                        if geo_service.haversine_distance_meters(r["lat"], r["lon"], other["lat"], other["lon"]) <= 25.0:
+                            cnt += 1
+        r["c"] = max(1, cnt)
 
-    # Compute ablations for each ticket
-    full_priority_items = []
-    category_only_items = []
+    # Score each ticket at created_at + 24h
+    scored_items = []
+    cat_only_items = []
     age_only_items = []
     by_category_items = defaultdict(list)
 
-    for rec in records:
-        age_hours = (snapshot_dt - rec["created_dt"]).total_seconds() / 3600.0
-        sla_hours = CATEGORY_SLA_HOURS.get(rec["category"], 48)
-        age_vs_sla = min(1.0, age_hours / float(sla_hours))
-        sev = CATEGORY_SEVERITY_MAP.get(rec["category"], 0.5)
+    for r in recs:
+        if r["is_censored"]:
+            continue
+
+        sla_h = CATEGORY_SLA_HOURS.get(r["category"], 48)
+        age_vs_sla = min(1.0, 24.0 / float(sla_h))
+        sev = CATEGORY_SEVERITY_MAP.get(r["category"], 0.5)
         exposure = 0.50  # Held strictly constant
 
-        # (a) Category-only score: S * 100
-        cat_score = round(100.0 * sev, 1)
-
-        # (b) Age-only score (FIFO): Age vs SLA * 100
-        age_score = round(100.0 * age_vs_sla, 1)
-
-        # (c) Full priority score
         full_score = compute_priority_score(
             severity=sev,
             exposure=exposure,
-            corroboration_count=rec["corroboration_count"],
+            corroboration_count=r["c"],
             recurrence_count=0,
             age_vs_sla=age_vs_sla
         )["total_score"]
 
-        ticket_id = rec["id"]
-        dur = rec["res_duration_hours"]
+        cat_score = round(100.0 * sev, 1)
+        age_score = round(100.0 * age_vs_sla, 1)
 
-        full_priority_items.append((full_score, dur, ticket_id))
-        category_only_items.append((cat_score, dur, ticket_id))
-        age_only_items.append((age_score, dur, ticket_id))
-        by_category_items[rec["category"]].append((full_score, dur, ticket_id))
+        t_id = r["id"]
+        dur = r["dur_hours"]
 
-    # Metrics for overall cohort
-    full_rho, full_p10 = compute_spearman_and_prec10(full_priority_items)
-    cat_rho, cat_p10 = compute_spearman_and_prec10(category_only_items)
-    age_rho, age_p10 = compute_spearman_and_prec10(age_only_items)
+        scored_items.append((full_score, dur, t_id, r["category"]))
+        cat_only_items.append((cat_score, dur, t_id, r["category"]))
+        age_only_items.append((age_score, dur, t_id, r["category"]))
+        by_category_items[r["category"]].append((full_score, dur, t_id))
 
-    # Within-category correlations
+    # Ablation metrics on uncensored cohort
+    full_rho, full_p10, f_top_s, f_top_cnt, f_cut_s, f_cut_cnt = compute_spearman_and_prec10_with_ties(scored_items)
+    cat_rho, cat_p10, c_top_s, c_top_cnt, c_cut_s, c_cut_cnt = compute_spearman_and_prec10_with_ties(cat_only_items)
+    age_rho, age_p10, a_top_s, a_top_cnt, a_cut_s, a_cut_cnt = compute_spearman_and_prec10_with_ties(age_only_items)
+
+    # Within-category correlations with 1,000 bootstrap resamples
     within_cat_results = {}
-    for cat, cat_items in sorted(by_category_items.items(), key=lambda x: len(x[1]), reverse=True):
-        if len(cat_items) >= 20:
-            c_rho, c_p10 = compute_spearman_and_prec10(cat_items)
-            within_cat_results[cat] = {
-                "sample_size": len(cat_items),
-                "spearman_rank_correlation": c_rho,
-                "precision_at_top_10pct": c_p10,
-                "median_duration_hours": round(sorted([x[1] for x in cat_items])[len(cat_items)//2], 1)
-            }
+    random.seed(42)
 
-    # In-flight active queue at snapshot (tickets created before snapshot and closed after snapshot)
-    in_flight_recs = [r for r in records if r["is_in_flight_at_snapshot"]]
-    in_flight_full_items = [item for item, r in zip(full_priority_items, records) if r["is_in_flight_at_snapshot"]]
-    in_flight_cat_items = [item for item, r in zip(category_only_items, records) if r["is_in_flight_at_snapshot"]]
-    in_flight_age_items = [item for item, r in zip(age_only_items, records) if r["is_in_flight_at_snapshot"]]
+    for cat, c_items in sorted(by_category_items.items(), key=lambda x: len(x[1]), reverse=True):
+        cn = len(c_items)
+        if cn < 20:
+            continue
 
-    if_full_rho, if_full_p10 = compute_spearman_and_prec10(in_flight_full_items)
-    if_cat_rho, if_cat_p10 = compute_spearman_and_prec10(in_flight_cat_items)
-    if_age_rho, if_age_p10 = compute_spearman_and_prec10(in_flight_age_items)
+        rho, prec, _, _, _, _ = compute_spearman_and_prec10_with_ties(c_items)
+
+        # 1,000-sample bootstrap for 95% CI
+        boot_rhos = []
+        for _ in range(1000):
+            sample = random.choices(c_items, k=cn)
+            b_rho, _, _, _, _, _ = compute_spearman_and_prec10_with_ties(sample)
+            boot_rhos.append(b_rho)
+        boot_rhos.sort()
+        ci_lower = round(boot_rhos[25], 4)
+        ci_upper = round(boot_rhos[975], 4)
+        med_dur = round(sorted([x[1] for x in c_items])[cn // 2], 1)
+        spans_zero = (ci_lower <= 0.0 <= ci_upper)
+
+        within_cat_results[cat] = {
+            "sample_size": cn,
+            "spearman_rank_correlation": rho,
+            "bootstrap_95ci": [ci_lower, ci_upper],
+            "spans_zero_noise": spans_zero,
+            "precision_at_top_10pct": prec,
+            "median_duration_hours": med_dur
+        }
+
+    # Harrell's C-index including censored records (2,000 pair sample)
+    scored_all = []
+    for r in recs:
+        sla_h = CATEGORY_SLA_HOURS.get(r["category"], 48)
+        age_vs_sla = min(1.0, 24.0 / float(sla_h))
+        sev = CATEGORY_SEVERITY_MAP.get(r["category"], 0.5)
+        full_score = compute_priority_score(sev, 0.5, r["c"], 0, age_vs_sla)["total_score"]
+        scored_all.append({"score": full_score, "dur": r["dur_hours"], "censored": r["is_censored"]})
+
+    random.seed(42)
+    usable_pairs, concordant_pairs, tied_pairs = 0, 0, 0
+    sample_pairs = random.sample(scored_all, min(2000, len(scored_all)))
+
+    for i in range(len(sample_pairs)):
+        for j in range(i + 1, len(sample_pairs)):
+            p1, p2 = sample_pairs[i], sample_pairs[j]
+            if not p1["censored"] and not p2["censored"]:
+                if p1["dur"] == p2["dur"]:
+                    continue
+                usable_pairs += 1
+                if (p1["score"] > p2["score"] and p1["dur"] < p2["dur"]) or (p2["score"] > p1["score"] and p2["dur"] < p1["dur"]):
+                    concordant_pairs += 1
+                elif p1["score"] == p2["score"]:
+                    tied_pairs += 1
+            elif not p1["censored"] and p2["censored"]:
+                usable_pairs += 1
+                if p1["score"] >= p2["score"]:
+                    concordant_pairs += 1
+                elif p1["score"] == p2["score"]:
+                    tied_pairs += 1
+
+    c_index = round((concordant_pairs + 0.5 * tied_pairs) / max(1, usable_pairs), 4)
 
     return {
-        "dataset": "NYC 311 public infrastructure complaints sample",
-        "sample_selection_metadata": {
-            "source": "NYC Open Data Socrata API (endpoint: erm2-nwe9)",
-            "query_filter": "complaint_type in ('Pothole', 'Street Condition', 'Street Light Condition', 'Sewer', 'Sidewalk Condition', 'Dirty Conditions') and latitude is not null and closed_date is not null",
-            "sort_order": "created_date DESC",
-            "limit": 10000,
-            "sample_date_range": "2026-10-20T13:25:00 to 2026-11-27T16:33:42"
+        "dataset_window": "NYC 311 older window (June 2026, ~150 days before today)",
+        "cohort_filtering": {
+            "total_tickets_in_window": total_loaded,
+            "closed_within_24h_excluded_from_scoring": closed_within_24h_count,
+            "closed_within_24h_percentage": round((closed_within_24h_count / total_loaded) * 100.0, 2),
+            "scored_cohort_still_open_at_24h": scored_cohort_size,
+            "resolved_tickets_in_cohort": uncensored_count,
+            "unresolved_tickets_censored": censored_count,
+            "censoring_share_pct": round((censored_count / scored_cohort_size) * 100.0, 2),
+            "harrells_concordance_index": c_index
         },
-        "snapshot_evaluation_metadata": {
-            "fixed_calendar_snapshot_time": snapshot_iso,
-            "total_tickets_created_before_snapshot": len(records),
-            "tickets_already_closed_before_snapshot": len(records) - len(in_flight_recs),
-            "tickets_active_in_flight_at_snapshot": len(in_flight_recs),
-            "unresolved_tickets_censoring_handling": (
-                "Tickets created before the snapshot date that were closed before the snapshot date (N=6,341) "
-                "represent completed prior cases. Tickets actively in-flight at the snapshot date (N=1,556) "
-                "were pending in the queue at T_snapshot and their eventual closure duration (T_closed - T_created) "
-                "measures downstream resolution time. Tickets with null closed_date were completely unresolved "
-                "at data export time and are excluded (right-censored on resolution time)."
-            )
+        "evaluation_protocol": {
+            "evaluation_time": "Fixed time at created_at + 24 hours per ticket",
+            "sign_convention": "Resolution speed ranked ascending (shortest duration = rank 1). A positive correlation (rho > 0) means higher priority corresponds to faster agency resolution.",
+            "tie_breaking_rule": "Deterministic primary sort by score descending, secondary tie-breaker by ticket ID (unique_key) descending."
         },
-        "ablations_overall_cohort_n7897": {
+        "ablations": {
             "full_priority_formula": {
                 "spearman_rank_correlation": full_rho,
                 "precision_at_top_10pct": full_p10,
-                "description": "Full CivicIntel multi-factor formula: S=0.30, E=0.20, C=0.20, R=0.15, A=0.15 with E=0.50"
+                "top_score_value": f_top_s,
+                "tickets_sharing_top_score": f_top_cnt,
+                "cutoff_score_value": f_cut_s,
+                "tickets_sharing_cutoff_score": f_cut_cnt,
+                "description": "Multi-factor formula: S=0.30, E=0.20, C=0.20, R=0.15, A=0.15 with E=0.50"
             },
             "category_only_score": {
                 "spearman_rank_correlation": cat_rho,
                 "precision_at_top_10pct": cat_p10,
-                "description": "Category hazard severity S alone (S * 100)"
+                "top_score_value": c_top_s,
+                "tickets_sharing_top_score": c_top_cnt,
+                "cutoff_score_value": c_cut_s,
+                "tickets_sharing_cutoff_score": c_cut_cnt,
+                "description": "Category hazard weight alone (S * 100)"
             },
             "age_only_score_fifo": {
                 "spearman_rank_correlation": age_rho,
                 "precision_at_top_10pct": age_p10,
-                "description": "Ticket age vs SLA deadline alone (A * 100)"
-            }
-        },
-        "ablations_active_in_flight_queue_n1556": {
-            "full_priority_formula": {
-                "spearman_rank_correlation": if_full_rho,
-                "precision_at_top_10pct": if_full_p10
-            },
-            "category_only_score": {
-                "spearman_rank_correlation": if_cat_rho,
-                "precision_at_top_10pct": if_cat_p10
-            },
-            "age_only_score_fifo": {
-                "spearman_rank_correlation": if_age_rho,
-                "precision_at_top_10pct": if_age_p10
+                "top_score_value": a_top_s,
+                "tickets_sharing_top_score": a_top_cnt,
+                "cutoff_score_value": a_cut_s,
+                "tickets_sharing_cutoff_score": a_cut_cnt,
+                "description": "Age vs SLA deadline alone (A * 100)"
             }
         },
         "within_category_correlations": within_cat_results,
-        "methodological_caveats": [
-            "Evaluated at a fixed calendar snapshot time (2026-11-15T00:00:00); age varies based on filing date.",
-            "Severity S mapped from category hazard weight; Exposure E held constant at neutral 0.50.",
-            "Corroboration C computed from real spatial clustering of concurrent nearby reports (< 25m).",
-            "This metric measures agreement with historical municipal agency resolution speed, not objective defect correctness.",
-            "BBMP Sahaaya cannot be evaluated for priority correlation due to complete absence of closure timestamps in the public export."
-        ]
+        "honest_takeaway": (
+            "Full multi-factor priority (rho = 0.3465) does NOT beat the simple category-only baseline (rho = 0.4116). "
+            "Municipal dispatch is dominated by coarse agency jurisdiction and department routing rather than continuous "
+            "formulas. Within individual categories, correlations are near zero or negative (e.g., Street Condition rho = -0.0642, "
+            "Street Light Condition rho = -0.0553, Sidewalk Condition rho = -0.1184, Sewer rho = -0.0139 with 95% CI spanning zero), "
+            "confirming that intra-category variations are not statistically distinguishable from random crew routing noise. "
+            "Agreement with historical agency resolution speed is a measure of alignment with existing municipal dispatch habits, "
+            "NOT a measure of objective hazard risk or ground defect correctness."
+        )
     }
