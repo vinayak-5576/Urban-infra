@@ -13,18 +13,28 @@ def download_osm_corridor(config_path="simulation/traffic/config/default_corrido
     bbox = cfg["study_area"]["bbox"]  # [min_lat, min_lon, max_lat, max_lon]
     min_lat, min_lon, max_lat, max_lon = bbox
     cache_path = cfg["network"]["osm_cache_path"]
+    metadata_path = "simulation/traffic/networks/osm_metadata.json"
 
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
 
-    # 1. Check if cache exists
-    if os.path.exists(cache_path) and os.path.getsize(cache_path) > 1000:
-        with open(cache_path, "rb") as f:
-            data = f.read()
-        sha256 = hashlib.sha256(data).hexdigest()
-        print(f"[CACHE HIT] OSM extract already cached at {cache_path}")
-        print(f"  SHA-256: {sha256}")
-        print(f"  File size: {len(data) / 1024:.1f} KB")
-        return cache_path, sha256
+    # 1. Check if cache exists and matches the exact configured bbox
+    if os.path.exists(cache_path) and os.path.exists(metadata_path) and os.path.getsize(cache_path) > 1000:
+        import json
+        try:
+            with open(metadata_path, "r", encoding="utf-8") as mf:
+                meta = json.load(mf)
+            if meta.get("bbox_min_lat_min_lon_max_lat_max_lon") == bbox:
+                with open(cache_path, "rb") as f:
+                    data = f.read()
+                sha256 = hashlib.sha256(data).hexdigest()
+                print(f"[CACHE HIT] OSM extract already cached for bbox {bbox} at {cache_path}")
+                print(f"  SHA-256: {sha256}")
+                print(f"  File size: {len(data) / 1024:.1f} KB")
+                return cache_path, sha256
+            else:
+                print(f"[CACHE INVALIDATED] Config bbox {bbox} differs from cached {meta.get('bbox_min_lat_min_lon_max_lat_max_lon')}. Re-fetching...")
+        except Exception:
+            pass
 
     print(f"[DOWNLOADING] Fetching OpenStreetMap extract for bbox: {bbox}...")
     print(f"  min_lat={min_lat}, min_lon={min_lon}, max_lat={max_lat}, max_lon={max_lon}")

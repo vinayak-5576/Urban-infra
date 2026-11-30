@@ -15,8 +15,8 @@ engine:
 
 study_area:
   # OpenStreetMap Bounding Box: [min_lat, min_lon, max_lat, max_lon]
-  # Note: Must remain fixed unless explicitly approved for expansion.
-  bbox: [12.9820, 77.7250, 13.0020, 77.7600]
+  # Extended westward to min_lon 77.7100 per Option A approval to include Hoodi Junction.
+  bbox: [12.9820, 77.7100, 13.0020, 77.7600]
   corridor_axis: "East-West (Hope Farm <-> ITPL <-> Hoodi)"
   intended_landmarks:
     - name: "Hope Farm Junction"

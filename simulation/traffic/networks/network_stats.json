@@ -2,69 +2,360 @@
   "corridor_name": "Whitefield ITPL Corridor",
   "bbox": [
     12.982,
-    77.725,
+    77.71,
     13.002,
     77.76
   ],
   "osm_cache_file": "simulation/traffic/networks/osm/whitefield_corridor.osm.xml",
   "net_file": "simulation/traffic/networks/whitefield_corridor.net.xml",
   "network_statistics": {
-    "total_road_edges": 1593,
+    "total_road_edges": 2787,
     "internal_junction_edges": 0,
-    "total_junctions": 708,
-    "total_lane_kilometers": 149.67,
-    "traffic_lights_osm_tagged": 6,
+    "total_junctions": 1261,
+    "total_lane_kilometers": 234.19,
+    "traffic_lights_osm_tagged": 8,
     "traffic_lights_guessed_topology": 0,
-    "total_potential_traffic_lights": 6
+    "total_potential_traffic_lights": 8
   },
   "connectivity": {
-    "total_sccs": 27,
-    "largest_scc_edge_count": 1459,
-    "largest_scc_share_pct": 91.6
+    "total_sccs": 66,
+    "largest_scc_edge_count": 2199,
+    "largest_scc_share_pct": 78.9,
+    "secondary_scc_sizes": [
+      313,
+      40,
+      30,
+      22,
+      22
+    ]
   },
   "landmarks": [
     {
       "name": "Hope Farm Junction",
-      "target_lat": 12.9839,
-      "target_lon": 77.7517,
+      "osm_node_id": "1368828989",
+      "osm_name": "Hope Farm",
+      "lat": 12.983944,
+      "lon": 77.751722,
       "is_inside_bbox": true,
       "inside_lat": true,
       "inside_lon": true,
-      "nearest_network_edge_id": "1196267096",
-      "nearest_edge_name": "Unnamed",
-      "distance_to_nearest_edge_meters": 6.0,
-      "role": "Eastern corridor terminal & metro interchange",
-      "in_largest_scc": true
+      "nearest_geometric_edge_id": "1196267096",
+      "nearest_geometric_dist_meters": 0.7,
+      "nearest_geometric_in_lscc": true,
+      "nearest_lscc_edge_id": "1196267096",
+      "nearest_lscc_dist_meters": 0.7,
+      "role": "Eastern corridor terminal & SH-35 interchange"
     },
     {
       "name": "International Tech Park Bangalore (ITPL)",
-      "target_lat": 12.986,
-      "target_lon": 77.738,
+      "osm_node_id": "825453261",
+      "osm_name": "ITPL",
+      "lat": 12.985994,
+      "lon": 77.737841,
       "is_inside_bbox": true,
       "inside_lat": true,
       "inside_lon": true,
-      "nearest_network_edge_id": "1084458390#0",
-      "nearest_edge_name": "Unnamed",
-      "distance_to_nearest_edge_meters": 154.5,
-      "role": "Major demand attractor / tech park gate",
-      "in_largest_scc": true
+      "nearest_geometric_edge_id": "1084458390#0",
+      "nearest_geometric_dist_meters": 155.4,
+      "nearest_geometric_in_lscc": true,
+      "nearest_lscc_edge_id": "1084458390#0",
+      "nearest_lscc_dist_meters": 155.4,
+      "role": "Major tech park demand attractor / ITPL Main Road"
     },
     {
-      "name": "Hoodi Junction / Railway Flyover",
-      "target_lat": 12.9915,
-      "target_lon": 77.716,
-      "is_inside_bbox": false,
+      "name": "Hoodi Junction / Circle",
+      "osm_node_id": "974941186",
+      "osm_name": "Hoodi Circle",
+      "lat": 12.991873,
+      "lon": 77.715918,
+      "is_inside_bbox": true,
       "inside_lat": true,
-      "inside_lon": false,
-      "nearest_network_edge_id": "1084450326#1",
-      "nearest_edge_name": "Unnamed",
-      "distance_to_nearest_edge_meters": 757.4,
-      "role": "Western corridor gateway & bottleneck",
-      "in_largest_scc": false
+      "inside_lon": true,
+      "nearest_geometric_edge_id": "81834163#0",
+      "nearest_geometric_dist_meters": 19.1,
+      "nearest_geometric_in_lscc": false,
+      "nearest_lscc_edge_id": "1089723789#1",
+      "nearest_lscc_dist_meters": 37.3,
+      "role": "Western corridor gateway & bottleneck"
     }
   ],
-  "edge_count_sanity_notes": [
-    "Edge count (1593) is high because OSM models dual-carriageway divided arterials (e.g. ITPL Main Road) as separate directional one-way edges with distinct turning slip lanes at every junction."
+  "hoodi_status": {
+    "is_inside_bbox": true,
+    "geometric_nearest_edge_id": "81834163#0",
+    "geometric_dist_meters": 19.1,
+    "geometric_in_largest_scc": false,
+    "corridor_lscc_edge_id": "1089723789#1",
+    "corridor_lscc_dist_meters": 37.3
+  },
+  "itpl_gate_analysis": [
+    {
+      "gate_name": "ITPL Main Gate (ITPL Main Rd)",
+      "lat": 12.986,
+      "lon": 77.7378,
+      "tags": {
+        "entrance": "main"
+      },
+      "nearest_edge_id": "1084458390#0",
+      "nearest_edge_name": "Unnamed",
+      "distance_meters": 154.8,
+      "in_largest_scc": true,
+      "exceeds_50m_threshold": true
+    },
+    {
+      "gate_name": "ITPL Back Gate",
+      "lat": 12.9862452,
+      "lon": 77.731685,
+      "tags": {
+        "bench": "no",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "loc_name": "WHITEFIELD",
+        "name": "ITPL Back Gate",
+        "network": "BMTC",
+        "network:wikidata": "Q3345039",
+        "network:wikipedia": "en:Bengaluru Metropolitan Transport Corporation",
+        "operator": "BMTC",
+        "public_transport": "platform",
+        "shelter": "no"
+      },
+      "nearest_edge_id": "124141061#0",
+      "nearest_edge_name": "Unnamed",
+      "distance_meters": 13.8,
+      "in_largest_scc": true,
+      "exceeds_50m_threshold": false
+    },
+    {
+      "gate_name": "ITPL Back Gate",
+      "lat": 12.9864828,
+      "lon": 77.7315457,
+      "tags": {
+        "bench": "no",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "loc_name": "WHITEFIELD",
+        "name": "ITPL Back Gate",
+        "public_transport": "platform",
+        "shelter": "no"
+      },
+      "nearest_edge_id": "1127946866#0",
+      "nearest_edge_name": "Unnamed",
+      "distance_meters": 2.7,
+      "in_largest_scc": true,
+      "exceeds_50m_threshold": false
+    }
+  ],
+  "signalized_junctions": [
+    {
+      "junction_id": "cluster_12961466026_12961466027_1347565273_320242814_#1more",
+      "lat": 12.982463,
+      "lon": 77.758261,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "-103779074#1",
+        "-120114981#4",
+        "546561017#7",
+        "737162701#4"
+      ],
+      "outgoing_edge_ids": [
+        "103779074#1",
+        "120114981#1",
+        "628341400#0",
+        "737162700#0"
+      ]
+    },
+    {
+      "junction_id": "cluster_11665667049_1631443660_6137393461",
+      "lat": 12.989139,
+      "lon": 77.726811,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "1084450326#0",
+        "81524739#0"
+      ],
+      "outgoing_edge_ids": [
+        "1084450326#1",
+        "150212372#0",
+        "81524739#7"
+      ]
+    },
+    {
+      "junction_id": "954175916",
+      "lat": 12.992133,
+      "lon": 77.715584,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "1089723789#0"
+      ],
+      "outgoing_edge_ids": [
+        "1089723789#1"
+      ]
+    },
+    {
+      "junction_id": "cluster_1104241030_1104243944_11197334454_11197334455_#9more",
+      "lat": 12.983788,
+      "lon": 77.752457,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "1196267121#0",
+        "122516806#3",
+        "1311170095#0",
+        "580921886#0"
+      ],
+      "outgoing_edge_ids": [
+        "1371154258",
+        "1540002924",
+        "23213553#0",
+        "256261589#0"
+      ]
+    },
+    {
+      "junction_id": "10678693502",
+      "lat": 12.992474,
+      "lon": 77.716286,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "285395493#8"
+      ],
+      "outgoing_edge_ids": [
+        "285395493#9"
+      ]
+    },
+    {
+      "junction_id": "5281839993",
+      "lat": 12.982494,
+      "lon": 77.758118,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "546561017#1"
+      ],
+      "outgoing_edge_ids": [
+        "546561017#7"
+      ]
+    },
+    {
+      "junction_id": "12961423914",
+      "lat": 12.982967,
+      "lon": 77.76215,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "737162700#0"
+      ],
+      "outgoing_edge_ids": [
+        "737162700#1"
+      ]
+    },
+    {
+      "junction_id": "12961423913",
+      "lat": 12.982902,
+      "lon": 77.762127,
+      "junction_type": "traffic_light",
+      "road_names": [],
+      "incoming_edge_ids": [
+        "737162701#0"
+      ],
+      "outgoing_edge_ids": [
+        "737162701#1"
+      ]
+    }
+  ],
+  "top_unsignalized_corridor_junctions": [
+    {
+      "junction_id": "cluster_6152718048_6152718050_7398254549_9700106384",
+      "lat": 13.001021,
+      "lon": 77.754422,
+      "junction_type": "priority",
+      "incoming_count": 5,
+      "outgoing_count": 5,
+      "road_names": []
+    },
+    {
+      "junction_id": "cluster_10678689488_10678689527_10678689530_12638053896",
+      "lat": 12.982268,
+      "lon": 77.743728,
+      "junction_type": "priority",
+      "incoming_count": 5,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "1188748702",
+      "lat": 12.99693,
+      "lon": 77.719893,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "1188748700",
+      "lat": 12.997408,
+      "lon": 77.720053,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "10149222057",
+      "lat": 12.997492,
+      "lon": 77.719796,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "cluster_10149222051_7437994500",
+      "lat": 12.997314,
+      "lon": 77.72034,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "cluster_10149222053_10149222055",
+      "lat": 12.997216,
+      "lon": 77.720636,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "cluster_1384847847_1584707833",
+      "lat": 12.992118,
+      "lon": 77.748409,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "9700106366",
+      "lat": 12.993374,
+      "lon": 77.751174,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    },
+    {
+      "junction_id": "6536537254",
+      "lat": 12.998446,
+      "lon": 77.757547,
+      "junction_type": "priority",
+      "incoming_count": 4,
+      "outgoing_count": 4,
+      "road_names": []
+    }
   ],
   "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
 }

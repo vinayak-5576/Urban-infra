@@ -1,13 +1,13 @@
 {
-  "download_timestamp_utc": "2026-11-29T16:34:28.024242+00:00",
+  "download_timestamp_utc": "2026-11-29T16:41:26.372645+00:00",
   "bbox_min_lat_min_lon_max_lat_max_lon": [
     12.982,
-    77.725,
+    77.71,
     13.002,
     77.76
   ],
-  "sha256": "47e0245b26dfcd9820768541b6f069d716d166cba9fc972f993834bb905cdf5d",
-  "file_size_bytes": 7568702,
+  "sha256": "42ba59c7a0f40d19b1acb5c64a7ca454282045ab0fa5e1cf0b17360231f1958b",
+  "file_size_bytes": 11751334,
   "cached_file": "simulation/traffic/networks/osm/whitefield_corridor.osm.xml",
   "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
 }
