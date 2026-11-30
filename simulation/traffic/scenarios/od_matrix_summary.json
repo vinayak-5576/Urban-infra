@@ -1,21 +1,26 @@
 {
-  "total_vehicles": 2700,
-  "simulation_duration_seconds": 3600,
-  "demand_rate_vehicles_per_hour": 2700.0,
+  "total_vehicles_generated": 3374,
+  "warmup_vehicles": 674,
+  "measurement_cohort_vehicles": 2700,
+  "warmup_duration_seconds": 900,
+  "measurement_duration_seconds": 3600,
+  "drain_duration_seconds": 900,
+  "simulation_duration_seconds": 5400,
+  "measurement_demand_rate_vehicles_per_hour": 2700.0,
   "demand_multiplier": 1.5,
   "routing_method": "static_shortest_path_duarouter",
   "routing_limitation": "Static shortest-path routing does not model dynamic en-route re-routing in response to downstream congestion or queues.",
   "vehicle_type_counts": {
-    "auto_rickshaw": 277,
-    "bus": 154,
-    "passenger_car": 1495,
-    "two_wheeler": 774
+    "auto_rickshaw": 316,
+    "bus": 186,
+    "passenger_car": 1858,
+    "two_wheeler": 1014
   },
   "vehicle_type_shares": {
-    "auto_rickshaw": 10.3,
-    "bus": 5.7,
-    "passenger_car": 55.4,
-    "two_wheeler": 28.7
+    "auto_rickshaw": 9.4,
+    "bus": 5.5,
+    "passenger_car": 55.1,
+    "two_wheeler": 30.1
   },
   "od_pair_trip_counts": {
     "GW_WEST -> GW_EAST": 540,

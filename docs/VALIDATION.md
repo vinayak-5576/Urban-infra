@@ -1,6 +1,6 @@
 # CivicIntel Empirical Validation Report (Stage S1 / S1.2)
 
-> **Date:** 2026-11-29T16:18:23.008568+00:00  
+> **Date:** 2026-11-30T04:55:50.045101+00:00  
 > **Status:** Stage S1.2 Complete (Empirical Evidence Checkpoint)  
 > **Reproduce Command:** `python validation/run_all_validation.py`
 

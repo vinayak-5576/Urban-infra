@@ -28,6 +28,8 @@ ROUTES_DEF = [
         "route_id": "R1_HOPE_FARM_TO_ITPL",
         "name": "Hope Farm Junction to ITPL (Westbound)",
         "corridor_axis": "Westbound",
+        "calibratable": True,
+        "calibration_notes": "Suitable for calibration against Google Maps typical times (direct corridor alignment, circuity 0.95)",
         "origin_name": "Hope Farm Junction",
         "origin_edge_id": "1196267096",
         "dest_name": "ITPL Main Gate",
@@ -41,6 +43,8 @@ ROUTES_DEF = [
         "route_id": "R2_ITPL_TO_HOPE_FARM",
         "name": "ITPL to Hope Farm Junction (Eastbound)",
         "corridor_axis": "Eastbound",
+        "calibratable": True,
+        "calibration_notes": "Suitable for calibration against Google Maps typical times (direct corridor alignment, circuity 1.14)",
         "origin_name": "ITPL Main Gate",
         "origin_edge_id": "1315453451#2",
         "dest_name": "Hope Farm Junction",
@@ -54,6 +58,8 @@ ROUTES_DEF = [
         "route_id": "R3_HOODI_TO_ITPL",
         "name": "Hoodi Circle to ITPL (Eastbound)",
         "corridor_axis": "Eastbound",
+        "calibratable": True,
+        "calibration_notes": "Suitable for calibration against Google Maps typical times (direct corridor alignment, circuity 0.94)",
         "origin_name": "Hoodi Circle",
         "origin_edge_id": "1089723789#1",
         "dest_name": "ITPL Main Gate",
@@ -67,6 +73,8 @@ ROUTES_DEF = [
         "route_id": "R4_ITPL_TO_HOODI",
         "name": "ITPL to Hoodi Circle (Westbound)",
         "corridor_axis": "Westbound",
+        "calibratable": False,
+        "calibration_notes": "NOT SUITABLE FOR CALIBRATION: At Hoodi Circle (node 954175977), grade separation and lack of physical westbound-to-eastbound turnaround in OSM forces traffic onto northern residential street 1207718112#1 (+1.5 km detour, circuity 1.56). This detour does not match Google Maps corridor routing.",
         "origin_name": "ITPL Main Gate",
         "origin_edge_id": "1084458390#0",
         "dest_name": "Hoodi Circle",
@@ -103,6 +111,8 @@ def main():
             "route_id": r["route_id"],
             "name": r["name"],
             "corridor_axis": r["corridor_axis"],
+            "calibratable": r["calibratable"],
+            "calibration_notes": r["calibration_notes"],
             "origin_name": r["origin_name"],
             "origin_lat": round(s_lat, 6),
             "origin_lon": round(s_lon, 6),
@@ -124,10 +134,10 @@ def main():
             "edge_sequence": " ".join(e.getID() for e in path)
         }
         rows.append(row)
-        print(f"Generated route {row['route_id']}: Length={row['length_meters']}m, Straight-line={row['straight_line_distance_meters']}m (Circuity={row['circuity_ratio']}), Free-flow time={row['free_flow_travel_time_seconds']}s")
+        print(f"Generated route {row['route_id']}: Length={row['length_meters']}m, Straight-line={row['straight_line_distance_meters']}m (Circuity={row['circuity_ratio']}), Free-flow time={row['free_flow_travel_time_seconds']}s, Calibratable={row['calibratable']}")
 
     fieldnames = [
-        "route_id", "name", "corridor_axis",
+        "route_id", "name", "corridor_axis", "calibratable", "calibration_notes",
         "origin_name", "origin_lat", "origin_lon", "origin_edge_id",
         "dest_name", "dest_lat", "dest_lon", "dest_edge_id",
         "via_name", "via_lat", "via_lon", "via_edge_id",
@@ -141,7 +151,7 @@ def main():
         writer.writerows(rows)
     print(f"Wrote {OUTPUT_CSV}")
 
-    # Also keep calibration template updated
+    # Also keep calibration template updated (only calibratable routes are included for travel time entry)
     template_fields = [
         "route_id", "day_of_week", "hour_of_day",
         "google_maps_typical_time_min_seconds",
@@ -151,16 +161,28 @@ def main():
     ]
     template_rows = []
     for r in rows:
-        for h in [8, 9, 10, 17, 18, 19]:
-            template_rows.append({
-                "route_id": r["route_id"],
-                "day_of_week": "Wednesday",
-                "hour_of_day": h,
-                "google_maps_typical_time_min_seconds": "",
-                "google_maps_typical_time_max_seconds": "",
-                "google_maps_typical_time_mid_seconds": "",
-                "source_notes": "Awaiting manual entry from Google Maps typical travel times"
-            })
+        if r["calibratable"]:
+            for h in [8, 9, 10, 17, 18, 19]:
+                template_rows.append({
+                    "route_id": r["route_id"],
+                    "day_of_week": "Wednesday",
+                    "hour_of_day": h,
+                    "google_maps_typical_time_min_seconds": "",
+                    "google_maps_typical_time_max_seconds": "",
+                    "google_maps_typical_time_mid_seconds": "",
+                    "source_notes": "Awaiting manual entry from Google Maps typical travel times"
+                })
+        else:
+            for h in [8, 9, 10, 17, 18, 19]:
+                template_rows.append({
+                    "route_id": r["route_id"],
+                    "day_of_week": "Wednesday",
+                    "hour_of_day": h,
+                    "google_maps_typical_time_min_seconds": "",
+                    "google_maps_typical_time_max_seconds": "",
+                    "google_maps_typical_time_mid_seconds": "",
+                    "source_notes": "EXCLUDED FROM CALIBRATION: Detour artifact at Hoodi Circle"
+                })
     with open(TEMPLATE_CSV, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=template_fields)
         writer.writeheader()

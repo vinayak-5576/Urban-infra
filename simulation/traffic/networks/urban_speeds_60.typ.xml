@@ -1,0 +1,11 @@
+<types>
+  <type id="highway.primary" speed="16.67"/>
+  <type id="highway.primary_link" speed="16.67"/>
+  <type id="highway.secondary" speed="16.67"/>
+  <type id="highway.secondary_link" speed="16.67"/>
+  <type id="highway.tertiary" speed="11.11"/>
+  <type id="highway.tertiary_link" speed="11.11"/>
+  <type id="highway.residential" speed="8.33"/>
+  <type id="highway.unclassified" speed="8.33"/>
+  <type id="highway.living_street" speed="5.56"/>
+</types>

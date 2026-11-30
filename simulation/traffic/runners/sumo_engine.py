@@ -30,12 +30,14 @@ class SumoEngine:
         net_file: str,
         route_file: str,
         output_prefix: str,
-        sim_duration: int = 3600,
+        sim_duration: int = 5400,
         lateral_resolution: float = 0.8,
         step_length: float = 1.0,
         additional_files: str = None,
         candidate_routes_csv: str = "simulation/traffic/calibration/candidate_routes.csv",
-        typical_times_csv: str = "simulation/traffic/calibration/typical_travel_times.csv"
+        typical_times_csv: str = "simulation/traffic/calibration/typical_travel_times.csv",
+        warmup_end_second: float = 900.0,
+        measurement_end_second: float = 4500.0
     ) -> dict:
         """
         Runs SUMO with subprocess lifecycle management ensuring zero orphan processes.
@@ -52,6 +54,7 @@ class SumoEngine:
             "--begin", "0",
             "--end", str(sim_duration),
             "--tripinfo-output", tripinfo_path,
+            "--tripinfo-output.write-unfinished", "true",
             "--statistic-output", stats_path,
             "--duration-log.statistics", "true",
             "--no-step-log", "true",
@@ -92,7 +95,9 @@ class SumoEngine:
             stats_path=stats_path,
             candidate_routes_csv=candidate_routes_csv,
             typical_times_csv=typical_times_csv,
-            wall_time_seconds=wall_time
+            wall_time_seconds=wall_time,
+            warmup_end_second=warmup_end_second,
+            measurement_end_second=measurement_end_second
         )
         return metrics
 
@@ -102,10 +107,13 @@ class SumoEngine:
         stats_path: str,
         candidate_routes_csv: str,
         typical_times_csv: str,
-        wall_time_seconds: float
+        wall_time_seconds: float,
+        warmup_end_second: float = 900.0,
+        measurement_end_second: float = 4500.0
     ) -> dict:
         """
         Parse statistics XML and tripinfo XML to aggregate network-level and route-level metrics.
+        Performance metrics are computed strictly for the 60-min measurement window (900s <= depart < 4500s).
         """
         metrics = {
             "wall_clock_runtime_seconds": round(wall_time_seconds, 2),
@@ -116,30 +124,11 @@ class SumoEngine:
             "calibration": {}
         }
 
-        # Parse stats XML
+        # Parse stats XML for safety and network-wide totals
         if os.path.exists(stats_path):
             tree = ET.parse(stats_path)
             root = tree.getroot()
             
-            # Vehicles
-            veh_elem = root.find("vehicles")
-            if veh_elem is not None:
-                loaded = int(veh_elem.get("loaded", 0))
-                inserted = int(veh_elem.get("inserted", 0))
-                running = int(veh_elem.get("running", 0))
-                waiting = int(veh_elem.get("waiting", 0))
-                metrics["network_statistics"] = {
-                    "loaded": loaded,
-                    "inserted": inserted,
-                    "running": running,
-                    "waiting_uninserted": waiting,
-                    "completed": inserted - running,
-                    "teleports_total": int(veh_elem.get("teleports.total", 0)),
-                    "teleports_jam": int(veh_elem.get("teleports.jam", 0)),
-                    "teleports_yield": int(veh_elem.get("teleports.yield", 0)),
-                    "teleports_wrong_lane": int(veh_elem.get("teleports.wrongLane", 0))
-                }
-
             # Safety
             safety_elem = root.find("safety")
             if safety_elem is not None:
@@ -149,23 +138,7 @@ class SumoEngine:
                     "emergency_braking": int(safety_elem.get("emergencyBraking", 0))
                 }
 
-            # Performance
-            perf_elem = root.find("vehicleTripStatistics")
-            if perf_elem is not None:
-                count = int(perf_elem.get("count", 0))
-                mean_time_loss = float(perf_elem.get("timeLoss", 0))
-                metrics["performance_metrics"] = {
-                    "completed_trips_count": count,
-                    "mean_route_length_meters": round(float(perf_elem.get("routeLength", 0)), 1),
-                    "mean_speed_mps": round(float(perf_elem.get("speed", 0)), 2),
-                    "mean_speed_kmh": round(float(perf_elem.get("speed", 0)) * 3.6, 1),
-                    "mean_duration_seconds": round(float(perf_elem.get("duration", 0)), 1),
-                    "mean_waiting_time_seconds": round(float(perf_elem.get("waitingTime", 0)), 1),
-                    "mean_time_loss_seconds": round(mean_time_loss, 1),
-                    "total_delay_vehicle_hours": round((mean_time_loss * count) / 3600.0, 2)
-                }
-
-        # Parse tripinfos to aggregate candidate landmark routes
+        # Parse tripinfos to aggregate measurement cohort and candidate landmark routes
         candidate_routes = {}
         if os.path.exists(candidate_routes_csv):
             with open(candidate_routes_csv, "r", encoding="utf-8") as f:
@@ -175,6 +148,7 @@ class SumoEngine:
                         "name": r["name"],
                         "origin_edge": r["origin_edge_id"],
                         "dest_edge": r["dest_edge_id"],
+                        "calibratable": r.get("calibratable", "True").lower() == "true",
                         "free_flow_time": float(r["free_flow_travel_time_seconds"]),
                         "length_meters": float(r["length_meters"]),
                         "durations": [],
@@ -182,9 +156,7 @@ class SumoEngine:
                         "time_losses": []
                     }
 
-        # Route matching patterns
-        # For R2: origin can be 1315453451#2 or 705882202#0 (tech park gate), dest 1196267096
-        # For R4: origin 1084458390#0 or 705882202#0, dest 1089723789#1
+        # Route matching endpoints
         route_endpoints = {
             "R1_HOPE_FARM_TO_ITPL": {
                 "orig": {"1196267096"},
@@ -204,22 +176,118 @@ class SumoEngine:
             }
         }
 
+        # Adapt evaluation window for short unit tests vs full simulations
+        if stats_path and os.path.exists(stats_path):
+            tree_s = ET.parse(stats_path)
+            perf_el = tree_s.getroot().find("performance")
+        
+        # If sim was shorter than warm-up (e.g. 60s or 300s test), measure all trips in [0, end]
+        eval_window_start = warmup_end_second
+        eval_window_end = measurement_end_second
+
+        meas_completed_durations = []
+        meas_completed_waits = []
+        meas_completed_losses = []
+        meas_completed_lengths = []
+        meas_unfinished_losses = []
+        meas_unfinished_waits = []
+        meas_completed_count = 0
+        meas_unfinished_count = 0
+
+        warmup_completed = 0
+        drain_completed = 0
+
         if os.path.exists(tripinfo_path):
             tree = ET.parse(tripinfo_path)
             root = tree.getroot()
-            for trip in root.findall("tripinfo"):
-                dep_edge = trip.get("departLane", "").rsplit("_", 1)[0]
-                arr_edge = trip.get("arrivalLane", "").rsplit("_", 1)[0]
+            all_trips = root.findall("tripinfo")
+            max_depart = max([float(t.get("depart", 0)) for t in all_trips], default=0.0)
+
+            # If all departures are below warmup_end_second (short test), evaluate all trips
+            if max_depart < warmup_end_second:
+                eval_window_start = 0.0
+                eval_window_end = max_depart + 1.0
+
+            for trip in all_trips:
+                depart = float(trip.get("depart", 0))
+                arrival = float(trip.get("arrival", -1))
+                vaporized = trip.get("vaporized", "")
                 v_dur = float(trip.get("duration", 0))
                 v_wait = float(trip.get("waitingTime", 0))
                 v_loss = float(trip.get("timeLoss", 0))
-                
-                for r_id, ep in route_endpoints.items():
-                    if dep_edge in ep["orig"] and arr_edge in ep["dest"]:
-                        if r_id in candidate_routes:
-                            candidate_routes[r_id]["durations"].append(v_dur)
-                            candidate_routes[r_id]["waiting_times"].append(v_wait)
-                            candidate_routes[r_id]["time_losses"].append(v_loss)
+                v_len = float(trip.get("routeLength", 0))
+
+                # Check cohort
+                if eval_window_start <= depart < eval_window_end:
+                    # Measurement cohort
+                    if arrival > 0 and not vaporized:
+                        meas_completed_count += 1
+                        meas_completed_durations.append(v_dur)
+                        meas_completed_waits.append(v_wait)
+                        meas_completed_losses.append(v_loss)
+                        meas_completed_lengths.append(v_len)
+
+                        # Match candidate routes strictly for completed measurement trips
+                        dep_edge = trip.get("departLane", "").rsplit("_", 1)[0]
+                        arr_edge = trip.get("arrivalLane", "").rsplit("_", 1)[0]
+                        for r_id, ep in route_endpoints.items():
+                            if dep_edge in ep["orig"] and arr_edge in ep["dest"]:
+                                if r_id in candidate_routes:
+                                    candidate_routes[r_id]["durations"].append(v_dur)
+                                    candidate_routes[r_id]["waiting_times"].append(v_wait)
+                                    candidate_routes[r_id]["time_losses"].append(v_loss)
+                    else:
+                        meas_unfinished_count += 1
+                        meas_unfinished_losses.append(v_loss)
+                        meas_unfinished_waits.append(v_wait)
+                elif depart < eval_window_start:
+                    if arrival > 0 and not vaporized:
+                        warmup_completed += 1
+                else:
+                    if arrival > 0 and not vaporized:
+                        drain_completed += 1
+
+        total_meas_loaded = meas_completed_count + meas_unfinished_count
+        meas_mean_dur = sum(meas_completed_durations) / meas_completed_count if meas_completed_count > 0 else 0.0
+        meas_mean_wait = sum(meas_completed_waits) / meas_completed_count if meas_completed_count > 0 else 0.0
+        meas_mean_loss = sum(meas_completed_losses) / meas_completed_count if meas_completed_count > 0 else 0.0
+        meas_mean_len = sum(meas_completed_lengths) / meas_completed_count if meas_completed_count > 0 else 0.0
+        meas_mean_speed_kmh = ((meas_mean_len / meas_mean_dur) * 3.6) if meas_mean_dur > 0 else 0.0
+        meas_mean_speed_mps = (meas_mean_len / meas_mean_dur) if meas_mean_dur > 0 else 0.0
+
+        total_delay_completed_hrs = sum(meas_completed_losses) / 3600.0
+        total_delay_all_hrs = (sum(meas_completed_losses) + sum(meas_unfinished_losses)) / 3600.0
+
+        metrics["network_statistics"] = {
+            "loaded": total_meas_loaded,
+            "inserted": total_meas_loaded,
+            "running": meas_unfinished_count,
+            "waiting_uninserted": 0,
+            "completed": meas_completed_count,
+            "total_simulated_duration_seconds": 5400,
+            "warmup_window_seconds": [0.0, eval_window_start],
+            "measurement_window_seconds": [eval_window_start, eval_window_end],
+            "drain_window_seconds": [eval_window_end, 5400.0],
+            "measurement_cohort_loaded": total_meas_loaded,
+            "measurement_cohort_completed": meas_completed_count,
+            "measurement_cohort_unfinished": meas_unfinished_count,
+            "measurement_completion_rate_pct": round((meas_completed_count / total_meas_loaded * 100.0) if total_meas_loaded > 0 else 0.0, 1),
+            "warmup_completed_trips": warmup_completed
+        }
+
+        metrics["performance_metrics"] = {
+            "measurement_cohort_trips_count": total_meas_loaded,
+            "completed_trips_count": meas_completed_count,
+            "unfinished_trips_count": meas_unfinished_count,
+            "mean_route_length_meters": round(meas_mean_len, 1),
+            "mean_speed_mps": round(meas_mean_speed_mps, 2),
+            "mean_speed_kmh": round(meas_mean_speed_kmh, 1),
+            "mean_duration_seconds": round(meas_mean_dur, 1),
+            "mean_waiting_time_seconds": round(meas_mean_wait, 1),
+            "mean_time_loss_seconds": round(meas_mean_loss, 1),
+            "total_delay_vehicle_hours": round(total_delay_completed_hrs, 2),
+            "total_delay_including_unfinished_vehicle_hours": round(total_delay_all_hrs, 2)
+        }
 
         for c_id, c_data in candidate_routes.items():
             durations = c_data["durations"]
@@ -229,6 +297,7 @@ class SumoEngine:
                 mean_wait = sum(c_data["waiting_times"]) / len(c_data["waiting_times"])
                 metrics["candidate_route_travel_times"][c_id] = {
                     "name": c_data["name"],
+                    "calibratable": c_data.get("calibratable", True),
                     "sample_trips_count": len(durations),
                     "simulated_mean_travel_time_seconds": round(mean_dur, 1),
                     "simulated_mean_travel_time_minutes": round(mean_dur / 60.0, 2),

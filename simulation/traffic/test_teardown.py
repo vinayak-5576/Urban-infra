@@ -18,7 +18,10 @@ def test_sumo_engine_timeout_teardown():
     # We test that the process is guaranteed killed and does not remain in process list
     # We launch a test with a short timeout and check cleanup
     net_file = "simulation/traffic/networks/whitefield_corridor.net.xml"
-    route_file = "simulation/traffic/scenarios/whitefield_corridor_baseline.rou.xml"
+    route_file = "simulation/traffic/scenarios/baseline_seed_42.rou.xml"
+    if not os.path.exists(route_file):
+        from simulation.traffic.scenarios.demand_generator import generate_demand
+        generate_demand("simulation/traffic/config/default_corridor_whitefield.yaml", route_file, seed=42)
 
     # Start a dummy process or runner with small sim_duration to verify exit code
     metrics = engine.run_simulation(

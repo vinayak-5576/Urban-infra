@@ -8,21 +8,48 @@
   ],
   "osm_cache_file": "simulation/traffic/networks/osm/whitefield_corridor.osm.xml",
   "net_file": "simulation/traffic/networks/whitefield_corridor.net.xml",
+  "network_files": {
+    "variant_A": {
+      "path": "simulation/traffic/networks/whitefield_corridor.net.xml",
+      "sha256": "13133b537cc12f3346c8e4109c64e7e5db74203f5b65942933cacddb6a4c0857",
+      "description": "Baseline: OSM-tagged traffic signals, 50 km/h arterial speed cap"
+    },
+    "variant_B": {
+      "path": "simulation/traffic/networks/whitefield_corridor_variant_b.net.xml",
+      "sha256": "42aa096d9a538ee7644732293061623e072159b4cf0f46e902cd53e3fc0406f0",
+      "description": "Variant A + Candidate signals (ITPL Main Gate & Big Bazaar)"
+    },
+    "variant_C": {
+      "path": "simulation/traffic/networks/whitefield_corridor_tls_guess.net.xml",
+      "sha256": "d6bf9394b348001c473a03687b85b3706692645603d2befe66d93bc1410a8516",
+      "description": "Synthetic heuristic comparison (--tls.guess true)"
+    },
+    "sensitivity_arterial_40": {
+      "path": "simulation/traffic/networks/whitefield_corridor_speed_40.net.xml",
+      "sha256": "63a5cef8fc81eb54c8ffa95bb3e1cfa296ae4647a72c6b8e3d09c3c3c3bf76aa",
+      "description": "Sensitivity: Untagged arterial capped at 40 km/h"
+    },
+    "sensitivity_arterial_60": {
+      "path": "simulation/traffic/networks/whitefield_corridor_speed_60.net.xml",
+      "sha256": "0c5f2ebe2aefa98edc8496cf039106440cef3b11cb36de9a456936c4c0da383d",
+      "description": "Sensitivity: Untagged arterial capped at 60 km/h"
+    }
+  },
   "network_statistics": {
-    "total_road_edges": 2787,
+    "total_road_edges": 2780,
     "internal_junction_edges": 0,
-    "total_junctions": 1261,
-    "total_lane_kilometers": 234.19,
+    "total_junctions": 1254,
+    "total_lane_kilometers": 232.98,
     "traffic_lights_osm_tagged": 8,
-    "traffic_lights_guessed_topology": 0,
-    "total_potential_traffic_lights": 8
+    "traffic_lights_guessed_topology": 5,
+    "total_potential_traffic_lights": 13
   },
   "connectivity": {
-    "total_sccs": 66,
-    "largest_scc_edge_count": 2199,
-    "largest_scc_share_pct": 78.9,
+    "total_sccs": 64,
+    "largest_scc_edge_count": 2195,
+    "largest_scc_share_pct": 79.0,
     "secondary_scc_sizes": [
-      313,
+      312,
       40,
       30,
       22,
@@ -267,143 +294,95 @@
   ],
   "top_unsignalized_corridor_junctions": [
     {
-      "junction_id": "cluster_6152718048_6152718050_7398254549_9700106384",
-      "lat": 13.001021,
-      "lon": 77.754422,
-      "junction_type": "priority",
-      "incoming_count": 5,
-      "outgoing_count": 5,
-      "road_names": []
-    },
-    {
-      "junction_id": "cluster_10678689488_10678689527_10678689530_12638053896",
-      "lat": 12.982268,
-      "lon": 77.743728,
-      "junction_type": "priority",
-      "incoming_count": 5,
-      "outgoing_count": 4,
-      "road_names": []
-    },
-    {
-      "junction_id": "1188748702",
-      "lat": 12.99693,
-      "lon": 77.719893,
+      "junction_id": "cluster_13952127843_6180830836",
+      "lat": 13.001079,
+      "lon": 77.714539,
       "junction_type": "priority",
       "incoming_count": 4,
       "outgoing_count": 4,
       "road_names": []
     },
     {
-      "junction_id": "1188748700",
-      "lat": 12.997408,
-      "lon": 77.720053,
+      "junction_id": "cluster_11049778464_1224890408",
+      "lat": 12.992846,
+      "lon": 77.757053,
       "junction_type": "priority",
       "incoming_count": 4,
       "outgoing_count": 4,
       "road_names": []
     },
     {
-      "junction_id": "10149222057",
-      "lat": 12.997492,
-      "lon": 77.719796,
+      "junction_id": "cluster_10271628744_1116410493",
+      "lat": 12.99455,
+      "lon": 77.717778,
       "junction_type": "priority",
       "incoming_count": 4,
       "outgoing_count": 4,
       "road_names": []
     },
     {
-      "junction_id": "cluster_10149222051_7437994500",
-      "lat": 12.997314,
-      "lon": 77.72034,
+      "junction_id": "cluster_1198163774_1374397406_7466386826",
+      "lat": 12.985337,
+      "lon": 77.747793,
       "junction_type": "priority",
       "incoming_count": 4,
       "outgoing_count": 4,
       "road_names": []
     },
     {
-      "junction_id": "cluster_10149222053_10149222055",
-      "lat": 12.997216,
-      "lon": 77.720636,
+      "junction_id": "cluster_10271628741_1383248228",
+      "lat": 12.993565,
+      "lon": 77.717246,
       "junction_type": "priority",
-      "incoming_count": 4,
-      "outgoing_count": 4,
+      "incoming_count": 3,
+      "outgoing_count": 3,
       "road_names": []
     },
     {
-      "junction_id": "cluster_1384847847_1584707833",
-      "lat": 12.992118,
-      "lon": 77.748409,
+      "junction_id": "cluster_1368829015_2048248823",
+      "lat": 12.99364,
+      "lon": 77.757479,
       "junction_type": "priority",
-      "incoming_count": 4,
-      "outgoing_count": 4,
+      "incoming_count": 3,
+      "outgoing_count": 3,
       "road_names": []
     },
     {
-      "junction_id": "9700106366",
-      "lat": 12.993374,
-      "lon": 77.751174,
+      "junction_id": "cluster_10003961939_11586123741",
+      "lat": 12.994839,
+      "lon": 77.717902,
       "junction_type": "priority",
-      "incoming_count": 4,
-      "outgoing_count": 4,
+      "incoming_count": 3,
+      "outgoing_count": 3,
       "road_names": []
     },
     {
-      "junction_id": "6536537254",
-      "lat": 12.998446,
-      "lon": 77.757547,
+      "junction_id": "14162097464",
+      "lat": 12.984872,
+      "lon": 77.752826,
       "junction_type": "priority",
-      "incoming_count": 4,
-      "outgoing_count": 4,
+      "incoming_count": 3,
+      "outgoing_count": 3,
+      "road_names": []
+    },
+    {
+      "junction_id": "14162097459",
+      "lat": 12.985039,
+      "lon": 77.752902,
+      "junction_type": "priority",
+      "incoming_count": 3,
+      "outgoing_count": 3,
+      "road_names": []
+    },
+    {
+      "junction_id": "14161337330",
+      "lat": 13.002239,
+      "lon": 77.712886,
+      "junction_type": "priority",
+      "incoming_count": 3,
+      "outgoing_count": 3,
       "road_names": []
     }
   ],
-  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
-  "excluded_edges_analysis": {
-    "total_edges": 2787,
-    "lscc_edges": 2199,
-    "lscc_share_pct": 78.9,
-    "excluded_edges_count": 588,
-    "excluded_edges_share_pct": 21.1,
-    "geographic_breakdown": {
-      "western_pocket_south_of_hoodi": {
-        "count": 329,
-        "share_pct": 56.0,
-        "description": "Secondary strongly connected component (size 313) in residential layouts south of Hoodi Circle, separated by one-way feeder links"
-      },
-      "boundary_cutoffs": {
-        "count": 237,
-        "share_pct": 40.3,
-        "description": "Road stubs exiting the bounding box boundaries without returning edges in study area"
-      },
-      "northern_residential_pockets": {
-        "count": 17,
-        "share_pct": 2.9,
-        "description": "Internal cul-de-sacs and dead-ends in Sadaramangala residential layouts"
-      },
-      "southern_residential_cul_de_sacs": {
-        "count": 5,
-        "share_pct": 0.9,
-        "description": "Dead-end residential alleyways in Hagadur/Immadihalli"
-      }
-    },
-    "traffic_lights_outside_lscc": [
-      {
-        "junction_id": "12961423914",
-        "lat": 12.982967,
-        "lon": 77.76215,
-        "reason": "Located at lon 77.76215 > 77.7600 bounding box boundary on outbound dead-end connector"
-      },
-      {
-        "junction_id": "12961423913",
-        "lat": 12.982902,
-        "lon": 77.762127,
-        "reason": "Located at lon 77.762127 > 77.7600 bounding box boundary on outbound dead-end connector"
-      }
-    ],
-    "corridor_landmarks_in_lscc": {
-      "Hope Farm Junction": true,
-      "ITPL Main Gate": true,
-      "Hoodi Junction / Circle": true
-    }
-  }
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
 }

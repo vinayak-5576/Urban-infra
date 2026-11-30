@@ -152,38 +152,59 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     vtype_weights = [vmix[k] for k in vtype_choices]
     
     multiplier = cfg["assumptions"].get("demand_multiplier", 1.0)
-    sim_duration = 3600  # 1 hour simulation
+    
+    # 15-min warm-up (0-900s), 60-min measurement window (900-4500s), 15-min drain (4500-5400s)
+    warmup_duration = 900
+    measurement_duration = 3600
+    drain_duration = 900
+    sim_duration = warmup_duration + measurement_duration + drain_duration  # 5400s
     
     trips = []
     veh_counter = 0
     od_summary_counts = {}
+    meas_cohort_count = 0
+    warmup_cohort_count = 0
 
     for (orig_zone, dest_zone), base_hourly in AM_PEAK_BASE_OD.items():
-        scaled_trips = int(round(base_hourly * multiplier))
-        od_summary_counts[f"{orig_zone} -> {dest_zone}"] = scaled_trips
+        scaled_meas_trips = int(round(base_hourly * multiplier))
+        scaled_warmup_trips = max(1, int(round(base_hourly * multiplier * (warmup_duration / 3600.0))))
+        od_summary_counts[f"{orig_zone} -> {dest_zone}"] = scaled_meas_trips
         
         orig_edge = ZONE_EDGES[orig_zone]["origin"]
         dest_edge = ZONE_EDGES[dest_zone]["dest"]
         
-        for _ in range(scaled_trips):
+        # 1. Warm-up trips (t in [0, 900) s)
+        for _ in range(scaled_warmup_trips):
             veh_counter += 1
-            r_val = random.random()
-            if r_val < 0.15:
-                depart = random.uniform(0, 600)
-            elif r_val < 0.85:
-                depart = random.uniform(600, 3000)
-            else:
-                depart = random.uniform(3000, 3590)
-                
+            warmup_cohort_count += 1
+            depart = random.uniform(0, warmup_duration - 5)
             vtype = random.choices(vtype_choices, weights=vtype_weights)[0]
             trips.append({
-                "id": f"veh_{veh_counter}_{vtype}",
+                "id": f"warmup_{veh_counter}_{vtype}",
                 "type": vtype,
                 "depart": depart,
                 "from": orig_edge,
                 "to": dest_edge,
                 "orig": orig_zone,
-                "dest": dest_zone
+                "dest": dest_zone,
+                "cohort": "warmup"
+            })
+
+        # 2. Measurement cohort trips (t in [900, 4500) s)
+        for _ in range(scaled_meas_trips):
+            veh_counter += 1
+            meas_cohort_count += 1
+            depart = random.uniform(warmup_duration, warmup_duration + measurement_duration - 10)
+            vtype = random.choices(vtype_choices, weights=vtype_weights)[0]
+            trips.append({
+                "id": f"meas_{veh_counter}_{vtype}",
+                "type": vtype,
+                "depart": depart,
+                "from": orig_edge,
+                "to": dest_edge,
+                "orig": orig_zone,
+                "dest": dest_zone,
+                "cohort": "measurement"
             })
 
     # Sort trips chronologically by departure time
@@ -249,9 +270,14 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     internal_tech_park = sum(c for k, c in od_summary_counts.items() if k.startswith("ITPL_") and k.endswith("ITPL_BACK"))
     
     od_meta = {
-        "total_vehicles": len(trips),
+        "total_vehicles_generated": len(trips),
+        "warmup_vehicles": warmup_cohort_count,
+        "measurement_cohort_vehicles": meas_cohort_count,
+        "warmup_duration_seconds": warmup_duration,
+        "measurement_duration_seconds": measurement_duration,
+        "drain_duration_seconds": drain_duration,
         "simulation_duration_seconds": sim_duration,
-        "demand_rate_vehicles_per_hour": len(trips) / (sim_duration / 3600.0),
+        "measurement_demand_rate_vehicles_per_hour": round(meas_cohort_count / (measurement_duration / 3600.0), 1),
         "demand_multiplier": multiplier,
         "routing_method": "static_shortest_path_duarouter",
         "routing_limitation": "Static shortest-path routing does not model dynamic en-route re-routing in response to downstream congestion or queues.",

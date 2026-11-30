@@ -1,11 +1,20 @@
 import os
 import sys
 import json
+import hashlib
 import subprocess
 import xml.etree.ElementTree as ET
 import yaml
 import sumolib
+import sumo
 from collections import defaultdict
+
+def get_file_sha256(filepath):
+    h = hashlib.sha256()
+    with open(filepath, "rb") as f:
+        while chunk := f.read(8192):
+            h.update(chunk)
+    return h.hexdigest()
 
 def build_and_analyze_network(config_path="simulation/traffic/config/default_corridor_whitefield.yaml"):
     print("=" * 75)
@@ -27,13 +36,28 @@ def build_and_analyze_network(config_path="simulation/traffic/config/default_cor
     os.makedirs(os.path.dirname(net_file), exist_ok=True)
     netconvert_bin = sumolib.checkBinary("netconvert")
 
-    # 1. Compile network with netconvert
+    # 1. Compile networks with netconvert
     # Keeping vehicle-accessible roads only (passenger, motorcycle, bus)
     # Excluding footways, paths, cycleways, tracks, service roads
-    cmd_osm_tls = [
+    # Applying speed caps to untagged edges via typemaps (arterial 50 km/h, tertiary 40 km/h, residential 30 km/h)
+    osm_typ = os.path.join(sumo.SUMO_HOME, "data", "typemap", "osmNetconvert.typ.xml")
+    typemap_50 = "simulation/traffic/networks/urban_speeds_50.typ.xml"
+    typemap_40 = "simulation/traffic/networks/urban_speeds_40.typ.xml"
+    typemap_60 = "simulation/traffic/networks/urban_speeds_60.typ.xml"
+    variant_b_nod = "simulation/traffic/networks/variants/variant_b_nodes.nod.xml"
+
+    typemap_chain_50 = f"{osm_typ},{typemap_50}"
+    typemap_chain_40 = f"{osm_typ},{typemap_40}"
+    typemap_chain_60 = f"{osm_typ},{typemap_60}"
+
+    net_variant_b = "simulation/traffic/networks/whitefield_corridor_variant_b.net.xml"
+    net_variant_c = "simulation/traffic/networks/whitefield_corridor_tls_guess.net.xml"
+    net_speed_40 = "simulation/traffic/networks/whitefield_corridor_speed_40.net.xml"
+    net_speed_60 = "simulation/traffic/networks/whitefield_corridor_speed_60.net.xml"
+
+    cmd_base = [
         netconvert_bin,
         "--osm-files", osm_file,
-        "-o", net_file,
         "--geometry.remove", "true",
         "--roundabouts.guess", "true",
         "--ramps.guess", "true",
@@ -45,26 +69,70 @@ def build_and_analyze_network(config_path="simulation/traffic/config/default_cor
         "--no-warnings", "true"
     ]
 
-    print("Running netconvert (Option A: Extended BBox [12.9820, 77.7100, 13.0020, 77.7600])...")
-    res = subprocess.run(cmd_osm_tls, capture_output=True, text=True)
-    if res.returncode != 0:
-        raise RuntimeError(f"netconvert failed: {res.stderr}")
-    print(f"  [✓] netconvert successfully compiled {net_file}")
+    # Variant A: Baseline with 50 km/h arterial speed cap
+    print("Compiling Variant A (Baseline: OSM-tagged signals, 50 km/h arterial cap)...")
+    cmd_variant_a = cmd_base + ["-o", net_file, "--type-files", typemap_chain_50]
+    res_a = subprocess.run(cmd_variant_a, capture_output=True, text=True)
+    if res_a.returncode != 0:
+        raise RuntimeError(f"netconvert failed for Variant A: {res_a.stderr}")
+    print(f"  [✓] Successfully compiled {net_file}")
 
-    # 2. Compare with --tls.guess true for signal sensitivity comparison
-    tmp_guessed_net = net_file + ".guessed_tls.tmp"
-    cmd_guessed_tls = cmd_osm_tls.copy()
-    cmd_guessed_tls[4] = tmp_guessed_net
-    cmd_guessed_tls[18] = "true"  # --tls.guess true
-    subprocess.run(cmd_guessed_tls, capture_output=True, text=True)
+    # Variant B: Variant A + unverified candidate signals (ITPL Main Gate & Big Bazaar)
+    print("Compiling Variant B (Variant A + candidate signals)...")
+    cmd_var_b = [
+        netconvert_bin,
+        "--sumo-net-file", net_file,
+        "--node-files", variant_b_nod,
+        "--tls.default-type", "static",
+        "--tls.cycle.time", "90",
+        "-o", net_variant_b,
+        "--no-warnings", "true"
+    ]
+    res_b = subprocess.run(cmd_var_b, capture_output=True, text=True)
+    if res_b.returncode != 0:
+        raise RuntimeError(f"netconvert failed for Variant B: {res_b.stderr}")
+    print(f"  [✓] Successfully compiled {net_variant_b}")
+
+    # Variant C: Heuristic signal guessing (--tls.guess true)
+    print("Compiling Variant C (Synthetic comparison: --tls.guess true)...")
+    cmd_var_c = [
+        netconvert_bin,
+        "--osm-files", osm_file,
+        "-o", net_variant_c,
+        "--type-files", typemap_chain_50,
+        "--geometry.remove", "true",
+        "--roundabouts.guess", "true",
+        "--ramps.guess", "true",
+        "--junctions.join", "true",
+        "--remove-edges.isolated", "true",
+        "--keep-edges.by-vclass", "passenger,motorcycle,bus",
+        "--remove-edges.by-type", "highway.track,highway.footway,highway.path,highway.cycleway,highway.steps,highway.pedestrian,highway.service",
+        "--tls.guess", "true",
+        "--no-warnings", "true"
+    ]
+    res_c = subprocess.run(cmd_var_c, capture_output=True, text=True)
+    if res_c.returncode != 0:
+        raise RuntimeError(f"netconvert failed for Variant C: {res_c.stderr}")
+    print(f"  [✓] Successfully compiled {net_variant_c}")
+
+    # Sensitivity Network: Arterial 40 km/h cap
+    print("Compiling Arterial 40 km/h Sensitivity Network...")
+    cmd_s40 = cmd_base + ["-o", net_speed_40, "--type-files", typemap_chain_40]
+    res_s40 = subprocess.run(cmd_s40, capture_output=True, text=True)
+    if res_s40.returncode != 0:
+        raise RuntimeError(f"netconvert failed for 40 km/h network: {res_s40.stderr}")
+    print(f"  [✓] Successfully compiled {net_speed_40}")
+
+    # Sensitivity Network: Arterial 60 km/h cap
+    print("Compiling Arterial 60 km/h Sensitivity Network...")
+    cmd_s60 = cmd_base + ["-o", net_speed_60, "--type-files", typemap_chain_60]
+    res_s60 = subprocess.run(cmd_s60, capture_output=True, text=True)
+    if res_s60.returncode != 0:
+        raise RuntimeError(f"netconvert failed for 60 km/h network: {res_s60.stderr}")
+    print(f"  [✓] Successfully compiled {net_speed_60}")
 
     net = sumolib.net.readNet(net_file)
-    net_guessed = sumolib.net.readNet(tmp_guessed_net) if os.path.exists(tmp_guessed_net) else None
-    if os.path.exists(tmp_guessed_net):
-        try:
-            os.remove(tmp_guessed_net)
-        except OSError:
-            pass
+    net_guessed = sumolib.net.readNet(net_variant_c)
 
     # 3. Basic Network Topology Statistics
     all_edges = net.getEdges()
@@ -358,6 +426,33 @@ def build_and_analyze_network(config_path="simulation/traffic/config/default_cor
         "bbox": bbox,
         "osm_cache_file": osm_file,
         "net_file": net_file,
+        "network_files": {
+            "variant_A": {
+                "path": net_file,
+                "sha256": get_file_sha256(net_file),
+                "description": "Baseline: OSM-tagged traffic signals, 50 km/h arterial speed cap"
+            },
+            "variant_B": {
+                "path": net_variant_b,
+                "sha256": get_file_sha256(net_variant_b),
+                "description": "Variant A + Candidate signals (ITPL Main Gate & Big Bazaar)"
+            },
+            "variant_C": {
+                "path": net_variant_c,
+                "sha256": get_file_sha256(net_variant_c),
+                "description": "Synthetic heuristic comparison (--tls.guess true)"
+            },
+            "sensitivity_arterial_40": {
+                "path": net_speed_40,
+                "sha256": get_file_sha256(net_speed_40),
+                "description": "Sensitivity: Untagged arterial capped at 40 km/h"
+            },
+            "sensitivity_arterial_60": {
+                "path": net_speed_60,
+                "sha256": get_file_sha256(net_speed_60),
+                "description": "Sensitivity: Untagged arterial capped at 60 km/h"
+            }
+        },
         "network_statistics": {
             "total_road_edges": len(normal_edges),
             "internal_junction_edges": len(all_edges) - len(normal_edges),

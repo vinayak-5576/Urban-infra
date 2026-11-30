@@ -91,9 +91,12 @@ signals:
 
 demand:
   closed_system_design:
-    description: "Closed-system demand architecture using boundary gateway entry/exit edges and internal tech-park gates"
+    description: "Closed-system demand architecture with 15-min warm-up, 60-min measurement window, and 15-min drain"
     demand_rate_veh_per_hour: 1800
-    simulation_duration_seconds: 3600
+    measurement_window_seconds: 3600
+    warmup_duration_seconds: 900
+    drain_duration_seconds: 900
+    total_simulation_duration_seconds: 5400
     directional_bias: "Inbound to ITPL during morning peak (AM), outbound during evening peak (PM)"
     peak_composition:
       through_traffic_trips: 1100

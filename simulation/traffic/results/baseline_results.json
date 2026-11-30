@@ -1,7 +1,7 @@
 {
   "metadata": {
     "sumo_version": "1.28.0",
-    "git_commit": "b3c0004d4c3e08ba10dbd0e77db5a3e8cf045df9",
+    "git_commit": "27baa5529dfabfb27c263dc0fca3335dfeab0904",
     "seeds_evaluated": [
       42,
       43,
@@ -12,30 +12,35 @@
     "seed_count": 5,
     "confidence_level": "95% (Student's t-distribution, df=4)",
     "config_file": "simulation/traffic/config/default_corridor_whitefield.yaml",
-    "config_sha256": "ed61718c3191ba995bdca2f270e1544e1354383ef008b4071cd4a1b3beee65ec",
+    "config_sha256": "ad76344070382a28844f5b12d5c9f4045912a51ac5afd23a13248d65aaa42688",
     "corridor_name": "Whitefield ITPL Corridor",
     "pilot_zone": "Mahadevapura / Whitefield",
     "label": "simulated",
     "data_attribution": "OpenStreetMap contributors (ODbL 1.0 license, https://www.openstreetmap.org/copyright)"
   },
   "demand_summary": {
-    "total_vehicles": 1800,
-    "simulation_duration_seconds": 3600,
-    "demand_rate_vehicles_per_hour": 1800.0,
+    "total_vehicles_generated": 2251,
+    "warmup_vehicles": 451,
+    "measurement_cohort_vehicles": 1800,
+    "warmup_duration_seconds": 900,
+    "measurement_duration_seconds": 3600,
+    "drain_duration_seconds": 900,
+    "simulation_duration_seconds": 5400,
+    "measurement_demand_rate_vehicles_per_hour": 1800.0,
     "demand_multiplier": 1.0,
     "routing_method": "static_shortest_path_duarouter",
     "routing_limitation": "Static shortest-path routing does not model dynamic en-route re-routing in response to downstream congestion or queues.",
     "vehicle_type_counts": {
-      "passenger_car": 998,
-      "two_wheeler": 537,
-      "auto_rickshaw": 179,
-      "bus": 86
+      "passenger_car": 1243,
+      "two_wheeler": 638,
+      "auto_rickshaw": 242,
+      "bus": 128
     },
     "vehicle_type_shares": {
-      "passenger_car": 55.4,
-      "two_wheeler": 29.8,
-      "auto_rickshaw": 9.9,
-      "bus": 4.8
+      "passenger_car": 55.2,
+      "two_wheeler": 28.3,
+      "auto_rickshaw": 10.8,
+      "bus": 5.7
     },
     "od_pair_trip_counts": {
       "GW_WEST -> GW_EAST": 360,
@@ -74,226 +79,230 @@
   },
   "signal_variants": {
     "variant_A": {
-      "name": "OSM-tagged only (Ground-truth)",
-      "description": "Baseline using only junctions with explicit OSM highway=traffic_signals",
+      "name": "OSM-tagged only (Ground-truth, 50 km/h baseline)",
+      "description": "Baseline using only junctions with explicit OSM highway=traffic_signals and 50 km/h arterial speed cap",
       "signal_count": 8,
       "lscc_active_signals": 6,
       "candidate_signals_verified": true,
       "verification_note": "",
       "network_statistics": {
-        "loaded_vehicles": 1800,
-        "inserted_vehicles": 1800,
-        "waiting_uninserted_vehicles": 0,
+        "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1631.0,
-          "std": 17.97,
-          "margin_of_error": 22.31,
+          "mean": 1800.0,
+          "std": 0.71,
+          "margin_of_error": 0.88,
           "ci_95": [
-            1608.69,
-            1653.31
+            1799.12,
+            1800.88
           ],
           "raw_samples": [
-            1608,
-            1643,
-            1654,
-            1628,
-            1622
+            1800,
+            1800,
+            1801,
+            1800,
+            1799
           ]
         },
         "unfinished_en_route_vehicles": {
-          "mean": 169.0,
-          "std": 17.97,
-          "margin_of_error": 22.31,
+          "mean": 0.2,
+          "std": 0.45,
+          "margin_of_error": 0.56,
           "ci_95": [
-            146.69,
-            191.31
+            -0.36,
+            0.76
           ],
           "raw_samples": [
-            192,
-            157,
-            146,
-            172,
-            178
+            0,
+            0,
+            0,
+            0,
+            1
           ]
         },
-        "unfinished_explanation": "100% routable vehicles still en route at t=3600s; 70.3% departed in final 10 minutes (t>=3000s) with insufficient time to complete ~4.8 min average trip duration."
+        "completion_rate_pct": 100.0,
+        "drain_period_seconds": 900,
+        "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
         "total_delay_vehicle_hours": {
-          "mean": 37.06,
-          "std": 2.8,
-          "margin_of_error": 3.48,
+          "mean": 20.62,
+          "std": 0.71,
+          "margin_of_error": 0.88,
           "ci_95": [
-            33.58,
-            40.53
+            19.74,
+            21.49
           ],
           "raw_samples": [
-            34.21,
-            37.55,
-            34.41,
-            38.23,
-            40.88
+            20.16,
+            20.6,
+            20.31,
+            21.84,
+            20.18
           ]
         },
         "mean_speed_kmh": {
-          "mean": 54.14,
-          "std": 0.65,
-          "margin_of_error": 0.81,
+          "mean": 40.78,
+          "std": 0.22,
+          "margin_of_error": 0.27,
           "ci_95": [
-            53.33,
-            54.95
+            40.51,
+            41.05
           ],
           "raw_samples": [
-            55.1,
-            53.7,
-            54.2,
-            54.3,
-            53.4
+            40.9,
+            40.8,
+            40.9,
+            40.4,
+            40.9
           ]
         },
         "mean_duration_seconds": {
-          "mean": 293.34,
-          "std": 6.6,
-          "margin_of_error": 8.2,
+          "mean": 294.76,
+          "std": 1.51,
+          "margin_of_error": 1.87,
           "ci_95": [
-            285.14,
-            301.54
+            292.89,
+            296.63
           ],
           "raw_samples": [
-            287.1,
-            293.4,
-            287.2,
-            296.2,
-            302.8
+            294.1,
+            294.6,
+            293.8,
+            297.4,
+            293.9
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 81.8,
-          "std": 6.35,
-          "margin_of_error": 7.89,
+          "mean": 41.24,
+          "std": 1.42,
+          "margin_of_error": 1.76,
           "ci_95": [
-            73.91,
-            89.69
+            39.48,
+            43.0
           ],
           "raw_samples": [
-            76.6,
-            82.3,
-            74.9,
-            84.5,
-            90.7
+            40.3,
+            41.2,
+            40.6,
+            43.7,
+            40.4
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 35.72,
-          "std": 5.5,
-          "margin_of_error": 6.83,
+          "mean": 11.66,
+          "std": 0.85,
+          "margin_of_error": 1.06,
           "ci_95": [
-            28.89,
-            42.55
+            10.6,
+            12.72
           ],
           "raw_samples": [
-            32.8,
-            35.3,
-            28.5,
-            39.5,
-            42.5
+            10.9,
+            11.6,
+            11.2,
+            13.1,
+            11.5
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 36.07,
-          "std": 1.83,
-          "margin_of_error": 2.28,
+          "mean": 37.24,
+          "std": 6.61,
+          "margin_of_error": 8.2,
           "ci_95": [
-            33.8,
-            38.35
+            29.03,
+            45.44
           ],
           "raw_samples": [
-            36.38,
-            35.56,
-            33.19,
-            37.65,
-            37.59
+            43.11,
+            43.25,
+            29.77,
+            30.64,
+            39.42
           ]
         }
       },
       "candidate_route_travel_times": {
         "R1_HOPE_FARM_TO_ITPL": {
           "name": "Hope Farm Junction to ITPL (Westbound)",
-          "free_flow_time_seconds": 102.6,
+          "calibratable": true,
+          "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 122.36,
-            "std": 0.77,
-            "margin_of_error": 0.95,
+            "mean": 123.26,
+            "std": 0.61,
+            "margin_of_error": 0.76,
             "ci_95": [
-              121.41,
-              123.31
+              122.5,
+              124.02
             ],
             "raw_samples": [
-              121.9,
-              123.2,
-              121.3,
-              122.5,
-              122.9
+              123.0,
+              124.2,
+              123.0,
+              123.5,
+              122.6
             ]
           }
         },
         "R2_ITPL_TO_HOPE_FARM": {
           "name": "ITPL to Hope Farm Junction (Eastbound)",
-          "free_flow_time_seconds": 63.8,
+          "calibratable": true,
+          "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 325.0,
-            "std": 9.3,
-            "margin_of_error": 11.55,
+            "mean": 390.38,
+            "std": 13.56,
+            "margin_of_error": 16.84,
             "ci_95": [
-              313.45,
-              336.55
+              373.54,
+              407.22
             ],
             "raw_samples": [
-              322.3,
-              341.5,
-              321.8,
-              319.9,
-              319.5
+              382.0,
+              414.4,
+              383.0,
+              386.1,
+              386.4
             ]
           }
         },
         "R3_HOODI_TO_ITPL": {
           "name": "Hoodi Circle to ITPL (Eastbound)",
-          "free_flow_time_seconds": 86.5,
+          "calibratable": true,
+          "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 319.9,
-            "std": 20.38,
-            "margin_of_error": 25.3,
+            "mean": 421.08,
+            "std": 6.47,
+            "margin_of_error": 8.04,
             "ci_95": [
-              294.6,
-              345.2
+              413.04,
+              429.12
             ],
             "raw_samples": [
-              294.3,
-              312.2,
-              334.9,
-              312.4,
-              345.7
+              424.2,
+              410.6,
+              426.9,
+              419.3,
+              424.4
             ]
           }
         },
         "R4_ITPL_TO_HOODI": {
           "name": "ITPL to Hoodi Circle (Westbound)",
-          "free_flow_time_seconds": 226.4,
+          "calibratable": false,
+          "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 300.14,
-            "std": 4.54,
-            "margin_of_error": 5.64,
+            "mean": 394.96,
+            "std": 6.7,
+            "margin_of_error": 8.32,
             "ci_95": [
-              294.5,
-              305.78
+              386.64,
+              403.28
             ],
             "raw_samples": [
-              300.2,
-              293.4,
-              300.7,
-              300.2,
-              306.2
+              395.8,
+              392.7,
+              403.6,
+              385.3,
+              397.4
             ]
           }
         }
@@ -316,219 +325,223 @@
       "candidate_signals_verified": false,
       "verification_note": "Awaiting satellite/Street View verification before operational acceptance",
       "network_statistics": {
-        "loaded_vehicles": 1800,
-        "inserted_vehicles": 1800,
-        "waiting_uninserted_vehicles": 0,
+        "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1629.4,
-          "std": 9.91,
-          "margin_of_error": 12.31,
+          "mean": 1800.2,
+          "std": 0.45,
+          "margin_of_error": 0.56,
           "ci_95": [
-            1617.09,
-            1641.71
+            1799.64,
+            1800.76
           ],
           "raw_samples": [
-            1612,
-            1633,
-            1635,
-            1636,
-            1631
+            1800,
+            1800,
+            1801,
+            1800,
+            1800
           ]
         },
         "unfinished_en_route_vehicles": {
-          "mean": 170.6,
-          "std": 9.91,
-          "margin_of_error": 12.31,
+          "mean": 0.0,
+          "std": 0.0,
+          "margin_of_error": 0.0,
           "ci_95": [
-            158.29,
-            182.91
+            0.0,
+            0.0
           ],
           "raw_samples": [
-            188,
-            167,
-            165,
-            164,
-            169
+            0,
+            0,
+            0,
+            0,
+            0
           ]
         },
-        "unfinished_explanation": "100% routable vehicles still en route at t=3600s; 70.3% departed in final 10 minutes (t>=3000s) with insufficient time to complete ~4.8 min average trip duration."
+        "completion_rate_pct": 100.0,
+        "drain_period_seconds": 900,
+        "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
         "total_delay_vehicle_hours": {
-          "mean": 42.33,
-          "std": 1.95,
-          "margin_of_error": 2.42,
+          "mean": 23.41,
+          "std": 1.04,
+          "margin_of_error": 1.29,
           "ci_95": [
-            39.91,
-            44.76
+            22.12,
+            24.71
           ],
           "raw_samples": [
-            40.3,
-            40.44,
-            42.38,
-            44.27,
-            44.28
+            22.36,
+            22.42,
+            24.72,
+            23.41,
+            24.15
           ]
         },
         "mean_speed_kmh": {
-          "mean": 52.56,
-          "std": 0.68,
-          "margin_of_error": 0.85,
+          "mean": 40.02,
+          "std": 0.28,
+          "margin_of_error": 0.34,
           "ci_95": [
-            51.71,
-            53.41
+            39.68,
+            40.36
           ],
           "raw_samples": [
-            53.6,
-            52.4,
-            51.8,
-            52.2,
-            52.8
+            40.3,
+            40.3,
+            39.7,
+            40.0,
+            39.8
           ]
         },
         "mean_duration_seconds": {
-          "mean": 305.32,
-          "std": 4.52,
-          "margin_of_error": 5.61,
+          "mean": 300.36,
+          "std": 1.97,
+          "margin_of_error": 2.45,
           "ci_95": [
-            299.71,
-            310.93
+            297.91,
+            302.81
           ],
           "raw_samples": [
-            301.4,
-            300.4,
-            305.0,
-            309.6,
-            310.2
+            298.5,
+            298.2,
+            302.6,
+            300.6,
+            301.9
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 93.52,
-          "std": 3.99,
-          "margin_of_error": 4.95,
+          "mean": 46.8,
+          "std": 2.09,
+          "margin_of_error": 2.59,
           "ci_95": [
-            88.57,
-            98.47
+            44.21,
+            49.39
           ],
           "raw_samples": [
-            90.0,
-            89.2,
-            93.3,
-            97.4,
-            97.7
+            44.7,
+            44.8,
+            49.4,
+            46.8,
+            48.3
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 42.34,
-          "std": 4.77,
-          "margin_of_error": 5.92,
+          "mean": 14.76,
+          "std": 1.65,
+          "margin_of_error": 2.05,
           "ci_95": [
-            36.42,
-            48.26
+            12.71,
+            16.81
           ],
           "raw_samples": [
-            42.7,
-            38.0,
-            37.0,
-            47.2,
-            46.8
+            13.2,
+            13.0,
+            16.4,
+            14.8,
+            16.4
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 35.83,
-          "std": 0.86,
-          "margin_of_error": 1.06,
+          "mean": 41.57,
+          "std": 6.39,
+          "margin_of_error": 7.93,
           "ci_95": [
-            34.77,
-            36.89
+            33.64,
+            49.5
           ],
           "raw_samples": [
-            35.87,
-            36.97,
-            35.33,
-            36.25,
-            34.73
+            48.94,
+            39.81,
+            47.66,
+            35.34,
+            36.11
           ]
         }
       },
       "candidate_route_travel_times": {
         "R1_HOPE_FARM_TO_ITPL": {
           "name": "Hope Farm Junction to ITPL (Westbound)",
-          "free_flow_time_seconds": 102.6,
+          "calibratable": true,
+          "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 122.28,
-            "std": 0.63,
-            "margin_of_error": 0.78,
+            "mean": 123.3,
+            "std": 0.52,
+            "margin_of_error": 0.65,
             "ci_95": [
-              121.5,
-              123.06
+              122.65,
+              123.95
             ],
             "raw_samples": [
-              121.9,
-              122.6,
-              121.4,
-              122.5,
-              123.0
+              123.2,
+              124.1,
+              122.9,
+              123.5,
+              122.8
             ]
           }
         },
         "R2_ITPL_TO_HOPE_FARM": {
           "name": "ITPL to Hope Farm Junction (Eastbound)",
-          "free_flow_time_seconds": 63.8,
+          "calibratable": true,
+          "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 332.82,
-            "std": 14.31,
-            "margin_of_error": 17.76,
+            "mean": 392.46,
+            "std": 4.47,
+            "margin_of_error": 5.55,
             "ci_95": [
-              315.06,
-              350.58
+              386.91,
+              398.01
             ],
             "raw_samples": [
-              312.2,
-              339.9,
-              351.0,
-              331.6,
-              329.4
+              390.6,
+              397.8,
+              396.7,
+              389.0,
+              388.2
             ]
           }
         },
         "R3_HOODI_TO_ITPL": {
           "name": "Hoodi Circle to ITPL (Eastbound)",
-          "free_flow_time_seconds": 86.5,
+          "calibratable": true,
+          "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 322.7,
-            "std": 14.92,
-            "margin_of_error": 18.52,
+            "mean": 423.48,
+            "std": 11.88,
+            "margin_of_error": 14.74,
             "ci_95": [
-              304.18,
-              341.22
+              408.74,
+              438.22
             ],
             "raw_samples": [
-              306.3,
-              328.7,
-              345.2,
-              315.0,
-              318.3
+              421.7,
+              408.2,
+              432.0,
+              417.3,
+              438.2
             ]
           }
         },
         "R4_ITPL_TO_HOODI": {
           "name": "ITPL to Hoodi Circle (Westbound)",
-          "free_flow_time_seconds": 226.4,
+          "calibratable": false,
+          "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 301.08,
-            "std": 4.6,
-            "margin_of_error": 5.71,
+            "mean": 396.46,
+            "std": 5.63,
+            "margin_of_error": 6.99,
             "ci_95": [
-              295.37,
-              306.79
+              389.47,
+              403.45
             ],
             "raw_samples": [
-              301.0,
-              293.9,
-              301.2,
-              302.7,
-              306.6
+              399.7,
+              394.7,
+              403.6,
+              388.6,
+              395.7
             ]
           }
         }
@@ -551,219 +564,701 @@
       "candidate_signals_verified": false,
       "verification_note": "Synthetic heuristic comparison only",
       "network_statistics": {
-        "loaded_vehicles": 1800,
-        "inserted_vehicles": 1800,
-        "waiting_uninserted_vehicles": 0,
+        "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1661.0,
-          "std": 12.86,
-          "margin_of_error": 15.97,
+          "mean": 1786.2,
+          "std": 17.27,
+          "margin_of_error": 21.44,
           "ci_95": [
-            1645.03,
-            1676.97
+            1764.76,
+            1807.64
           ],
           "raw_samples": [
-            1645,
-            1676,
-            1661,
-            1671,
-            1652
+            1774,
+            1800,
+            1800,
+            1795,
+            1762
           ]
         },
         "unfinished_en_route_vehicles": {
-          "mean": 139.0,
-          "std": 12.86,
-          "margin_of_error": 15.97,
+          "mean": 13.8,
+          "std": 17.27,
+          "margin_of_error": 21.44,
           "ci_95": [
-            123.03,
-            154.97
+            -7.64,
+            35.24
           ],
           "raw_samples": [
-            155,
-            124,
-            139,
-            129,
-            148
+            26,
+            0,
+            0,
+            5,
+            38
           ]
         },
-        "unfinished_explanation": "100% routable vehicles still en route at t=3600s; 70.3% departed in final 10 minutes (t>=3000s) with insufficient time to complete ~4.8 min average trip duration."
+        "completion_rate_pct": 99.2,
+        "drain_period_seconds": 900,
+        "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
         "total_delay_vehicle_hours": {
-          "mean": 55.56,
-          "std": 2.11,
-          "margin_of_error": 2.62,
+          "mean": 121.68,
+          "std": 29.93,
+          "margin_of_error": 37.16,
           "ci_95": [
-            52.94,
-            58.17
+            84.51,
+            158.84
           ],
           "raw_samples": [
-            55.52,
-            58.66,
-            53.05,
-            56.2,
-            54.36
+            141.98,
+            98.37,
+            88.52,
+            118.83,
+            160.68
           ]
         },
         "mean_speed_kmh": {
-          "mean": 47.2,
-          "std": 0.64,
-          "margin_of_error": 0.79,
+          "mean": 24.34,
+          "std": 3.11,
+          "margin_of_error": 3.86,
           "ci_95": [
-            46.41,
-            47.99
+            20.48,
+            28.2
           ],
           "raw_samples": [
-            47.2,
-            46.3,
-            48.1,
-            47.2,
-            47.2
+            22.1,
+            26.7,
+            28.0,
+            24.4,
+            20.5
           ]
         },
         "mean_duration_seconds": {
-          "mean": 334.02,
-          "std": 3.85,
-          "margin_of_error": 4.79,
+          "mean": 498.42,
+          "std": 62.05,
+          "margin_of_error": 77.03,
           "ci_95": [
-            329.23,
-            338.81
+            421.39,
+            575.45
           ],
           "raw_samples": [
-            335.2,
-            339.3,
-            329.0,
-            334.7,
-            331.9
+            540.5,
+            450.1,
+            430.3,
+            491.5,
+            579.7
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 120.42,
-          "std": 4.06,
-          "margin_of_error": 5.04,
+          "mean": 245.68,
+          "std": 62.84,
+          "margin_of_error": 78.01,
           "ci_95": [
-            115.38,
-            125.46
+            167.67,
+            323.69
           ],
           "raw_samples": [
-            121.5,
-            126.0,
-            115.0,
-            121.1,
-            118.5
+            288.1,
+            196.7,
+            177.0,
+            238.3,
+            328.3
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 56.82,
-          "std": 2.71,
-          "margin_of_error": 3.37,
+          "mean": 148.6,
+          "std": 38.92,
+          "margin_of_error": 48.32,
           "ci_95": [
-            53.45,
-            60.19
+            100.28,
+            196.92
           ],
           "raw_samples": [
-            58.6,
-            59.9,
-            53.2,
-            57.4,
-            55.0
+            176.5,
+            117.4,
+            106.3,
+            144.2,
+            198.6
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 33.0,
-          "std": 1.15,
-          "margin_of_error": 1.42,
+          "mean": 63.42,
+          "std": 10.28,
+          "margin_of_error": 12.76,
           "ci_95": [
-            31.58,
-            34.43
+            50.66,
+            76.18
           ],
           "raw_samples": [
-            33.83,
-            34.57,
-            32.18,
-            32.54,
-            31.9
+            70.98,
+            61.14,
+            52.56,
+            55.57,
+            76.86
           ]
         }
       },
       "candidate_route_travel_times": {
         "R1_HOPE_FARM_TO_ITPL": {
           "name": "Hope Farm Junction to ITPL (Westbound)",
-          "free_flow_time_seconds": 102.6,
+          "calibratable": true,
+          "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 205.32,
-            "std": 1.97,
-            "margin_of_error": 2.45,
+            "mean": 176.86,
+            "std": 1.5,
+            "margin_of_error": 1.86,
             "ci_95": [
-              202.87,
-              207.77
+              175.0,
+              178.72
             ],
             "raw_samples": [
-              204.2,
-              205.6,
-              203.6,
-              208.6,
-              204.6
+              175.5,
+              178.6,
+              175.1,
+              177.7,
+              177.4
             ]
           }
         },
         "R2_ITPL_TO_HOPE_FARM": {
           "name": "ITPL to Hope Farm Junction (Eastbound)",
-          "free_flow_time_seconds": 63.8,
+          "calibratable": true,
+          "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 319.18,
-            "std": 15.12,
-            "margin_of_error": 18.77,
+            "mean": 812.96,
+            "std": 157.19,
+            "margin_of_error": 195.14,
             "ci_95": [
-              300.41,
-              337.95
+              617.82,
+              1008.1
             ],
             "raw_samples": [
-              315.0,
-              341.8,
-              306.6,
-              306.0,
-              326.5
+              994.7,
+              763.4,
+              608.8,
+              751.3,
+              946.6
             ]
           }
         },
         "R3_HOODI_TO_ITPL": {
           "name": "Hoodi Circle to ITPL (Eastbound)",
-          "free_flow_time_seconds": 86.5,
+          "calibratable": true,
+          "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 349.74,
-            "std": 2.81,
-            "margin_of_error": 3.49,
+            "mean": 1140.3,
+            "std": 252.58,
+            "margin_of_error": 313.57,
             "ci_95": [
-              346.25,
-              353.23
+              826.73,
+              1453.87
             ],
             "raw_samples": [
-              346.4,
-              347.4,
-              350.7,
-              350.9,
-              353.3
+              1293.4,
+              909.6,
+              897.3,
+              1116.1,
+              1485.1
             ]
           }
         },
         "R4_ITPL_TO_HOODI": {
           "name": "ITPL to Hoodi Circle (Westbound)",
-          "free_flow_time_seconds": 226.4,
+          "calibratable": false,
+          "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 325.94,
-            "std": 4.46,
-            "margin_of_error": 5.54,
+            "mean": 419.14,
+            "std": 2.85,
+            "margin_of_error": 3.54,
             "ci_95": [
-              320.4,
-              331.48
+              415.6,
+              422.68
             ],
             "raw_samples": [
-              327.9,
-              318.2,
-              329.6,
-              326.6,
-              327.4
+              420.1,
+              416.9,
+              423.3,
+              416.1,
+              419.3
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "status": "template_pending",
+        "metric": "MAPE (Mean Absolute Percentage Error on travel times)",
+        "recorded_hours_count": 0,
+        "fitted_multiplier": 1.0,
+        "calibration_error_pct": null,
+        "evaluation_result": "Pending user entry of Google Maps typical travel times in simulation/traffic/calibration/typical_travel_times.csv",
+        "limitation_disclosure": "Google Maps typical times are modelled estimates, not physical ground-truth detector counts. Only demand multiplier is fitted."
+      }
+    },
+    "sensitivity_speed_40": {
+      "name": "Sensitivity: Arterial 40 km/h Speed Cap",
+      "description": "Sensitivity comparison evaluating arterial untagged speed capped at 40 km/h instead of 50 km/h",
+      "signal_count": 8,
+      "lscc_active_signals": 6,
+      "candidate_signals_verified": true,
+      "verification_note": "",
+      "network_statistics": {
+        "measurement_loaded_vehicles": 1800,
+        "completed_vehicles": {
+          "mean": 1800.0,
+          "std": 0.0,
+          "margin_of_error": 0.0,
+          "ci_95": [
+            1800.0,
+            1800.0
+          ],
+          "raw_samples": [
+            1800,
+            1800,
+            1800,
+            1800,
+            1800
+          ]
+        },
+        "unfinished_en_route_vehicles": {
+          "mean": 0.0,
+          "std": 0.0,
+          "margin_of_error": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "raw_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "completion_rate_pct": 100.0,
+        "drain_period_seconds": 900,
+        "warmup_period_seconds": 900
+      },
+      "metrics_summary_95ci": {
+        "total_delay_vehicle_hours": {
+          "mean": 22.88,
+          "std": 1.11,
+          "margin_of_error": 1.37,
+          "ci_95": [
+            21.51,
+            24.25
+          ],
+          "raw_samples": [
+            22.6,
+            21.77,
+            22.19,
+            23.23,
+            24.61
+          ]
+        },
+        "mean_speed_kmh": {
+          "mean": 35.5,
+          "std": 0.27,
+          "margin_of_error": 0.34,
+          "ci_95": [
+            35.16,
+            35.84
+          ],
+          "raw_samples": [
+            35.5,
+            35.8,
+            35.7,
+            35.4,
+            35.1
+          ]
+        },
+        "mean_duration_seconds": {
+          "mean": 338.72,
+          "std": 2.37,
+          "margin_of_error": 2.94,
+          "ci_95": [
+            335.78,
+            341.66
+          ],
+          "raw_samples": [
+            338.4,
+            336.3,
+            337.0,
+            339.6,
+            342.3
+          ]
+        },
+        "mean_time_loss_seconds": {
+          "mean": 45.76,
+          "std": 2.22,
+          "margin_of_error": 2.75,
+          "ci_95": [
+            43.01,
+            48.51
+          ],
+          "raw_samples": [
+            45.2,
+            43.5,
+            44.4,
+            46.5,
+            49.2
+          ]
+        },
+        "mean_waiting_time_seconds": {
+          "mean": 11.86,
+          "std": 1.79,
+          "margin_of_error": 2.22,
+          "ci_95": [
+            9.64,
+            14.08
+          ],
+          "raw_samples": [
+            11.2,
+            9.9,
+            11.1,
+            12.5,
+            14.6
+          ]
+        },
+        "wall_clock_runtime_seconds": {
+          "mean": 36.98,
+          "std": 1.18,
+          "margin_of_error": 1.47,
+          "ci_95": [
+            35.51,
+            38.45
+          ],
+          "raw_samples": [
+            35.99,
+            36.45,
+            36.01,
+            37.84,
+            38.61
+          ]
+        }
+      },
+      "candidate_route_travel_times": {
+        "R1_HOPE_FARM_TO_ITPL": {
+          "name": "Hope Farm Junction to ITPL (Westbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 107.0,
+          "mean_travel_time": {
+            "mean": 125.7,
+            "std": 0.41,
+            "margin_of_error": 0.5,
+            "ci_95": [
+              125.2,
+              126.2
+            ],
+            "raw_samples": [
+              125.6,
+              126.3,
+              125.3,
+              125.9,
+              125.4
+            ]
+          }
+        },
+        "R2_ITPL_TO_HOPE_FARM": {
+          "name": "ITPL to Hope Farm Junction (Eastbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 127.1,
+          "mean_travel_time": {
+            "mean": 446.78,
+            "std": 10.93,
+            "margin_of_error": 13.57,
+            "ci_95": [
+              433.21,
+              460.35
+            ],
+            "raw_samples": [
+              442.8,
+              453.3,
+              429.3,
+              453.2,
+              455.3
+            ]
+          }
+        },
+        "R3_HOODI_TO_ITPL": {
+          "name": "Hoodi Circle to ITPL (Eastbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 173.1,
+          "mean_travel_time": {
+            "mean": 498.12,
+            "std": 16.43,
+            "margin_of_error": 20.39,
+            "ci_95": [
+              477.73,
+              518.51
+            ],
+            "raw_samples": [
+              494.9,
+              479.0,
+              499.6,
+              493.0,
+              524.1
+            ]
+          }
+        },
+        "R4_ITPL_TO_HOODI": {
+          "name": "ITPL to Hoodi Circle (Westbound)",
+          "calibratable": false,
+          "free_flow_time_seconds": 333.3,
+          "mean_travel_time": {
+            "mean": 437.76,
+            "std": 4.38,
+            "margin_of_error": 5.44,
+            "ci_95": [
+              432.32,
+              443.2
+            ],
+            "raw_samples": [
+              440.5,
+              436.4,
+              442.7,
+              431.2,
+              438.0
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "status": "template_pending",
+        "metric": "MAPE (Mean Absolute Percentage Error on travel times)",
+        "recorded_hours_count": 0,
+        "fitted_multiplier": 1.0,
+        "calibration_error_pct": null,
+        "evaluation_result": "Pending user entry of Google Maps typical travel times in simulation/traffic/calibration/typical_travel_times.csv",
+        "limitation_disclosure": "Google Maps typical times are modelled estimates, not physical ground-truth detector counts. Only demand multiplier is fitted."
+      }
+    },
+    "sensitivity_speed_60": {
+      "name": "Sensitivity: Arterial 60 km/h Speed Cap",
+      "description": "Sensitivity comparison evaluating arterial untagged speed capped at 60 km/h instead of 50 km/h",
+      "signal_count": 8,
+      "lscc_active_signals": 6,
+      "candidate_signals_verified": true,
+      "verification_note": "",
+      "network_statistics": {
+        "measurement_loaded_vehicles": 1800,
+        "completed_vehicles": {
+          "mean": 1800.2,
+          "std": 0.45,
+          "margin_of_error": 0.56,
+          "ci_95": [
+            1799.64,
+            1800.76
+          ],
+          "raw_samples": [
+            1800,
+            1800,
+            1801,
+            1800,
+            1800
+          ]
+        },
+        "unfinished_en_route_vehicles": {
+          "mean": 0.0,
+          "std": 0.0,
+          "margin_of_error": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "raw_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "completion_rate_pct": 100.0,
+        "drain_period_seconds": 900,
+        "warmup_period_seconds": 900
+      },
+      "metrics_summary_95ci": {
+        "total_delay_vehicle_hours": {
+          "mean": 20.29,
+          "std": 0.4,
+          "margin_of_error": 0.5,
+          "ci_95": [
+            19.79,
+            20.79
+          ],
+          "raw_samples": [
+            20.27,
+            20.05,
+            19.79,
+            20.51,
+            20.83
+          ]
+        },
+        "mean_speed_kmh": {
+          "mean": 44.82,
+          "std": 0.19,
+          "margin_of_error": 0.24,
+          "ci_95": [
+            44.58,
+            45.06
+          ],
+          "raw_samples": [
+            44.8,
+            44.9,
+            45.1,
+            44.7,
+            44.6
+          ]
+        },
+        "mean_duration_seconds": {
+          "mean": 268.32,
+          "std": 1.06,
+          "margin_of_error": 1.31,
+          "ci_95": [
+            267.01,
+            269.63
+          ],
+          "raw_samples": [
+            268.6,
+            267.6,
+            266.9,
+            269.0,
+            269.5
+          ]
+        },
+        "mean_time_loss_seconds": {
+          "mean": 40.58,
+          "std": 0.81,
+          "margin_of_error": 1.01,
+          "ci_95": [
+            39.57,
+            41.59
+          ],
+          "raw_samples": [
+            40.5,
+            40.1,
+            39.6,
+            41.0,
+            41.7
+          ]
+        },
+        "mean_waiting_time_seconds": {
+          "mean": 12.04,
+          "std": 0.77,
+          "margin_of_error": 0.96,
+          "ci_95": [
+            11.08,
+            13.0
+          ],
+          "raw_samples": [
+            12.0,
+            11.4,
+            11.3,
+            12.3,
+            13.2
+          ]
+        },
+        "wall_clock_runtime_seconds": {
+          "mean": 32.76,
+          "std": 1.08,
+          "margin_of_error": 1.34,
+          "ci_95": [
+            31.42,
+            34.1
+          ],
+          "raw_samples": [
+            32.06,
+            33.61,
+            33.03,
+            33.84,
+            31.27
+          ]
+        }
+      },
+      "candidate_route_travel_times": {
+        "R1_HOPE_FARM_TO_ITPL": {
+          "name": "Hope Farm Junction to ITPL (Westbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 107.0,
+          "mean_travel_time": {
+            "mean": 121.56,
+            "std": 0.44,
+            "margin_of_error": 0.55,
+            "ci_95": [
+              121.01,
+              122.11
+            ],
+            "raw_samples": [
+              121.4,
+              122.3,
+              121.5,
+              121.5,
+              121.1
+            ]
+          }
+        },
+        "R2_ITPL_TO_HOPE_FARM": {
+          "name": "ITPL to Hope Farm Junction (Eastbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 127.1,
+          "mean_travel_time": {
+            "mean": 355.74,
+            "std": 10.47,
+            "margin_of_error": 13.0,
+            "ci_95": [
+              342.74,
+              368.74
+            ],
+            "raw_samples": [
+              354.7,
+              373.7,
+              348.0,
+              348.6,
+              353.7
+            ]
+          }
+        },
+        "R3_HOODI_TO_ITPL": {
+          "name": "Hoodi Circle to ITPL (Eastbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 173.1,
+          "mean_travel_time": {
+            "mean": 374.66,
+            "std": 7.75,
+            "margin_of_error": 9.63,
+            "ci_95": [
+              365.03,
+              384.29
+            ],
+            "raw_samples": [
+              379.4,
+              364.1,
+              368.8,
+              379.1,
+              381.9
+            ]
+          }
+        },
+        "R4_ITPL_TO_HOODI": {
+          "name": "ITPL to Hoodi Circle (Westbound)",
+          "calibratable": false,
+          "free_flow_time_seconds": 333.3,
+          "mean_travel_time": {
+            "mean": 368.88,
+            "std": 6.53,
+            "margin_of_error": 8.11,
+            "ci_95": [
+              360.77,
+              376.99
+            ],
+            "raw_samples": [
+              371.9,
+              364.5,
+              376.1,
+              359.9,
+              372.0
             ]
           }
         }
@@ -782,25 +1277,42 @@
   "statistical_significance": {
     "test_type": "Paired Student's t-test (5 seeds, df=4, two-tailed alpha=0.05)",
     "variant_B_minus_A_delay_diff_veh_hrs": {
-      "mean_difference": 5.28,
+      "mean_difference": 2.79,
       "ci_95": [
-        2.67,
-        7.89
+        1.18,
+        4.41
       ],
-      "margin_of_error": 2.61,
+      "margin_of_error": 1.62,
       "exceeds_seed_noise": true,
-      "conclusion": "Variant B delay increase (+5.28 veh-hrs) is statistically significant at 95% confidence (CI does not cross zero)."
+      "conclusion": "Variant B delay increase (+2.79 veh-hrs) is statistically significant at 95% confidence."
     },
     "variant_C_minus_A_delay_diff_veh_hrs": {
-      "mean_difference": 18.5,
+      "mean_difference": 101.06,
       "ci_95": [
-        14.57,
-        22.44
+        63.69,
+        138.43
       ],
-      "margin_of_error": 3.94,
+      "margin_of_error": 37.37,
       "exceeds_seed_noise": true,
-      "conclusion": "Variant C delay increase (+18.50 veh-hrs) is statistically significant at 95% confidence (CI does not cross zero)."
+      "conclusion": "Variant C delay increase (+101.06 veh-hrs) is statistically significant at 95% confidence."
     },
-    "sensitivity_statement": "Automated heuristic signal synthesis (--tls.guess) introduces 519 uncoordinated signals that increase simulated network delay by 62.3% relative to the OSM-tagged ground truth; this sensitivity comparison demonstrates the high sensitivity of simulated delay to signal placement assumptions rather than proving network degradation."
+    "sensitivity_speed_40_minus_A_delay_diff_veh_hrs": {
+      "mean_difference": 2.26,
+      "ci_95": [
+        0.64,
+        3.88
+      ],
+      "margin_of_error": 1.62,
+      "exceeds_seed_noise": true
+    },
+    "sensitivity_speed_60_minus_A_delay_diff_veh_hrs": {
+      "mean_difference": -0.33,
+      "ci_95": [
+        -1.26,
+        0.6
+      ],
+      "margin_of_error": 0.93,
+      "exceeds_seed_noise": true
+    }
   }
 }
