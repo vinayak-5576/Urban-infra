@@ -1,0 +1,297 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-30T17:18:40+0530",
+    "git_commit": "d2a84dbd9aac6bfb5ecc5ab1349d7171941a46cb",
+    "git_dirty": true,
+    "demand_multiplier": 0.8,
+    "hourly_demand_rate_veh_hr": 1440,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "n_seeds": 10,
+    "target_edge_id": "139266402#0",
+    "scenario": {
+      "scenario_type": "lane_closure",
+      "edge_id": "139266402#0",
+      "severity": "medium",
+      "lane_index": 0,
+      "speed_reduction_pct": 0.0,
+      "start_second": 900.0,
+      "end_second": 5400.0,
+      "description": "Medium severity: 1 of 3 lanes closed (33.3% capacity cut)"
+    }
+  },
+  "statistical_evaluation": {
+    "n_seeds": 10,
+    "degrees_of_freedom": 9,
+    "t_critical_95": 2.262,
+    "baseline": {
+      "mean": 12.275,
+      "std": 1.2674,
+      "moe": 0.9066,
+      "ci_95": [
+        11.3684,
+        13.1816
+      ],
+      "ci_width": 1.8132,
+      "samples": [
+        11.3951,
+        11.5945,
+        12.9001,
+        11.8341,
+        12.1487,
+        12.7923,
+        11.9062,
+        10.8205,
+        15.4337,
+        11.9248
+      ]
+    },
+    "disrupted": {
+      "mean": 11.9606,
+      "std": 0.697,
+      "moe": 0.4986,
+      "ci_95": [
+        11.4621,
+        12.4592
+      ],
+      "samples": [
+        11.6514,
+        11.4592,
+        12.3892,
+        11.6667,
+        11.9669,
+        11.7946,
+        11.6768,
+        11.0392,
+        13.579,
+        12.3835
+      ]
+    },
+    "paired_difference": {
+      "mean_increase": -0.3143,
+      "std": 0.6802,
+      "moe": 0.4866,
+      "ci_95": [
+        -0.8009,
+        0.1722
+      ],
+      "samples": [
+        0.2563,
+        -0.1353,
+        -0.5109,
+        -0.1674,
+        -0.1818,
+        -0.9977,
+        -0.2294,
+        0.2187,
+        -1.8547,
+        0.4587
+      ]
+    },
+    "effect_as_multiple_of_baseline_ci": -0.17,
+    "ci_excludes_zero": false,
+    "exceeds_seed_noise": false
+  },
+  "per_seed_records": [
+    {
+      "seed": 42,
+      "baseline_corridor_delay_veh_hrs": 11.3951,
+      "disrupted_corridor_delay_veh_hrs": 11.6514,
+      "paired_difference_veh_hrs": 0.2563,
+      "baseline_target_edge_delay_seconds": 0.0,
+      "disrupted_target_edge_delay_seconds": 2877.35,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 358.64,
+      "candidate_routes": {
+        "R1_baseline": 123.58,
+        "R1_disrupted": 123.8,
+        "R2_baseline": 377.5,
+        "R2_disrupted": 385.4,
+        "R3_baseline": 420.61,
+        "R3_disrupted": 420.11
+      }
+    },
+    {
+      "seed": 43,
+      "baseline_corridor_delay_veh_hrs": 11.5945,
+      "disrupted_corridor_delay_veh_hrs": 11.4592,
+      "paired_difference_veh_hrs": -0.1353,
+      "baseline_target_edge_delay_seconds": 2402.75,
+      "disrupted_target_edge_delay_seconds": 2837.78,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 359.94,
+      "candidate_routes": {
+        "R1_baseline": 123.75,
+        "R1_disrupted": 123.66,
+        "R2_baseline": 360.5,
+        "R2_disrupted": 367.05,
+        "R3_baseline": 414.39,
+        "R3_disrupted": 419.87
+      }
+    },
+    {
+      "seed": 44,
+      "baseline_corridor_delay_veh_hrs": 12.9001,
+      "disrupted_corridor_delay_veh_hrs": 12.3892,
+      "paired_difference_veh_hrs": -0.5109,
+      "baseline_target_edge_delay_seconds": 2520.73,
+      "disrupted_target_edge_delay_seconds": 3118.12,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 364.26,
+      "candidate_routes": {
+        "R1_baseline": 121.83,
+        "R1_disrupted": 121.91,
+        "R2_baseline": 375.05,
+        "R2_disrupted": 369.25,
+        "R3_baseline": 431.38,
+        "R3_disrupted": 425.98
+      }
+    },
+    {
+      "seed": 45,
+      "baseline_corridor_delay_veh_hrs": 11.8341,
+      "disrupted_corridor_delay_veh_hrs": 11.6667,
+      "paired_difference_veh_hrs": -0.1674,
+      "baseline_target_edge_delay_seconds": 2508.38,
+      "disrupted_target_edge_delay_seconds": 3002.16,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 361.01,
+      "candidate_routes": {
+        "R1_baseline": 122.39,
+        "R1_disrupted": 122.22,
+        "R2_baseline": 380.05,
+        "R2_disrupted": 380.15,
+        "R3_baseline": 413.12,
+        "R3_disrupted": 416.07
+      }
+    },
+    {
+      "seed": 46,
+      "baseline_corridor_delay_veh_hrs": 12.1487,
+      "disrupted_corridor_delay_veh_hrs": 11.9669,
+      "paired_difference_veh_hrs": -0.1818,
+      "baseline_target_edge_delay_seconds": 2363.22,
+      "disrupted_target_edge_delay_seconds": 2814.85,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 360.72,
+      "candidate_routes": {
+        "R1_baseline": 122.28,
+        "R1_disrupted": 122.3,
+        "R2_baseline": 379.4,
+        "R2_disrupted": 377.65,
+        "R3_baseline": 413.29,
+        "R3_disrupted": 415.04
+      }
+    },
+    {
+      "seed": 47,
+      "baseline_corridor_delay_veh_hrs": 12.7923,
+      "disrupted_corridor_delay_veh_hrs": 11.7946,
+      "paired_difference_veh_hrs": -0.9977,
+      "baseline_target_edge_delay_seconds": 2485.6,
+      "disrupted_target_edge_delay_seconds": 3090.58,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 363.32,
+      "candidate_routes": {
+        "R1_baseline": 124.24,
+        "R1_disrupted": 124.16,
+        "R2_baseline": 375.4,
+        "R2_disrupted": 369.4,
+        "R3_baseline": 426.9,
+        "R3_disrupted": 429.36
+      }
+    },
+    {
+      "seed": 48,
+      "baseline_corridor_delay_veh_hrs": 11.9062,
+      "disrupted_corridor_delay_veh_hrs": 11.6768,
+      "paired_difference_veh_hrs": -0.2294,
+      "baseline_target_edge_delay_seconds": 2537.05,
+      "disrupted_target_edge_delay_seconds": 2896.51,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 361.74,
+      "candidate_routes": {
+        "R1_baseline": 122.53,
+        "R1_disrupted": 122.79,
+        "R2_baseline": 391.4,
+        "R2_disrupted": 395.8,
+        "R3_baseline": 422.4,
+        "R3_disrupted": 418.79
+      }
+    },
+    {
+      "seed": 49,
+      "baseline_corridor_delay_veh_hrs": 10.8205,
+      "disrupted_corridor_delay_veh_hrs": 11.0392,
+      "paired_difference_veh_hrs": 0.2187,
+      "baseline_target_edge_delay_seconds": 2511.98,
+      "disrupted_target_edge_delay_seconds": 3039.32,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 356.66,
+      "candidate_routes": {
+        "R1_baseline": 124.06,
+        "R1_disrupted": 123.94,
+        "R2_baseline": 381.45,
+        "R2_disrupted": 377.25,
+        "R3_baseline": 404.73,
+        "R3_disrupted": 408.46
+      }
+    },
+    {
+      "seed": 50,
+      "baseline_corridor_delay_veh_hrs": 15.4337,
+      "disrupted_corridor_delay_veh_hrs": 13.579,
+      "paired_difference_veh_hrs": -1.8547,
+      "baseline_target_edge_delay_seconds": 2481.27,
+      "disrupted_target_edge_delay_seconds": 2899.48,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 367.78,
+      "candidate_routes": {
+        "R1_baseline": 124.61,
+        "R1_disrupted": 124.56,
+        "R2_baseline": 418.8,
+        "R2_disrupted": 400.3,
+        "R3_baseline": 433.43,
+        "R3_disrupted": 426.52
+      }
+    },
+    {
+      "seed": 51,
+      "baseline_corridor_delay_veh_hrs": 11.9248,
+      "disrupted_corridor_delay_veh_hrs": 12.3835,
+      "paired_difference_veh_hrs": 0.4587,
+      "baseline_target_edge_delay_seconds": 2705.91,
+      "disrupted_target_edge_delay_seconds": 3158.42,
+      "baseline_completed_trips": 1440,
+      "disrupted_completed_trips": 1440,
+      "baseline_mean_speed_kmh": 361.12,
+      "candidate_routes": {
+        "R1_baseline": 121.72,
+        "R1_disrupted": 121.98,
+        "R2_baseline": 373.75,
+        "R2_disrupted": 378.0,
+        "R3_baseline": 422.31,
+        "R3_disrupted": 423.62
+      }
+    }
+  ]
+}
