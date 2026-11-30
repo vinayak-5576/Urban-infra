@@ -9,6 +9,10 @@ import time
 import subprocess
 import pytest
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 def test_sumo_engine_timeout_teardown():
     """Verify that SumoEngine forcibly terminates lingering SUMO processes on timeout."""
     from simulation.traffic.runners.sumo_engine import SumoEngine

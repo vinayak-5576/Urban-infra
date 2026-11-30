@@ -105,6 +105,41 @@ AM_PEAK_BASE_OD = {
     ("ITPL_MAIN", "ITPL_BACK"): 10
 }
 
+# Controlled Morning Peak OD Matrix (GW_NORTH = 45 veh/h, other pairs identical to OLD_AM_PEAK_BASE_OD)
+# Total demand = 1635 veh/h (the 165 veh/h is dropped, NOT rebalanced onto the corridor)
+CONTROLLED_AM_PEAK_BASE_OD = {
+    # Through traffic (East-West corridor axis) - Total: 1005 veh/h
+    ("GW_WEST", "GW_EAST"): 360,
+    ("GW_EAST", "GW_WEST"): 270,
+    ("GW_WEST", "GW_NORTH"): 70,
+    ("GW_WEST", "GW_SOUTH"): 50,
+    ("GW_EAST", "GW_NORTH"): 40,
+    ("GW_EAST", "GW_SOUTH"): 60,
+    ("GW_NORTH", "GW_EAST"): 10,
+    ("GW_NORTH", "GW_WEST"): 10,
+    ("GW_NORTH", "GW_SOUTH"): 5,
+    ("GW_SOUTH", "GW_EAST"): 60,
+    ("GW_SOUTH", "GW_WEST"): 50,
+    ("GW_SOUTH", "GW_NORTH"): 20,
+    
+    # Inbound Tech-Park Commute (AM Peak) - Total: 530 veh/h
+    ("GW_WEST", "ITPL_MAIN"): 170,
+    ("GW_WEST", "ITPL_BACK"): 70,
+    ("GW_EAST", "ITPL_MAIN"): 150,
+    ("GW_EAST", "ITPL_BACK"): 60,
+    ("GW_NORTH", "ITPL_MAIN"): 15,
+    ("GW_NORTH", "ITPL_BACK"): 5,
+    ("GW_SOUTH", "ITPL_MAIN"): 40,
+    ("GW_SOUTH", "ITPL_BACK"): 20,
+    
+    # Internal Tech-Park & Outbound Trickle - Total: 100 veh/h
+    ("ITPL_MAIN", "GW_WEST"): 30,
+    ("ITPL_MAIN", "GW_EAST"): 25,
+    ("ITPL_BACK", "GW_WEST"): 20,
+    ("ITPL_BACK", "GW_EAST"): 15,
+    ("ITPL_MAIN", "ITPL_BACK"): 10
+}
+
 # Old Uncalibrated Morning Peak OD Matrix (GW_NORTH = 210 veh/h) preserved for explicit comparison
 OLD_AM_PEAK_BASE_OD = {
     ("GW_WEST", "GW_EAST"): 360,
@@ -196,7 +231,7 @@ def sample_measurement_departure(profile_type, warmup_duration=900, measurement_
 
 
 def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, seed=42, 
-                    profile_type=None, use_old_gw_north=False):
+                    profile_type=None, od_variant="rebalanced", multiplier=None, use_old_gw_north=False):
     random.seed(seed)
     cfg = load_config(config_path)
     net_file = cfg["network"]["net_output_path"]
@@ -210,8 +245,17 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     if profile_type is None:
         profile_type = cfg.get("demand", {}).get("closed_system_design", {}).get("demand_profile", {}).get("active_profile", "constant")
 
-    # Select OD matrix (new Option 3 vs old 210 veh/h)
-    active_od = OLD_AM_PEAK_BASE_OD if use_old_gw_north else AM_PEAK_BASE_OD
+    # Select OD matrix
+    if use_old_gw_north or od_variant == "old":
+        active_od = OLD_AM_PEAK_BASE_OD
+        od_label = "old_uncalibrated_210"
+    elif od_variant == "controlled":
+        active_od = CONTROLLED_AM_PEAK_BASE_OD
+        od_label = "controlled_drop_165"
+    else:
+        active_od = AM_PEAK_BASE_OD
+        od_label = "rebalanced_corridor_1800"
+
     gw_north_total = sum(c for (o, d), c in active_od.items() if o == "GW_NORTH")
 
     # Vehicle mix probabilities
@@ -219,7 +263,8 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     vtype_choices = list(vmix.keys())
     vtype_weights = [vmix[k] for k in vtype_choices]
     
-    multiplier = cfg["assumptions"].get("demand_multiplier", 1.0)
+    if multiplier is None:
+        multiplier = cfg["assumptions"].get("demand_multiplier", 1.0)
     
     # 15-min warm-up (0-900s), 60-min measurement window (900-4500s), 15-min drain (4500-5400s)
     warmup_duration = 900
@@ -353,9 +398,11 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
         ),
         "gateway_north_hourly_volume": gw_north_total,
         "gateway_north_assumption": (
-            "Option 3: GW_NORTH reduced to 45 veh/h to reflect realistic residential feeder volumes and prevent side-road yield starvation."
-            if not use_old_gw_north else
+            "Controlled comparison: GW_NORTH reduced to 45 veh/h with 165 veh/h dropped (total demand = 1635 veh/h)"
+            if od_variant == "controlled" else
             "Uncalibrated 210 veh/h feeder volume (preserved for comparison)."
+            if (use_old_gw_north or od_variant == "old") else
+            "Option 3 Baseline: GW_NORTH reduced to 45 veh/h with 165 veh/h moved to corridor axis (total demand = 1800 veh/h)."
         ),
         "measurement_demand_rate_vehicles_per_hour": round(meas_cohort_count / (measurement_duration / 3600.0), 1),
         "demand_multiplier": multiplier,

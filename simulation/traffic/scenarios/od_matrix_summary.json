@@ -9,7 +9,7 @@
   "demand_profile": "constant",
   "demand_profile_description": "A constant 1,800 veh/h corresponds to a flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period.",
   "gateway_north_hourly_volume": 45,
-  "gateway_north_assumption": "Option 3: GW_NORTH reduced to 45 veh/h to reflect realistic residential feeder volumes and prevent side-road yield starvation.",
+  "gateway_north_assumption": "Option 3 Baseline: GW_NORTH reduced to 45 veh/h with 165 veh/h moved to corridor axis (total demand = 1800 veh/h).",
   "measurement_demand_rate_vehicles_per_hour": 2700.0,
   "demand_multiplier": 1.5,
   "routing_method": "static_shortest_path_duarouter",
