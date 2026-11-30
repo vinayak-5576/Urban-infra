@@ -2,6 +2,7 @@
 CivicIntel Stage S2: Closed-System Traffic Demand Generator
 Generates SUMO trips and routes using DUAROUTER from OD matrix specifications and boundary gateways.
 Restricted strictly to the Largest Strongly Connected Component (LSCC).
+Supports flat peak hour ('constant') and trapezoidal morning peak ('time_varying') departure profiles.
 """
 
 import os
@@ -68,10 +69,44 @@ VTYPES = {
     }
 }
 
-# Base Morning Peak (AM) Hourly OD Trips Matrix (Total 1800 veh/hr)
-# 60% through traffic, 40% tech-park commute
+# Approved Option 3 Morning Peak (AM) Hourly OD Trips Matrix (Total 1800 veh/hr)
+# Gateway North (Sadaramangala Rd) reduced to 45 veh/h (down from 210) to reflect realistic
+# residential feeder volumes. Remaining 165 veh/h rebalanced into the primary East-West corridor axis.
 AM_PEAK_BASE_OD = {
-    # Through traffic (East-West corridor axis)
+    # Through traffic (East-West corridor axis) - Total: 1100 veh/h (61.1%)
+    ("GW_WEST", "GW_EAST"): 410,
+    ("GW_EAST", "GW_WEST"): 315,
+    ("GW_WEST", "GW_NORTH"): 70,
+    ("GW_WEST", "GW_SOUTH"): 50,
+    ("GW_EAST", "GW_NORTH"): 40,
+    ("GW_EAST", "GW_SOUTH"): 60,
+    ("GW_NORTH", "GW_EAST"): 10,
+    ("GW_NORTH", "GW_WEST"): 10,
+    ("GW_NORTH", "GW_SOUTH"): 5,
+    ("GW_SOUTH", "GW_EAST"): 60,
+    ("GW_SOUTH", "GW_WEST"): 50,
+    ("GW_SOUTH", "GW_NORTH"): 20,
+    
+    # Inbound Tech-Park Commute (AM Peak) - Total: 600 veh/h (33.3%)
+    ("GW_WEST", "ITPL_MAIN"): 210,
+    ("GW_WEST", "ITPL_BACK"): 70,
+    ("GW_EAST", "ITPL_MAIN"): 180,
+    ("GW_EAST", "ITPL_BACK"): 60,
+    ("GW_NORTH", "ITPL_MAIN"): 15,
+    ("GW_NORTH", "ITPL_BACK"): 5,
+    ("GW_SOUTH", "ITPL_MAIN"): 40,
+    ("GW_SOUTH", "ITPL_BACK"): 20,
+    
+    # Internal Tech-Park & Outbound Trickle - Total: 100 veh/h (5.6%)
+    ("ITPL_MAIN", "GW_WEST"): 30,
+    ("ITPL_MAIN", "GW_EAST"): 25,
+    ("ITPL_BACK", "GW_WEST"): 20,
+    ("ITPL_BACK", "GW_EAST"): 15,
+    ("ITPL_MAIN", "ITPL_BACK"): 10
+}
+
+# Old Uncalibrated Morning Peak OD Matrix (GW_NORTH = 210 veh/h) preserved for explicit comparison
+OLD_AM_PEAK_BASE_OD = {
     ("GW_WEST", "GW_EAST"): 360,
     ("GW_EAST", "GW_WEST"): 270,
     ("GW_WEST", "GW_NORTH"): 70,
@@ -84,8 +119,6 @@ AM_PEAK_BASE_OD = {
     ("GW_SOUTH", "GW_EAST"): 60,
     ("GW_SOUTH", "GW_WEST"): 50,
     ("GW_SOUTH", "GW_NORTH"): 20,
-    
-    # Inbound Tech-Park Commute (AM Peak)
     ("GW_WEST", "ITPL_MAIN"): 170,
     ("GW_WEST", "ITPL_BACK"): 70,
     ("GW_EAST", "ITPL_MAIN"): 150,
@@ -94,8 +127,6 @@ AM_PEAK_BASE_OD = {
     ("GW_NORTH", "ITPL_BACK"): 30,
     ("GW_SOUTH", "ITPL_MAIN"): 40,
     ("GW_SOUTH", "ITPL_BACK"): 20,
-    
-    # Internal Tech-Park & Outbound Trickle
     ("ITPL_MAIN", "GW_WEST"): 30,
     ("ITPL_MAIN", "GW_EAST"): 25,
     ("ITPL_BACK", "GW_WEST"): 20,
@@ -113,8 +144,8 @@ ZONE_EDGES = {
         "dest": "1089723789#1"
     },
     "GW_NORTH": {
-        "origin": "1056614610#1-AddedOnRampEdge",
-        "dest": "1056614610#1-AddedOnRampEdge"
+        "origin": "1487751770#1",
+        "dest": "1487751769#0"
     },
     "GW_SOUTH": {
         "origin": "628341400#1",
@@ -136,7 +167,36 @@ def load_config(config_path=DEFAULT_CONFIG_PATH):
         return yaml.safe_load(f)
 
 
-def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, seed=42):
+def sample_measurement_departure(profile_type, warmup_duration=900, measurement_duration=3600):
+    """
+    Samples a departure second within the 60-minute measurement window [warmup, warmup + measurement).
+    - 'constant': Flat peak hour. Departures uniformly distributed across [warmup, warmup + measurement - 10).
+    - 'time_varying': Trapezoidal AM profile across [warmup, warmup + measurement - 10):
+      * 15-min ramp-up: rate increases linearly from 1,200 to 2,000 veh/h (tau in [0, 900))
+      * 30-min peak plateau: rate holds steady at 2,000 veh/h (tau in [900, 2700))
+      * 15-min ramp-down: rate decreases linearly from 2,000 to 1,200 veh/h (tau in [2700, 3600))
+      * Integrated average rate = 1,800 veh/h.
+    """
+    if profile_type == "time_varying":
+        # Rejection sampling from trapezoidal rate curve (max rate = 2000.0)
+        while True:
+            tau = random.uniform(0, measurement_duration - 10)
+            if tau < 900:
+                rate = 1200.0 + (2000.0 - 1200.0) * (tau / 900.0)
+            elif tau < 2700:
+                rate = 2000.0
+            else:
+                rate = 2000.0 - (2000.0 - 1200.0) * ((tau - 2700.0) / 900.0)
+            
+            if random.uniform(0, 2000.0) <= rate:
+                return warmup_duration + tau
+    else:
+        # Default flat peak hour
+        return random.uniform(warmup_duration, warmup_duration + measurement_duration - 10)
+
+
+def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, seed=42, 
+                    profile_type=None, use_old_gw_north=False):
     random.seed(seed)
     cfg = load_config(config_path)
     net_file = cfg["network"]["net_output_path"]
@@ -145,6 +205,14 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     trips_path = "simulation/traffic/scenarios/whitefield_corridor_baseline.trips.xml"
     if output_routes_path is None:
         output_routes_path = "simulation/traffic/scenarios/whitefield_corridor_baseline.rou.xml"
+
+    # Select profile
+    if profile_type is None:
+        profile_type = cfg.get("demand", {}).get("closed_system_design", {}).get("demand_profile", {}).get("active_profile", "constant")
+
+    # Select OD matrix (new Option 3 vs old 210 veh/h)
+    active_od = OLD_AM_PEAK_BASE_OD if use_old_gw_north else AM_PEAK_BASE_OD
+    gw_north_total = sum(c for (o, d), c in active_od.items() if o == "GW_NORTH")
 
     # Vehicle mix probabilities
     vmix = cfg["assumptions"]["vehicle_mix"]
@@ -165,7 +233,7 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     meas_cohort_count = 0
     warmup_cohort_count = 0
 
-    for (orig_zone, dest_zone), base_hourly in AM_PEAK_BASE_OD.items():
+    for (orig_zone, dest_zone), base_hourly in active_od.items():
         scaled_meas_trips = int(round(base_hourly * multiplier))
         scaled_warmup_trips = max(1, int(round(base_hourly * multiplier * (warmup_duration / 3600.0))))
         od_summary_counts[f"{orig_zone} -> {dest_zone}"] = scaled_meas_trips
@@ -194,7 +262,7 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
         for _ in range(scaled_meas_trips):
             veh_counter += 1
             meas_cohort_count += 1
-            depart = random.uniform(warmup_duration, warmup_duration + measurement_duration - 10)
+            depart = sample_measurement_departure(profile_type, warmup_duration, measurement_duration)
             vtype = random.choices(vtype_choices, weights=vtype_weights)[0]
             trips.append({
                 "id": f"meas_{veh_counter}_{vtype}",
@@ -236,7 +304,7 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
     with open(trips_path, "w", encoding="utf-8") as f:
         f.write("\n".join(xml_lines) + "\n")
 
-    print(f"Generated {len(trips)} trips. Running duarouter to compile turn-by-turn routes...")
+    print(f"Generated {len(trips)} trips (profile={profile_type}, gw_north={gw_north_total} veh/h). Running duarouter...")
 
     # Run duarouter to generate rou.xml
     import sys
@@ -277,6 +345,18 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
         "measurement_duration_seconds": measurement_duration,
         "drain_duration_seconds": drain_duration,
         "simulation_duration_seconds": sim_duration,
+        "demand_profile": profile_type,
+        "demand_profile_description": (
+            "A constant 1,800 veh/h corresponds to a flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period."
+            if profile_type == "constant" else
+            "Trapezoidal AM peak profile: 15-min ramp-up (1,200 to 2,000 veh/h), 30-min peak plateau (2,000 veh/h), 15-min ramp-down (2,000 to 1,200 veh/h), averaging 1,800 veh/h over the 60-min window."
+        ),
+        "gateway_north_hourly_volume": gw_north_total,
+        "gateway_north_assumption": (
+            "Option 3: GW_NORTH reduced to 45 veh/h to reflect realistic residential feeder volumes and prevent side-road yield starvation."
+            if not use_old_gw_north else
+            "Uncalibrated 210 veh/h feeder volume (preserved for comparison)."
+        ),
         "measurement_demand_rate_vehicles_per_hour": round(meas_cohort_count / (measurement_duration / 3600.0), 1),
         "demand_multiplier": multiplier,
         "routing_method": "static_shortest_path_duarouter",

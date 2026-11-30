@@ -1,7 +1,8 @@
 """
 CivicIntel Stage S2: SUMO Scenario Runner and Engine Interface
-Executes Eclipse SUMO traffic simulations, parses tripinfo and network statistics,
-and computes route travel times, delay metrics, and calibration error.
+Executes Eclipse SUMO traffic simulations, parses tripinfo, statistics, and edgedata outputs,
+and computes route travel times, corridor delay (Primary Metric), total network delay (Secondary Metric),
+and calibration error.
 Ensures clean process termination with zero orphan processes.
 """
 
@@ -12,6 +13,21 @@ import subprocess
 import xml.etree.ElementTree as ET
 import csv
 import json
+
+# Target corridor edges forming the primary ITPL Main Road axis between Hope Farm and Hoodi
+# strictly excluding boundary feeder approach queues (39 edges total)
+CORRIDOR_EDGES = [
+    "1084450328#1", "1084458390#0", "1086035870#0", "1086035871#0", "1089723789#1",
+    "1098473130", "1100566688#0", "1154414876#1", "1154414876#2", "1183647430",
+    "1183647431", "1184438044#0", "1184438044#5", "1184438044#8", "1184438044#9",
+    "1196267096", "124141061#0", "1259767464#0", "1259767464#1", "1315453451#0",
+    "1315453451#2", "1315453451#3", "139266402#0", "139266402#5", "23213553#0",
+    "580921886#0", "705882200#0", "705882200#1", "705882200#2", "705882200#7",
+    "705882201#0", "705882201#4", "705882202#0", "81524739#0", "81524739#14",
+    "81524739#15", "81524739#7", "81524739#8", "965941927#0"
+]
+
+FEEDER_GATEWAY_NORTH_EDGE = "1487751770#1"
 
 
 class SumoEngine:
@@ -41,15 +57,42 @@ class SumoEngine:
     ) -> dict:
         """
         Runs SUMO with subprocess lifecycle management ensuring zero orphan processes.
+        Generates edgeData for measuring primary corridor delay strictly during measurement window.
         """
-        os.makedirs(os.path.dirname(output_prefix), exist_ok=True)
+        out_dir = os.path.dirname(output_prefix)
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        else:
+            out_dir = "."
+
         tripinfo_path = f"{output_prefix}_tripinfo.xml"
         stats_path = f"{output_prefix}_stats.xml"
+        edgedata_path = f"{output_prefix}_edgedata.xml"
+        edgedata_add_path = f"{output_prefix}_edgedata.add.xml"
+
+        eval_start = warmup_end_second if sim_duration > warmup_end_second else 0.0
+        eval_end = measurement_end_second if sim_duration >= measurement_end_second else float(sim_duration)
+
+        # Write additional file specifying edgedata collection window
+        # file attribute in additional file is relative to the directory of the additional file
+        add_content = (
+            f'<additional>\n'
+            f'    <edgeData id="meas_window" begin="{eval_start:.1f}" end="{eval_end:.1f}" '
+            f'file="{os.path.basename(edgedata_path)}" excludeEmpty="false"/>\n'
+            f'</additional>\n'
+        )
+        with open(edgedata_add_path, "w", encoding="utf-8") as f:
+            f.write(add_content)
+
+        combined_additional = edgedata_add_path
+        if additional_files:
+            combined_additional = f"{edgedata_add_path},{additional_files}"
 
         cmd = [
             self.sumo_binary,
             "-n", net_file,
             "-r", route_file,
+            "-a", combined_additional,
             "--step-length", str(step_length),
             "--begin", "0",
             "--end", str(sim_duration),
@@ -63,9 +106,6 @@ class SumoEngine:
 
         if lateral_resolution and lateral_resolution > 0:
             cmd.extend(["--lateral-resolution", str(lateral_resolution)])
-
-        if additional_files:
-            cmd.extend(["-a", additional_files])
 
         start_time = time.time()
         proc = None
@@ -93,6 +133,7 @@ class SumoEngine:
         metrics = self._parse_outputs(
             tripinfo_path=tripinfo_path,
             stats_path=stats_path,
+            edgedata_path=edgedata_path,
             candidate_routes_csv=candidate_routes_csv,
             typical_times_csv=typical_times_csv,
             wall_time_seconds=wall_time,
@@ -105,6 +146,7 @@ class SumoEngine:
         self,
         tripinfo_path: str,
         stats_path: str,
+        edgedata_path: str,
         candidate_routes_csv: str,
         typical_times_csv: str,
         wall_time_seconds: float,
@@ -112,11 +154,14 @@ class SumoEngine:
         measurement_end_second: float = 4500.0
     ) -> dict:
         """
-        Parse statistics XML and tripinfo XML to aggregate network-level and route-level metrics.
-        Performance metrics are computed strictly for the 60-min measurement window (900s <= depart < 4500s).
+        Parse statistics XML, edgedata XML, and tripinfo XML to aggregate:
+        - Primary Metric: Corridor delay across 39 corridor edges and R1-R3 route travel times.
+        - Secondary Metric: Total network delay across all edges.
         """
         metrics = {
             "wall_clock_runtime_seconds": round(wall_time_seconds, 2),
+            "primary_metric": {},
+            "secondary_metric": {},
             "network_statistics": {},
             "vehicle_safety": {},
             "performance_metrics": {},
@@ -128,8 +173,6 @@ class SumoEngine:
         if os.path.exists(stats_path):
             tree = ET.parse(stats_path)
             root = tree.getroot()
-            
-            # Safety
             safety_elem = root.find("safety")
             if safety_elem is not None:
                 metrics["vehicle_safety"] = {
@@ -137,6 +180,25 @@ class SumoEngine:
                     "emergency_stops": int(safety_elem.get("emergencyStops", 0)),
                     "emergency_braking": int(safety_elem.get("emergencyBraking", 0))
                 }
+
+        # Parse edgedata XML for primary corridor delay and secondary network delay
+        corridor_edges_set = set(CORRIDOR_EDGES)
+        corridor_delay_seconds = 0.0
+        total_network_edge_delay_seconds = 0.0
+        feeder_delay_seconds = 0.0
+
+        if os.path.exists(edgedata_path):
+            e_tree = ET.parse(edgedata_path)
+            e_root = e_tree.getroot()
+            for interval in e_root.findall("interval"):
+                for edge_el in interval.findall("edge"):
+                    eid = edge_el.get("id")
+                    tl = float(edge_el.get("timeLoss", 0.0))
+                    total_network_edge_delay_seconds += tl
+                    if eid in corridor_edges_set:
+                        corridor_delay_seconds += tl
+                    if eid == FEEDER_GATEWAY_NORTH_EDGE:
+                        feeder_delay_seconds = tl
 
         # Parse tripinfos to aggregate measurement cohort and candidate landmark routes
         candidate_routes = {}
@@ -176,12 +238,6 @@ class SumoEngine:
             }
         }
 
-        # Adapt evaluation window for short unit tests vs full simulations
-        if stats_path and os.path.exists(stats_path):
-            tree_s = ET.parse(stats_path)
-            perf_el = tree_s.getroot().find("performance")
-        
-        # If sim was shorter than warm-up (e.g. 60s or 300s test), measure all trips in [0, end]
         eval_window_start = warmup_end_second
         eval_window_end = measurement_end_second
 
@@ -203,7 +259,7 @@ class SumoEngine:
             all_trips = root.findall("tripinfo")
             max_depart = max([float(t.get("depart", 0)) for t in all_trips], default=0.0)
 
-            # If all departures are below warmup_end_second (short test), evaluate all trips
+            # If short unit test run, evaluate all trips
             if max_depart < warmup_end_second:
                 eval_window_start = 0.0
                 eval_window_end = max_depart + 1.0
@@ -217,9 +273,7 @@ class SumoEngine:
                 v_loss = float(trip.get("timeLoss", 0))
                 v_len = float(trip.get("routeLength", 0))
 
-                # Check cohort
                 if eval_window_start <= depart < eval_window_end:
-                    # Measurement cohort
                     if arrival > 0 and not vaporized:
                         meas_completed_count += 1
                         meas_completed_durations.append(v_dur)
@@ -227,7 +281,6 @@ class SumoEngine:
                         meas_completed_losses.append(v_loss)
                         meas_completed_lengths.append(v_len)
 
-                        # Match candidate routes strictly for completed measurement trips
                         dep_edge = trip.get("departLane", "").rsplit("_", 1)[0]
                         arr_edge = trip.get("arrivalLane", "").rsplit("_", 1)[0]
                         for r_id, ep in route_endpoints.items():
@@ -255,8 +308,12 @@ class SumoEngine:
         meas_mean_speed_kmh = ((meas_mean_len / meas_mean_dur) * 3.6) if meas_mean_dur > 0 else 0.0
         meas_mean_speed_mps = (meas_mean_len / meas_mean_dur) if meas_mean_dur > 0 else 0.0
 
-        total_delay_completed_hrs = sum(meas_completed_losses) / 3600.0
-        total_delay_all_hrs = (sum(meas_completed_losses) + sum(meas_unfinished_losses)) / 3600.0
+        trip_delay_completed_hrs = sum(meas_completed_losses) / 3600.0
+        trip_delay_all_hrs = (sum(meas_completed_losses) + sum(meas_unfinished_losses)) / 3600.0
+
+        corridor_delay_hrs = corridor_delay_seconds / 3600.0
+        network_delay_hrs = total_network_edge_delay_seconds / 3600.0
+        feeder_delay_hrs = feeder_delay_seconds / 3600.0
 
         metrics["network_statistics"] = {
             "loaded": total_meas_loaded,
@@ -275,7 +332,34 @@ class SumoEngine:
             "warmup_completed_trips": warmup_completed
         }
 
+        # Primary and Secondary Metric Objects
+        metrics["primary_metric"] = {
+            "metric_name": "corridor_delay_vehicle_hours",
+            "value": round(corridor_delay_hrs, 2),
+            "unit": "vehicle-hours",
+            "description": "Total delay accumulated strictly on the 39 primary ITPL Main Road corridor edges during the 60-min measurement window, excluding boundary feeder approach queues",
+            "corridor_edges_evaluated_count": len(corridor_edges_set)
+        }
+
+        metrics["secondary_metric"] = {
+            "metric_name": "total_network_delay_vehicle_hours",
+            "value": round(network_delay_hrs, 2),
+            "unit": "vehicle-hours",
+            "description": "Total delay summed across all network edges during the 60-min measurement window, including residential streets and boundary feeders"
+        }
+
         metrics["performance_metrics"] = {
+            # PRIMARY METRIC
+            "corridor_delay_vehicle_hours": round(corridor_delay_hrs, 2),
+            
+            # SECONDARY METRICS
+            "total_network_delay_vehicle_hours": round(network_delay_hrs, 2),
+            "total_delay_vehicle_hours": round(network_delay_hrs, 2),  # Preserved alias for test backward-compatibility
+            "gateway_north_feeder_delay_vehicle_hours": round(feeder_delay_hrs, 2),
+            "total_delay_completed_trips_vehicle_hours": round(trip_delay_completed_hrs, 2),
+            "total_delay_including_unfinished_vehicle_hours": round(trip_delay_all_hrs, 2),
+            
+            # Measurement cohort attributes
             "measurement_cohort_trips_count": total_meas_loaded,
             "completed_trips_count": meas_completed_count,
             "unfinished_trips_count": meas_unfinished_count,
@@ -284,9 +368,7 @@ class SumoEngine:
             "mean_speed_kmh": round(meas_mean_speed_kmh, 1),
             "mean_duration_seconds": round(meas_mean_dur, 1),
             "mean_waiting_time_seconds": round(meas_mean_wait, 1),
-            "mean_time_loss_seconds": round(meas_mean_loss, 1),
-            "total_delay_vehicle_hours": round(total_delay_completed_hrs, 2),
-            "total_delay_including_unfinished_vehicle_hours": round(total_delay_all_hrs, 2)
+            "mean_time_loss_seconds": round(meas_mean_loss, 1)
         }
 
         for c_id, c_data in candidate_routes.items():
@@ -333,6 +415,5 @@ class SumoEngine:
                 if recorded:
                     metrics["calibration"]["status"] = "calibrated"
                     metrics["calibration"]["recorded_hours_count"] = len(recorded)
-                    # When populated, compute MAPE
 
         return metrics

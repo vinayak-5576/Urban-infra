@@ -1,7 +1,8 @@
 {
   "metadata": {
     "sumo_version": "1.28.0",
-    "git_commit": "27baa5529dfabfb27c263dc0fca3335dfeab0904",
+    "git_commit": "6871b23076646e5a28467eb6066d8b05bbc644bb",
+    "dirty_working_tree": true,
     "seeds_evaluated": [
       42,
       43,
@@ -11,8 +12,52 @@
     ],
     "seed_count": 5,
     "confidence_level": "95% (Student's t-distribution, df=4)",
+    "primary_metric": "corridor_delay_vehicle_hours",
+    "secondary_metric": "total_network_delay_vehicle_hours",
+    "corridor_edges_count": 39,
+    "corridor_edges": [
+      "1084450328#1",
+      "1084458390#0",
+      "1086035870#0",
+      "1086035871#0",
+      "1089723789#1",
+      "1098473130",
+      "1100566688#0",
+      "1154414876#1",
+      "1154414876#2",
+      "1183647430",
+      "1183647431",
+      "1184438044#0",
+      "1184438044#5",
+      "1184438044#8",
+      "1184438044#9",
+      "1196267096",
+      "124141061#0",
+      "1259767464#0",
+      "1259767464#1",
+      "1315453451#0",
+      "1315453451#2",
+      "1315453451#3",
+      "139266402#0",
+      "139266402#5",
+      "23213553#0",
+      "580921886#0",
+      "705882200#0",
+      "705882200#1",
+      "705882200#2",
+      "705882200#7",
+      "705882201#0",
+      "705882201#4",
+      "705882202#0",
+      "81524739#0",
+      "81524739#14",
+      "81524739#15",
+      "81524739#7",
+      "81524739#8",
+      "965941927#0"
+    ],
     "config_file": "simulation/traffic/config/default_corridor_whitefield.yaml",
-    "config_sha256": "ad76344070382a28844f5b12d5c9f4045912a51ac5afd23a13248d65aaa42688",
+    "config_sha256": "8a88047144e958b9864197ac6e795a43f3eec21bb2eae1fb030f5007c3f7f6f7",
     "corridor_name": "Whitefield ITPL Corridor",
     "pilot_zone": "Mahadevapura / Whitefield",
     "label": "simulated",
@@ -26,6 +71,10 @@
     "measurement_duration_seconds": 3600,
     "drain_duration_seconds": 900,
     "simulation_duration_seconds": 5400,
+    "demand_profile": "constant",
+    "demand_profile_description": "A constant 1,800 veh/h corresponds to a flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period.",
+    "gateway_north_hourly_volume": 210,
+    "gateway_north_assumption": "Uncalibrated 210 veh/h feeder volume (preserved for comparison).",
     "measurement_demand_rate_vehicles_per_hour": 1800.0,
     "demand_multiplier": 1.0,
     "routing_method": "static_shortest_path_duarouter",
@@ -77,9 +126,165 @@
       "total_tech_park_related_trips": 710
     }
   },
+  "gateway_north_comparison": {
+    "old_gw_north_210": {
+      "total_network_delay": {
+        "mean": 75.98,
+        "std": 4.53,
+        "margin_of_error": 5.62,
+        "ci_95": [
+          70.37,
+          81.6
+        ],
+        "raw_samples": [
+          68.02,
+          78.78,
+          78.34,
+          78.15,
+          76.63
+        ]
+      },
+      "feeder_delay": {
+        "mean": 49.68,
+        "std": 4.68,
+        "margin_of_error": 5.81,
+        "ci_95": [
+          43.86,
+          55.49
+        ],
+        "raw_samples": [
+          41.51,
+          53.14,
+          52.08,
+          51.39,
+          50.26
+        ]
+      },
+      "corridor_delay": {
+        "mean": 18.63,
+        "std": 0.51,
+        "margin_of_error": 0.63,
+        "ci_95": [
+          18.0,
+          19.27
+        ],
+        "raw_samples": [
+          18.38,
+          18.12,
+          18.51,
+          19.47,
+          18.68
+        ]
+      },
+      "completion_rate_pct": 99.9
+    },
+    "new_gw_north_45": {
+      "total_network_delay": {
+        "mean": 57.63,
+        "std": 18.0,
+        "margin_of_error": 22.34,
+        "ci_95": [
+          35.28,
+          79.97
+        ],
+        "raw_samples": [
+          80.36,
+          39.19,
+          67.32,
+          39.52,
+          61.74
+        ]
+      },
+      "feeder_delay": {
+        "mean": 3.32,
+        "std": 1.34,
+        "margin_of_error": 1.66,
+        "ci_95": [
+          1.65,
+          4.98
+        ],
+        "raw_samples": [
+          3.35,
+          2.32,
+          5.58,
+          3.01,
+          2.33
+        ]
+      },
+      "corridor_delay": {
+        "mean": 45.76,
+        "std": 17.33,
+        "margin_of_error": 21.51,
+        "ci_95": [
+          24.24,
+          67.27
+        ],
+        "raw_samples": [
+          68.5,
+          28.56,
+          53.01,
+          28.09,
+          50.62
+        ]
+      },
+      "completion_rate_pct": 100.0
+    },
+    "difference": {
+      "total_network_delay": {
+        "mean": -18.36,
+        "std": 21.62,
+        "margin_of_error": 26.84,
+        "ci_95": [
+          -45.2,
+          8.48
+        ],
+        "raw_samples": [
+          12.34,
+          -39.59,
+          -11.02,
+          -38.63,
+          -14.89
+        ]
+      },
+      "feeder_delay": {
+        "mean": -46.36,
+        "std": 4.84,
+        "margin_of_error": 6.01,
+        "ci_95": [
+          -52.37,
+          -40.35
+        ],
+        "raw_samples": [
+          -38.16,
+          -50.82,
+          -46.5,
+          -48.38,
+          -47.93
+        ]
+      },
+      "corridor_delay": {
+        "mean": 27.12,
+        "std": 17.52,
+        "margin_of_error": 21.74,
+        "ci_95": [
+          5.38,
+          48.87
+        ],
+        "raw_samples": [
+          50.12,
+          10.44,
+          34.5,
+          8.62,
+          31.94
+        ]
+      },
+      "completion_rate_pct": 0.0
+    }
+  },
   "signal_variants": {
     "variant_A": {
       "name": "OSM-tagged only (Ground-truth, 50 km/h baseline)",
+      "role": "Operational Baseline",
       "description": "Baseline using only junctions with explicit OSM highway=traffic_signals and 50 km/h arterial speed cap",
       "signal_count": 8,
       "lscc_active_signals": 6,
@@ -88,35 +293,35 @@
       "network_statistics": {
         "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1800.0,
-          "std": 0.71,
-          "margin_of_error": 0.88,
+          "mean": 1799.6,
+          "std": 0.89,
+          "margin_of_error": 1.11,
           "ci_95": [
-            1799.12,
-            1800.88
+            1798.49,
+            1800.71
           ],
           "raw_samples": [
             1800,
             1800,
-            1801,
             1800,
-            1799
+            1798,
+            1800
           ]
         },
         "unfinished_en_route_vehicles": {
-          "mean": 0.2,
-          "std": 0.45,
-          "margin_of_error": 0.56,
+          "mean": 0.4,
+          "std": 0.89,
+          "margin_of_error": 1.11,
           "ci_95": [
-            -0.36,
-            0.76
+            -0.71,
+            1.51
           ],
           "raw_samples": [
             0,
             0,
             0,
-            0,
-            1
+            2,
+            0
           ]
         },
         "completion_rate_pct": 100.0,
@@ -124,100 +329,132 @@
         "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
-        "total_delay_vehicle_hours": {
-          "mean": 20.62,
-          "std": 0.71,
-          "margin_of_error": 0.88,
+        "corridor_delay_vehicle_hours": {
+          "mean": 45.76,
+          "std": 17.33,
+          "margin_of_error": 21.51,
           "ci_95": [
-            19.74,
-            21.49
+            24.24,
+            67.27
           ],
           "raw_samples": [
-            20.16,
-            20.6,
-            20.31,
-            21.84,
-            20.18
+            68.5,
+            28.56,
+            53.01,
+            28.09,
+            50.62
+          ]
+        },
+        "total_network_delay_vehicle_hours": {
+          "mean": 57.63,
+          "std": 18.0,
+          "margin_of_error": 22.34,
+          "ci_95": [
+            35.28,
+            79.97
+          ],
+          "raw_samples": [
+            80.36,
+            39.19,
+            67.32,
+            39.52,
+            61.74
+          ]
+        },
+        "gateway_north_feeder_delay_vehicle_hours": {
+          "mean": 3.32,
+          "std": 1.34,
+          "margin_of_error": 1.66,
+          "ci_95": [
+            1.65,
+            4.98
+          ],
+          "raw_samples": [
+            3.35,
+            2.32,
+            5.58,
+            3.01,
+            2.33
           ]
         },
         "mean_speed_kmh": {
-          "mean": 40.78,
-          "std": 0.22,
-          "margin_of_error": 0.27,
+          "mean": 34.18,
+          "std": 3.2,
+          "margin_of_error": 3.97,
           "ci_95": [
-            40.51,
-            41.05
+            30.21,
+            38.15
           ],
           "raw_samples": [
-            40.9,
-            40.8,
-            40.9,
-            40.4,
-            40.9
+            30.1,
+            37.7,
+            32.5,
+            37.1,
+            33.5
           ]
         },
         "mean_duration_seconds": {
-          "mean": 294.76,
-          "std": 1.51,
-          "margin_of_error": 1.87,
+          "mean": 437.34,
+          "std": 41.35,
+          "margin_of_error": 51.34,
           "ci_95": [
-            292.89,
-            296.63
+            386.0,
+            488.68
           ],
           "raw_samples": [
-            294.1,
-            294.6,
-            293.8,
-            297.4,
-            293.9
+            493.5,
+            393.8,
+            456.1,
+            399.9,
+            443.4
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 41.24,
-          "std": 1.42,
-          "margin_of_error": 1.76,
+          "mean": 125.12,
+          "std": 41.25,
+          "margin_of_error": 51.21,
           "ci_95": [
-            39.48,
-            43.0
+            73.91,
+            176.33
           ],
           "raw_samples": [
-            40.3,
-            41.2,
-            40.6,
-            43.7,
-            40.4
+            180.9,
+            81.6,
+            144.2,
+            87.7,
+            131.2
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 11.66,
-          "std": 0.85,
-          "margin_of_error": 1.06,
+          "mean": 59.0,
+          "std": 23.27,
+          "margin_of_error": 28.88,
           "ci_95": [
-            10.6,
-            12.72
+            30.12,
+            87.88
           ],
           "raw_samples": [
-            10.9,
-            11.6,
-            11.2,
-            13.1,
-            11.5
+            88.5,
+            33.2,
+            73.6,
+            38.7,
+            61.0
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 37.24,
-          "std": 6.61,
-          "margin_of_error": 8.2,
+          "mean": 230.95,
+          "std": 452.95,
+          "margin_of_error": 562.32,
           "ci_95": [
-            29.03,
-            45.44
+            -331.37,
+            793.26
           ],
           "raw_samples": [
-            43.11,
-            43.25,
-            29.77,
-            30.64,
-            39.42
+            33.63,
+            25.42,
+            29.13,
+            25.37,
+            1041.18
           ]
         }
       },
@@ -227,19 +464,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 123.26,
-            "std": 0.61,
-            "margin_of_error": 0.76,
+            "mean": 124.12,
+            "std": 0.84,
+            "margin_of_error": 1.04,
             "ci_95": [
-              122.5,
-              124.02
+              123.08,
+              125.16
             ],
             "raw_samples": [
-              123.0,
-              124.2,
-              123.0,
+              123.4,
+              124.0,
+              125.5,
               123.5,
-              122.6
+              124.2
             ]
           }
         },
@@ -248,19 +485,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 390.38,
-            "std": 13.56,
-            "margin_of_error": 16.84,
+            "mean": 549.26,
+            "std": 91.57,
+            "margin_of_error": 113.69,
             "ci_95": [
-              373.54,
-              407.22
+              435.57,
+              662.95
             ],
             "raw_samples": [
-              382.0,
-              414.4,
-              383.0,
-              386.1,
-              386.4
+              694.3,
+              458.0,
+              564.8,
+              486.9,
+              542.3
             ]
           }
         },
@@ -269,19 +506,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 421.08,
-            "std": 6.47,
-            "margin_of_error": 8.04,
+            "mean": 609.54,
+            "std": 101.89,
+            "margin_of_error": 126.5,
             "ci_95": [
-              413.04,
-              429.12
+              483.04,
+              736.04
             ],
             "raw_samples": [
-              424.2,
-              410.6,
-              426.9,
-              419.3,
-              424.4
+              743.4,
+              517.7,
+              665.6,
+              500.4,
+              620.6
             ]
           }
         },
@@ -290,19 +527,19 @@
           "calibratable": false,
           "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 394.96,
-            "std": 6.7,
-            "margin_of_error": 8.32,
+            "mean": 400.38,
+            "std": 8.3,
+            "margin_of_error": 10.3,
             "ci_95": [
-              386.64,
-              403.28
+              390.08,
+              410.68
             ],
             "raw_samples": [
-              395.8,
-              392.7,
-              403.6,
-              385.3,
-              397.4
+              413.1,
+              399.0,
+              389.9,
+              399.1,
+              400.8
             ]
           }
         }
@@ -319,6 +556,7 @@
     },
     "variant_B": {
       "name": "OSM-tagged + Candidate Additions (Unverified)",
+      "role": "Unverified Additions",
       "description": "Variant A + ITPL Main Gate & Big Bazaar 90s signals (marked verified: false)",
       "signal_count": 10,
       "lscc_active_signals": 8,
@@ -327,34 +565,34 @@
       "network_statistics": {
         "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1800.2,
-          "std": 0.45,
-          "margin_of_error": 0.56,
+          "mean": 1799.6,
+          "std": 0.89,
+          "margin_of_error": 1.11,
           "ci_95": [
-            1799.64,
-            1800.76
+            1798.49,
+            1800.71
           ],
           "raw_samples": [
             1800,
             1800,
-            1801,
             1800,
+            1798,
             1800
           ]
         },
         "unfinished_en_route_vehicles": {
-          "mean": 0.0,
-          "std": 0.0,
-          "margin_of_error": 0.0,
+          "mean": 0.4,
+          "std": 0.89,
+          "margin_of_error": 1.11,
           "ci_95": [
-            0.0,
-            0.0
+            -0.71,
+            1.51
           ],
           "raw_samples": [
             0,
             0,
             0,
-            0,
+            2,
             0
           ]
         },
@@ -363,100 +601,132 @@
         "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
-        "total_delay_vehicle_hours": {
-          "mean": 23.41,
-          "std": 1.04,
-          "margin_of_error": 1.29,
+        "corridor_delay_vehicle_hours": {
+          "mean": 43.87,
+          "std": 13.79,
+          "margin_of_error": 17.12,
           "ci_95": [
-            22.12,
-            24.71
+            26.74,
+            60.99
           ],
           "raw_samples": [
-            22.36,
-            22.42,
-            24.72,
-            23.41,
-            24.15
+            53.31,
+            30.0,
+            48.3,
+            28.7,
+            59.02
+          ]
+        },
+        "total_network_delay_vehicle_hours": {
+          "mean": 58.33,
+          "std": 14.52,
+          "margin_of_error": 18.03,
+          "ci_95": [
+            40.3,
+            76.36
+          ],
+          "raw_samples": [
+            68.32,
+            42.83,
+            65.42,
+            42.51,
+            72.57
+          ]
+        },
+        "gateway_north_feeder_delay_vehicle_hours": {
+          "mean": 3.19,
+          "std": 1.4,
+          "margin_of_error": 1.74,
+          "ci_95": [
+            1.45,
+            4.92
+          ],
+          "raw_samples": [
+            3.5,
+            1.57,
+            5.36,
+            2.85,
+            2.65
           ]
         },
         "mean_speed_kmh": {
-          "mean": 40.02,
-          "std": 0.28,
-          "margin_of_error": 0.34,
+          "mean": 34.04,
+          "std": 2.51,
+          "margin_of_error": 3.11,
           "ci_95": [
-            39.68,
-            40.36
+            30.93,
+            37.15
           ],
           "raw_samples": [
-            40.3,
-            40.3,
-            39.7,
-            40.0,
-            39.8
+            32.0,
+            36.8,
+            32.9,
+            36.7,
+            31.8
           ]
         },
         "mean_duration_seconds": {
-          "mean": 300.36,
-          "std": 1.97,
-          "margin_of_error": 2.45,
+          "mean": 437.76,
+          "std": 31.82,
+          "margin_of_error": 39.51,
           "ci_95": [
-            297.91,
-            302.81
+            398.25,
+            477.27
           ],
           "raw_samples": [
-            298.5,
-            298.2,
-            302.6,
-            300.6,
-            301.9
+            464.4,
+            402.8,
+            451.1,
+            404.2,
+            466.3
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 46.8,
-          "std": 2.09,
-          "margin_of_error": 2.59,
+          "mean": 125.54,
+          "std": 31.77,
+          "margin_of_error": 39.44,
           "ci_95": [
-            44.21,
-            49.39
+            86.1,
+            164.98
           ],
           "raw_samples": [
-            44.7,
-            44.8,
-            49.4,
-            46.8,
-            48.3
+            151.8,
+            90.6,
+            139.2,
+            92.0,
+            154.1
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 14.76,
-          "std": 1.65,
-          "margin_of_error": 2.05,
+          "mean": 59.74,
+          "std": 18.61,
+          "margin_of_error": 23.1,
           "ci_95": [
-            12.71,
-            16.81
+            36.64,
+            82.84
           ],
           "raw_samples": [
-            13.2,
-            13.0,
-            16.4,
-            14.8,
-            16.4
+            75.5,
+            38.3,
+            68.7,
+            40.9,
+            75.3
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 41.57,
-          "std": 6.39,
-          "margin_of_error": 7.93,
+          "mean": 640.37,
+          "std": 550.52,
+          "margin_of_error": 683.45,
           "ci_95": [
-            33.64,
-            49.5
+            -43.08,
+            1323.82
           ],
           "raw_samples": [
-            48.94,
-            39.81,
-            47.66,
-            35.34,
-            36.11
+            1043.33,
+            1039.43,
+            1044.47,
+            34.54,
+            40.08
           ]
         }
       },
@@ -466,19 +736,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 123.3,
-            "std": 0.52,
-            "margin_of_error": 0.65,
+            "mean": 124.0,
+            "std": 0.76,
+            "margin_of_error": 0.95,
             "ci_95": [
-              122.65,
-              123.95
+              123.05,
+              124.95
             ],
             "raw_samples": [
-              123.2,
-              124.1,
-              122.9,
-              123.5,
-              122.8
+              123.7,
+              124.0,
+              125.1,
+              123.0,
+              124.2
             ]
           }
         },
@@ -487,19 +757,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 392.46,
-            "std": 4.47,
-            "margin_of_error": 5.55,
+            "mean": 532.34,
+            "std": 72.45,
+            "margin_of_error": 89.94,
             "ci_95": [
-              386.91,
-              398.01
+              442.4,
+              622.28
             ],
             "raw_samples": [
-              390.6,
-              397.8,
-              396.7,
-              389.0,
-              388.2
+              594.5,
+              474.1,
+              546.0,
+              441.7,
+              605.4
             ]
           }
         },
@@ -508,19 +778,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 423.48,
-            "std": 11.88,
-            "margin_of_error": 14.74,
+            "mean": 592.14,
+            "std": 84.52,
+            "margin_of_error": 104.93,
             "ci_95": [
-              408.74,
-              438.22
+              487.21,
+              697.07
             ],
             "raw_samples": [
-              421.7,
-              408.2,
-              432.0,
-              417.3,
-              438.2
+              646.7,
+              503.8,
+              628.5,
+              500.1,
+              681.6
             ]
           }
         },
@@ -529,19 +799,19 @@
           "calibratable": false,
           "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 396.46,
-            "std": 5.63,
-            "margin_of_error": 6.99,
+            "mean": 404.94,
+            "std": 8.44,
+            "margin_of_error": 10.48,
             "ci_95": [
-              389.47,
-              403.45
+              394.46,
+              415.42
             ],
             "raw_samples": [
-              399.7,
-              394.7,
-              403.6,
-              388.6,
-              395.7
+              417.5,
+              403.3,
+              394.5,
+              401.9,
+              407.5
             ]
           }
         }
@@ -557,145 +827,178 @@
       }
     },
     "variant_C": {
-      "name": "Heuristic Guessing (--tls.guess)",
-      "description": "Sensitivity comparison using automated SUMO heuristic signal synthesis",
+      "name": "Heuristic Guessing (--tls.guess) [STRESS TEST ONLY]",
+      "role": "Stress Test Only",
+      "description": "Synthetic stress test using automated SUMO heuristic signal synthesis (labeled as stress test, not a plausible alternative)",
       "signal_count": 519,
       "lscc_active_signals": 412,
       "candidate_signals_verified": false,
-      "verification_note": "Synthetic heuristic comparison only",
+      "verification_note": "Stress test comparison only",
       "network_statistics": {
         "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1786.2,
-          "std": 17.27,
-          "margin_of_error": 21.44,
+          "mean": 1692.2,
+          "std": 32.06,
+          "margin_of_error": 39.8,
           "ci_95": [
-            1764.76,
-            1807.64
+            1652.4,
+            1732.0
           ],
           "raw_samples": [
-            1774,
-            1800,
-            1800,
-            1795,
-            1762
+            1712,
+            1711,
+            1691,
+            1710,
+            1637
           ]
         },
         "unfinished_en_route_vehicles": {
-          "mean": 13.8,
-          "std": 17.27,
-          "margin_of_error": 21.44,
+          "mean": 107.8,
+          "std": 32.06,
+          "margin_of_error": 39.8,
           "ci_95": [
-            -7.64,
-            35.24
+            68.0,
+            147.6
           ],
           "raw_samples": [
-            26,
-            0,
-            0,
-            5,
-            38
+            88,
+            89,
+            109,
+            90,
+            163
           ]
         },
-        "completion_rate_pct": 99.2,
+        "completion_rate_pct": 94.0,
         "drain_period_seconds": 900,
         "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
-        "total_delay_vehicle_hours": {
-          "mean": 121.68,
-          "std": 29.93,
-          "margin_of_error": 37.16,
+        "corridor_delay_vehicle_hours": {
+          "mean": 180.48,
+          "std": 31.96,
+          "margin_of_error": 39.67,
           "ci_95": [
-            84.51,
-            158.84
+            140.8,
+            220.15
           ],
           "raw_samples": [
-            141.98,
-            98.37,
-            88.52,
-            118.83,
-            160.68
+            139.52,
+            198.98,
+            174.44,
+            166.24,
+            223.21
+          ]
+        },
+        "total_network_delay_vehicle_hours": {
+          "mean": 190.47,
+          "std": 31.77,
+          "margin_of_error": 39.45,
+          "ci_95": [
+            151.03,
+            229.92
+          ],
+          "raw_samples": [
+            149.9,
+            208.78,
+            184.53,
+            176.08,
+            233.07
+          ]
+        },
+        "gateway_north_feeder_delay_vehicle_hours": {
+          "mean": 0.43,
+          "std": 0.03,
+          "margin_of_error": 0.03,
+          "ci_95": [
+            0.4,
+            0.47
+          ],
+          "raw_samples": [
+            0.4,
+            0.47,
+            0.42,
+            0.45,
+            0.42
           ]
         },
         "mean_speed_kmh": {
-          "mean": 24.34,
-          "std": 3.11,
-          "margin_of_error": 3.86,
+          "mean": 19.78,
+          "std": 1.64,
+          "margin_of_error": 2.03,
           "ci_95": [
-            20.48,
-            28.2
+            17.75,
+            21.81
           ],
           "raw_samples": [
-            22.1,
-            26.7,
-            28.0,
-            24.4,
-            20.5
+            21.9,
+            18.9,
+            19.9,
+            20.6,
+            17.6
           ]
         },
         "mean_duration_seconds": {
-          "mean": 498.42,
-          "std": 62.05,
-          "margin_of_error": 77.03,
+          "mean": 746.3,
+          "std": 61.23,
+          "margin_of_error": 76.01,
           "ci_95": [
-            421.39,
-            575.45
+            670.29,
+            822.31
           ],
           "raw_samples": [
-            540.5,
-            450.1,
-            430.3,
-            491.5,
-            579.7
+            671.8,
+            778.1,
+            736.2,
+            713.8,
+            831.6
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 245.68,
-          "std": 62.84,
-          "margin_of_error": 78.01,
+          "mean": 436.96,
+          "std": 61.77,
+          "margin_of_error": 76.69,
           "ci_95": [
-            167.67,
-            323.69
+            360.27,
+            513.65
           ],
           "raw_samples": [
-            288.1,
-            196.7,
-            177.0,
-            238.3,
-            328.3
+            361.6,
+            468.8,
+            427.2,
+            404.2,
+            523.0
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 148.6,
-          "std": 38.92,
-          "margin_of_error": 48.32,
+          "mean": 260.44,
+          "std": 40.29,
+          "margin_of_error": 50.02,
           "ci_95": [
-            100.28,
-            196.92
+            210.42,
+            310.46
           ],
           "raw_samples": [
-            176.5,
-            117.4,
-            106.3,
-            144.2,
-            198.6
+            213.8,
+            274.8,
+            259.3,
+            235.0,
+            319.3
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 63.42,
-          "std": 10.28,
-          "margin_of_error": 12.76,
+          "mean": 97.04,
+          "std": 10.12,
+          "margin_of_error": 12.56,
           "ci_95": [
-            50.66,
-            76.18
+            84.48,
+            109.61
           ],
           "raw_samples": [
-            70.98,
-            61.14,
-            52.56,
-            55.57,
-            76.86
+            84.85,
+            112.16,
+            98.36,
+            91.63,
+            98.22
           ]
         }
       },
@@ -705,19 +1008,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 176.86,
-            "std": 1.5,
-            "margin_of_error": 1.86,
+            "mean": 182.06,
+            "std": 1.82,
+            "margin_of_error": 2.26,
             "ci_95": [
-              175.0,
-              178.72
+              179.8,
+              184.32
             ],
             "raw_samples": [
-              175.5,
-              178.6,
-              175.1,
-              177.7,
-              177.4
+              184.7,
+              180.7,
+              180.5,
+              183.2,
+              181.2
             ]
           }
         },
@@ -726,19 +1029,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 812.96,
-            "std": 157.19,
-            "margin_of_error": 195.14,
+            "mean": 1120.44,
+            "std": 155.66,
+            "margin_of_error": 193.24,
             "ci_95": [
-              617.82,
-              1008.1
+              927.2,
+              1313.68
             ],
             "raw_samples": [
-              994.7,
-              763.4,
-              608.8,
-              751.3,
-              946.6
+              927.5,
+              1220.6,
+              1095.0,
+              1034.6,
+              1324.5
             ]
           }
         },
@@ -747,19 +1050,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 1140.3,
-            "std": 252.58,
-            "margin_of_error": 313.57,
+            "mean": 1719.5,
+            "std": 237.11,
+            "margin_of_error": 294.37,
             "ci_95": [
-              826.73,
-              1453.87
+              1425.13,
+              2013.87
             ],
             "raw_samples": [
-              1293.4,
-              909.6,
-              897.3,
-              1116.1,
-              1485.1
+              1448.0,
+              1666.9,
+              1830.4,
+              1588.0,
+              2064.2
             ]
           }
         },
@@ -768,19 +1071,19 @@
           "calibratable": false,
           "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 419.14,
-            "std": 2.85,
-            "margin_of_error": 3.54,
+            "mean": 429.9,
+            "std": 7.65,
+            "margin_of_error": 9.49,
             "ci_95": [
-              415.6,
-              422.68
+              420.41,
+              439.39
             ],
             "raw_samples": [
-              420.1,
-              416.9,
-              423.3,
-              416.1,
-              419.3
+              438.4,
+              431.0,
+              418.0,
+              428.2,
+              433.9
             ]
           }
         }
@@ -797,6 +1100,7 @@
     },
     "sensitivity_speed_40": {
       "name": "Sensitivity: Arterial 40 km/h Speed Cap",
+      "role": "Speed Cap Sensitivity",
       "description": "Sensitivity comparison evaluating arterial untagged speed capped at 40 km/h instead of 50 km/h",
       "signal_count": 8,
       "lscc_active_signals": 6,
@@ -805,19 +1109,19 @@
       "network_statistics": {
         "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1800.0,
-          "std": 0.0,
-          "margin_of_error": 0.0,
+          "mean": 1800.8,
+          "std": 1.3,
+          "margin_of_error": 1.62,
           "ci_95": [
-            1800.0,
-            1800.0
+            1799.18,
+            1802.42
           ],
           "raw_samples": [
             1800,
             1800,
+            1801,
             1800,
-            1800,
-            1800
+            1803
           ]
         },
         "unfinished_en_route_vehicles": {
@@ -841,100 +1145,132 @@
         "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
-        "total_delay_vehicle_hours": {
-          "mean": 22.88,
-          "std": 1.11,
-          "margin_of_error": 1.37,
+        "corridor_delay_vehicle_hours": {
+          "mean": 44.62,
+          "std": 12.86,
+          "margin_of_error": 15.96,
           "ci_95": [
-            21.51,
-            24.25
+            28.66,
+            60.58
           ],
           "raw_samples": [
-            22.6,
-            21.77,
-            22.19,
-            23.23,
-            24.61
+            58.34,
+            26.68,
+            50.3,
+            36.21,
+            51.57
+          ]
+        },
+        "total_network_delay_vehicle_hours": {
+          "mean": 56.83,
+          "std": 13.75,
+          "margin_of_error": 17.08,
+          "ci_95": [
+            39.76,
+            73.91
+          ],
+          "raw_samples": [
+            70.61,
+            37.61,
+            64.96,
+            47.5,
+            63.49
+          ]
+        },
+        "gateway_north_feeder_delay_vehicle_hours": {
+          "mean": 3.08,
+          "std": 1.29,
+          "margin_of_error": 1.6,
+          "ci_95": [
+            1.48,
+            4.68
+          ],
+          "raw_samples": [
+            3.01,
+            1.68,
+            5.19,
+            2.71,
+            2.81
           ]
         },
         "mean_speed_kmh": {
-          "mean": 35.5,
-          "std": 0.27,
-          "margin_of_error": 0.34,
+          "mean": 31.1,
+          "std": 2.26,
+          "margin_of_error": 2.81,
           "ci_95": [
-            35.16,
-            35.84
+            28.29,
+            33.91
           ],
           "raw_samples": [
-            35.5,
-            35.8,
-            35.7,
-            35.4,
-            35.1
+            28.6,
+            34.2,
+            29.8,
+            32.6,
+            30.3
           ]
         },
         "mean_duration_seconds": {
-          "mean": 338.72,
-          "std": 2.37,
-          "margin_of_error": 2.94,
+          "mean": 478.86,
+          "std": 34.04,
+          "margin_of_error": 42.26,
           "ci_95": [
-            335.78,
-            341.66
+            436.6,
+            521.12
           ],
           "raw_samples": [
-            338.4,
-            336.3,
-            337.0,
-            339.6,
-            342.3
+            518.6,
+            433.6,
+            498.0,
+            455.5,
+            488.6
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 45.76,
-          "std": 2.22,
-          "margin_of_error": 2.75,
+          "mean": 118.56,
+          "std": 33.97,
+          "margin_of_error": 42.17,
           "ci_95": [
-            43.01,
-            48.51
+            76.39,
+            160.73
           ],
           "raw_samples": [
-            45.2,
-            43.5,
-            44.4,
-            46.5,
-            49.2
+            157.8,
+            73.3,
+            137.9,
+            95.1,
+            128.7
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 11.86,
-          "std": 1.79,
-          "margin_of_error": 2.22,
+          "mean": 52.48,
+          "std": 20.53,
+          "margin_of_error": 25.48,
           "ci_95": [
-            9.64,
-            14.08
+            27.0,
+            77.96
           ],
           "raw_samples": [
-            11.2,
-            9.9,
-            11.1,
-            12.5,
-            14.6
+            75.8,
+            24.9,
+            65.0,
+            38.6,
+            58.1
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 36.98,
-          "std": 1.18,
-          "margin_of_error": 1.47,
+          "mean": 31.75,
+          "std": 2.13,
+          "margin_of_error": 2.64,
           "ci_95": [
-            35.51,
-            38.45
+            29.11,
+            34.39
           ],
           "raw_samples": [
-            35.99,
-            36.45,
-            36.01,
-            37.84,
-            38.61
+            34.48,
+            29.3,
+            33.13,
+            30.09,
+            31.75
           ]
         }
       },
@@ -944,19 +1280,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 125.7,
-            "std": 0.41,
-            "margin_of_error": 0.5,
+            "mean": 126.8,
+            "std": 0.83,
+            "margin_of_error": 1.03,
             "ci_95": [
-              125.2,
-              126.2
+              125.77,
+              127.83
             ],
             "raw_samples": [
-              125.6,
-              126.3,
-              125.3,
-              125.9,
-              125.4
+              126.2,
+              126.5,
+              128.2,
+              126.2,
+              126.9
             ]
           }
         },
@@ -965,19 +1301,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 446.78,
-            "std": 10.93,
-            "margin_of_error": 13.57,
+            "mean": 545.94,
+            "std": 45.47,
+            "margin_of_error": 56.44,
             "ci_95": [
-              433.21,
-              460.35
+              489.5,
+              602.38
             ],
             "raw_samples": [
-              442.8,
-              453.3,
-              429.3,
-              453.2,
-              455.3
+              596.8,
+              489.8,
+              583.4,
+              512.4,
+              547.3
             ]
           }
         },
@@ -986,19 +1322,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 498.12,
-            "std": 16.43,
-            "margin_of_error": 20.39,
+            "mean": 669.5,
+            "std": 103.48,
+            "margin_of_error": 128.46,
             "ci_95": [
-              477.73,
-              518.51
+              541.04,
+              797.96
             ],
             "raw_samples": [
-              494.9,
-              479.0,
-              499.6,
-              493.0,
-              524.1
+              803.3,
+              537.9,
+              711.1,
+              598.0,
+              697.2
             ]
           }
         },
@@ -1007,19 +1343,19 @@
           "calibratable": false,
           "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 437.76,
-            "std": 4.38,
-            "margin_of_error": 5.44,
+            "mean": 444.74,
+            "std": 11.42,
+            "margin_of_error": 14.17,
             "ci_95": [
-              432.32,
-              443.2
+              430.57,
+              458.91
             ],
             "raw_samples": [
-              440.5,
-              436.4,
-              442.7,
-              431.2,
-              438.0
+              463.0,
+              442.1,
+              432.6,
+              439.3,
+              446.7
             ]
           }
         }
@@ -1036,6 +1372,7 @@
     },
     "sensitivity_speed_60": {
       "name": "Sensitivity: Arterial 60 km/h Speed Cap",
+      "role": "Speed Cap Sensitivity",
       "description": "Sensitivity comparison evaluating arterial untagged speed capped at 60 km/h instead of 50 km/h",
       "signal_count": 8,
       "lscc_active_signals": 6,
@@ -1044,18 +1381,18 @@
       "network_statistics": {
         "measurement_loaded_vehicles": 1800,
         "completed_vehicles": {
-          "mean": 1800.2,
+          "mean": 1799.8,
           "std": 0.45,
           "margin_of_error": 0.56,
           "ci_95": [
-            1799.64,
-            1800.76
+            1799.24,
+            1800.36
           ],
           "raw_samples": [
             1800,
             1800,
-            1801,
             1800,
+            1799,
             1800
           ]
         },
@@ -1080,100 +1417,132 @@
         "warmup_period_seconds": 900
       },
       "metrics_summary_95ci": {
-        "total_delay_vehicle_hours": {
-          "mean": 20.29,
-          "std": 0.4,
-          "margin_of_error": 0.5,
+        "corridor_delay_vehicle_hours": {
+          "mean": 49.28,
+          "std": 13.93,
+          "margin_of_error": 17.3,
           "ci_95": [
-            19.79,
-            20.79
+            31.98,
+            66.57
           ],
           "raw_samples": [
-            20.27,
-            20.05,
-            19.79,
-            20.51,
-            20.83
+            60.41,
+            33.47,
+            61.05,
+            34.8,
+            56.65
+          ]
+        },
+        "total_network_delay_vehicle_hours": {
+          "mean": 61.02,
+          "std": 14.27,
+          "margin_of_error": 17.72,
+          "ci_95": [
+            43.3,
+            78.74
+          ],
+          "raw_samples": [
+            70.99,
+            44.69,
+            75.05,
+            46.64,
+            67.75
+          ]
+        },
+        "gateway_north_feeder_delay_vehicle_hours": {
+          "mean": 3.33,
+          "std": 1.3,
+          "margin_of_error": 1.61,
+          "ci_95": [
+            1.72,
+            4.94
+          ],
+          "raw_samples": [
+            2.2,
+            2.79,
+            5.51,
+            3.47,
+            2.68
           ]
         },
         "mean_speed_kmh": {
-          "mean": 44.82,
-          "std": 0.19,
-          "margin_of_error": 0.24,
+          "mean": 36.1,
+          "std": 2.81,
+          "margin_of_error": 3.48,
           "ci_95": [
-            44.58,
-            45.06
+            32.62,
+            39.58
           ],
           "raw_samples": [
-            44.8,
-            44.9,
-            45.1,
-            44.7,
-            44.6
+            33.9,
+            39.7,
+            33.6,
+            38.5,
+            34.8
           ]
         },
         "mean_duration_seconds": {
-          "mean": 268.32,
-          "std": 1.06,
-          "margin_of_error": 1.31,
+          "mean": 413.12,
+          "std": 31.3,
+          "margin_of_error": 38.86,
           "ci_95": [
-            267.01,
-            269.63
+            374.26,
+            451.98
           ],
           "raw_samples": [
-            268.6,
-            267.6,
-            266.9,
-            269.0,
-            269.5
+            437.7,
+            373.7,
+            441.6,
+            385.6,
+            427.0
           ]
         },
         "mean_time_loss_seconds": {
-          "mean": 40.58,
-          "std": 0.81,
-          "margin_of_error": 1.01,
+          "mean": 132.5,
+          "std": 31.35,
+          "margin_of_error": 38.92,
           "ci_95": [
-            39.57,
-            41.59
+            93.58,
+            171.42
           ],
           "raw_samples": [
-            40.5,
-            40.1,
-            39.6,
-            41.0,
-            41.7
+            156.6,
+            93.0,
+            161.5,
+            105.0,
+            146.4
           ]
         },
         "mean_waiting_time_seconds": {
-          "mean": 12.04,
-          "std": 0.77,
-          "margin_of_error": 0.96,
+          "mean": 63.74,
+          "std": 17.41,
+          "margin_of_error": 21.62,
           "ci_95": [
-            11.08,
-            13.0
+            42.12,
+            85.36
           ],
           "raw_samples": [
-            12.0,
-            11.4,
-            11.3,
-            12.3,
-            13.2
+            75.5,
+            41.3,
+            80.9,
+            49.2,
+            71.8
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 32.76,
-          "std": 1.08,
-          "margin_of_error": 1.34,
+          "mean": 27.45,
+          "std": 2.29,
+          "margin_of_error": 2.85,
           "ci_95": [
-            31.42,
-            34.1
+            24.6,
+            30.3
           ],
           "raw_samples": [
-            32.06,
-            33.61,
-            33.03,
-            33.84,
-            31.27
+            29.02,
+            24.47,
+            29.33,
+            25.48,
+            28.95
           ]
         }
       },
@@ -1183,19 +1552,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 107.0,
           "mean_travel_time": {
-            "mean": 121.56,
-            "std": 0.44,
-            "margin_of_error": 0.55,
+            "mean": 122.78,
+            "std": 1.09,
+            "margin_of_error": 1.35,
             "ci_95": [
-              121.01,
-              122.11
+              121.43,
+              124.13
             ],
             "raw_samples": [
-              121.4,
+              121.9,
               122.3,
-              121.5,
-              121.5,
-              121.1
+              124.5,
+              122.0,
+              123.2
             ]
           }
         },
@@ -1204,19 +1573,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 127.1,
           "mean_travel_time": {
-            "mean": 355.74,
-            "std": 10.47,
-            "margin_of_error": 13.0,
+            "mean": 517.52,
+            "std": 63.46,
+            "margin_of_error": 78.79,
             "ci_95": [
-              342.74,
-              368.74
+              438.73,
+              596.31
             ],
             "raw_samples": [
-              354.7,
-              373.7,
-              348.0,
-              348.6,
-              353.7
+              554.7,
+              441.5,
+              570.8,
+              455.5,
+              565.1
             ]
           }
         },
@@ -1225,19 +1594,19 @@
           "calibratable": true,
           "free_flow_time_seconds": 173.1,
           "mean_travel_time": {
-            "mean": 374.66,
-            "std": 7.75,
-            "margin_of_error": 9.63,
+            "mean": 587.2,
+            "std": 98.0,
+            "margin_of_error": 121.66,
             "ci_95": [
-              365.03,
-              384.29
+              465.54,
+              708.86
             ],
             "raw_samples": [
-              379.4,
-              364.1,
-              368.8,
-              379.1,
-              381.9
+              707.3,
+              484.3,
+              653.3,
+              492.8,
+              598.3
             ]
           }
         },
@@ -1246,19 +1615,291 @@
           "calibratable": false,
           "free_flow_time_seconds": 333.3,
           "mean_travel_time": {
-            "mean": 368.88,
-            "std": 6.53,
-            "margin_of_error": 8.11,
+            "mean": 375.88,
+            "std": 8.0,
+            "margin_of_error": 9.93,
             "ci_95": [
-              360.77,
-              376.99
+              365.95,
+              385.81
             ],
             "raw_samples": [
-              371.9,
-              364.5,
-              376.1,
-              359.9,
-              372.0
+              387.7,
+              374.7,
+              365.3,
+              374.6,
+              377.1
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "status": "template_pending",
+        "metric": "MAPE (Mean Absolute Percentage Error on travel times)",
+        "recorded_hours_count": 0,
+        "fitted_multiplier": 1.0,
+        "calibration_error_pct": null,
+        "evaluation_result": "Pending user entry of Google Maps typical travel times in simulation/traffic/calibration/typical_travel_times.csv",
+        "limitation_disclosure": "Google Maps typical times are modelled estimates, not physical ground-truth detector counts. Only demand multiplier is fitted."
+      }
+    },
+    "sensitivity_gw_north_signal": {
+      "name": "Sensitivity: Gateway North Signal (Option 1)",
+      "role": "Feeder Signal Sensitivity",
+      "description": "Sensitivity comparison signalizing junction cluster_1198163774_... with a 90s plan",
+      "signal_count": 9,
+      "lscc_active_signals": 7,
+      "candidate_signals_verified": false,
+      "verification_note": "Evaluated as sensitivity comparison only per user instructions",
+      "network_statistics": {
+        "measurement_loaded_vehicles": 1800,
+        "completed_vehicles": {
+          "mean": 1703.6,
+          "std": 13.03,
+          "margin_of_error": 16.18,
+          "ci_95": [
+            1687.42,
+            1719.78
+          ],
+          "raw_samples": [
+            1697,
+            1725,
+            1695,
+            1707,
+            1694
+          ]
+        },
+        "unfinished_en_route_vehicles": {
+          "mean": 96.6,
+          "std": 13.22,
+          "margin_of_error": 16.41,
+          "ci_95": [
+            80.19,
+            113.01
+          ],
+          "raw_samples": [
+            103,
+            75,
+            105,
+            93,
+            107
+          ]
+        },
+        "completion_rate_pct": 94.6,
+        "drain_period_seconds": 900,
+        "warmup_period_seconds": 900
+      },
+      "metrics_summary_95ci": {
+        "corridor_delay_vehicle_hours": {
+          "mean": 160.28,
+          "std": 11.62,
+          "margin_of_error": 14.43,
+          "ci_95": [
+            145.86,
+            174.71
+          ],
+          "raw_samples": [
+            141.86,
+            167.01,
+            156.37,
+            165.05,
+            171.12
+          ]
+        },
+        "total_network_delay_vehicle_hours": {
+          "mean": 167.99,
+          "std": 11.52,
+          "margin_of_error": 14.3,
+          "ci_95": [
+            153.7,
+            182.29
+          ],
+          "raw_samples": [
+            149.77,
+            174.68,
+            164.3,
+            172.14,
+            179.08
+          ]
+        },
+        "gateway_north_feeder_delay_vehicle_hours": {
+          "mean": 0.43,
+          "std": 0.03,
+          "margin_of_error": 0.04,
+          "ci_95": [
+            0.39,
+            0.47
+          ],
+          "raw_samples": [
+            0.4,
+            0.47,
+            0.4,
+            0.45,
+            0.42
+          ]
+        },
+        "mean_speed_kmh": {
+          "mean": 20.84,
+          "std": 0.78,
+          "margin_of_error": 0.97,
+          "ci_95": [
+            19.87,
+            21.81
+          ],
+          "raw_samples": [
+            21.9,
+            20.7,
+            21.3,
+            20.4,
+            19.9
+          ]
+        },
+        "mean_duration_seconds": {
+          "mean": 705.68,
+          "std": 26.84,
+          "margin_of_error": 33.32,
+          "ci_95": [
+            672.36,
+            739.0
+          ],
+          "raw_samples": [
+            670.0,
+            711.5,
+            688.5,
+            719.9,
+            738.5
+          ]
+        },
+        "mean_time_loss_seconds": {
+          "mean": 395.78,
+          "std": 26.81,
+          "margin_of_error": 33.28,
+          "ci_95": [
+            362.5,
+            429.06
+          ],
+          "raw_samples": [
+            359.9,
+            401.5,
+            379.0,
+            410.0,
+            428.5
+          ]
+        },
+        "mean_waiting_time_seconds": {
+          "mean": 236.06,
+          "std": 19.05,
+          "margin_of_error": 23.65,
+          "ci_95": [
+            212.41,
+            259.71
+          ],
+          "raw_samples": [
+            216.1,
+            229.4,
+            225.4,
+            244.7,
+            264.7
+          ]
+        },
+        "wall_clock_runtime_seconds": {
+          "mean": 79.44,
+          "std": 12.19,
+          "margin_of_error": 15.13,
+          "ci_95": [
+            64.3,
+            94.57
+          ],
+          "raw_samples": [
+            65.89,
+            75.92,
+            73.37,
+            84.14,
+            97.86
+          ]
+        }
+      },
+      "candidate_route_travel_times": {
+        "R1_HOPE_FARM_TO_ITPL": {
+          "name": "Hope Farm Junction to ITPL (Westbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 107.0,
+          "mean_travel_time": {
+            "mean": 163.32,
+            "std": 2.11,
+            "margin_of_error": 2.62,
+            "ci_95": [
+              160.7,
+              165.94
+            ],
+            "raw_samples": [
+              166.8,
+              162.5,
+              161.2,
+              163.5,
+              162.6
+            ]
+          }
+        },
+        "R2_ITPL_TO_HOPE_FARM": {
+          "name": "ITPL to Hope Farm Junction (Eastbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 127.1,
+          "mean_travel_time": {
+            "mean": 1062.24,
+            "std": 33.53,
+            "margin_of_error": 41.62,
+            "ci_95": [
+              1020.62,
+              1103.86
+            ],
+            "raw_samples": [
+              1019.3,
+              1069.9,
+              1045.8,
+              1110.3,
+              1065.9
+            ]
+          }
+        },
+        "R3_HOODI_TO_ITPL": {
+          "name": "Hoodi Circle to ITPL (Eastbound)",
+          "calibratable": true,
+          "free_flow_time_seconds": 173.1,
+          "mean_travel_time": {
+            "mean": 1543.68,
+            "std": 126.34,
+            "margin_of_error": 156.84,
+            "ci_95": [
+              1386.84,
+              1700.52
+            ],
+            "raw_samples": [
+              1408.3,
+              1404.8,
+              1652.2,
+              1607.6,
+              1645.5
+            ]
+          }
+        },
+        "R4_ITPL_TO_HOODI": {
+          "name": "ITPL to Hoodi Circle (Westbound)",
+          "calibratable": false,
+          "free_flow_time_seconds": 333.3,
+          "mean_travel_time": {
+            "mean": 402.06,
+            "std": 8.97,
+            "margin_of_error": 11.13,
+            "ci_95": [
+              390.93,
+              413.19
+            ],
+            "raw_samples": [
+              414.0,
+              397.9,
+              393.1,
+              396.3,
+              409.0
             ]
           }
         }
@@ -1275,44 +1916,48 @@
     }
   },
   "statistical_significance": {
-    "test_type": "Paired Student's t-test (5 seeds, df=4, two-tailed alpha=0.05)",
-    "variant_B_minus_A_delay_diff_veh_hrs": {
-      "mean_difference": 2.79,
+    "test_type": "Paired Student's t-test on Primary Corridor Delay (5 seeds, df=4, two-tailed alpha=0.05)",
+    "variant_B_minus_A_corridor_delay_diff": {
+      "mean_difference": -1.89,
       "ci_95": [
-        1.18,
-        4.41
+        -12.78,
+        9.0
       ],
-      "margin_of_error": 1.62,
-      "exceeds_seed_noise": true,
-      "conclusion": "Variant B delay increase (+2.79 veh-hrs) is statistically significant at 95% confidence."
+      "margin_of_error": 10.89,
+      "exceeds_seed_noise": false
     },
-    "variant_C_minus_A_delay_diff_veh_hrs": {
-      "mean_difference": 101.06,
+    "variant_C_minus_A_corridor_delay_diff": {
+      "mean_difference": 134.72,
       "ci_95": [
-        63.69,
-        138.43
+        82.96,
+        186.49
       ],
-      "margin_of_error": 37.37,
-      "exceeds_seed_noise": true,
-      "conclusion": "Variant C delay increase (+101.06 veh-hrs) is statistically significant at 95% confidence."
-    },
-    "sensitivity_speed_40_minus_A_delay_diff_veh_hrs": {
-      "mean_difference": 2.26,
-      "ci_95": [
-        0.64,
-        3.88
-      ],
-      "margin_of_error": 1.62,
+      "margin_of_error": 51.77,
       "exceeds_seed_noise": true
     },
-    "sensitivity_speed_60_minus_A_delay_diff_veh_hrs": {
-      "mean_difference": -0.33,
+    "sensitivity_gw_signal_minus_A_corridor_delay_diff": {
+      "mean_difference": 114.53,
       "ci_95": [
-        -1.26,
-        0.6
+        80.92,
+        148.13
       ],
-      "margin_of_error": 0.93,
-      "exceeds_seed_noise": true
+      "margin_of_error": 33.6
+    },
+    "sensitivity_speed_40_minus_A_corridor_delay_diff": {
+      "mean_difference": -1.14,
+      "ci_95": [
+        -9.34,
+        7.06
+      ],
+      "margin_of_error": 8.2
+    },
+    "sensitivity_speed_60_minus_A_corridor_delay_diff": {
+      "mean_difference": 3.52,
+      "ci_95": [
+        -4.66,
+        11.7
+      ],
+      "margin_of_error": 8.18
     }
   }
 }

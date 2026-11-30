@@ -11,28 +11,33 @@
   "network_files": {
     "variant_A": {
       "path": "simulation/traffic/networks/whitefield_corridor.net.xml",
-      "sha256": "13133b537cc12f3346c8e4109c64e7e5db74203f5b65942933cacddb6a4c0857",
+      "sha256": "1502ad538acec7c11c57f1bfde28002bcbbdf43a806aa6fd92c72f35fbf3a75f",
       "description": "Baseline: OSM-tagged traffic signals, 50 km/h arterial speed cap"
     },
     "variant_B": {
       "path": "simulation/traffic/networks/whitefield_corridor_variant_b.net.xml",
-      "sha256": "42aa096d9a538ee7644732293061623e072159b4cf0f46e902cd53e3fc0406f0",
+      "sha256": "6cdfc21799e732340e1611182c84a1dca4f4567746355f35b7b6039a595c8238",
       "description": "Variant A + Candidate signals (ITPL Main Gate & Big Bazaar)"
     },
     "variant_C": {
       "path": "simulation/traffic/networks/whitefield_corridor_tls_guess.net.xml",
-      "sha256": "d6bf9394b348001c473a03687b85b3706692645603d2befe66d93bc1410a8516",
+      "sha256": "9e01bd31a8bd48833e298d9ea3f53ba5d23730a087cf5d9da8a65c1162526a9b",
       "description": "Synthetic heuristic comparison (--tls.guess true)"
     },
     "sensitivity_arterial_40": {
       "path": "simulation/traffic/networks/whitefield_corridor_speed_40.net.xml",
-      "sha256": "63a5cef8fc81eb54c8ffa95bb3e1cfa296ae4647a72c6b8e3d09c3c3c3bf76aa",
+      "sha256": "23d7c335bc1b41169e3f49216bf6d650f0b29946f5dca0df7f9af7b104734c93",
       "description": "Sensitivity: Untagged arterial capped at 40 km/h"
     },
     "sensitivity_arterial_60": {
       "path": "simulation/traffic/networks/whitefield_corridor_speed_60.net.xml",
-      "sha256": "0c5f2ebe2aefa98edc8496cf039106440cef3b11cb36de9a456936c4c0da383d",
+      "sha256": "4565149e7642d9f40f948cce199ea54604bb5eccb1514bf658bb58b654d47dcb",
       "description": "Sensitivity: Untagged arterial capped at 60 km/h"
+    },
+    "sensitivity_gw_north_signal": {
+      "path": "simulation/traffic/networks/whitefield_corridor_gw_north_signal.net.xml",
+      "sha256": "fb2e9949e4fcf98c3fdd78d0509eeb19e4ca9e397321bd6dd2d708a6d44023c6",
+      "description": "Sensitivity (Option 1): Fixed-time signal at Gateway North / Sadaramangala merge"
     }
   },
   "network_statistics": {

@@ -89,6 +89,25 @@ signals:
         - state: "rryy"
           duration: 3
 
+metrics:
+  primary:
+    name: "corridor_delay"
+    description: "Delay on primary corridor edges and Route R1-R3 travel times, strictly excluding boundary feeder approach queues"
+    target_corridor_edges: [
+      "1084450328#1", "1084458390#0", "1086035870#0", "1086035871#0", "1089723789#1",
+      "1098473130", "1100566688#0", "1154414876#1", "1154414876#2", "1183647430",
+      "1183647431", "1184438044#0", "1184438044#5", "1184438044#8", "1184438044#9",
+      "1196267096", "124141061#0", "1259767464#0", "1259767464#1", "1315453451#0",
+      "1315453451#2", "1315453451#3", "139266402#0", "139266402#5", "23213553#0",
+      "580921886#0", "705882200#0", "705882200#1", "705882200#2", "705882200#7",
+      "705882201#0", "705882201#4", "705882202#0", "81524739#0", "81524739#14",
+      "81524739#15", "81524739#7", "81524739#8", "965941927#0"
+    ]
+    candidate_routes: ["R1_HOPE_FARM_TO_ITPL", "R2_ITPL_TO_HOPE_FARM", "R3_HOODI_TO_ITPL"]
+  secondary:
+    name: "total_network_delay"
+    description: "Total delay summed across all 2,780 network edges including boundary feeders and residential streets"
+
 demand:
   closed_system_design:
     description: "Closed-system demand architecture with 15-min warm-up, 60-min measurement window, and 15-min drain"
@@ -98,6 +117,14 @@ demand:
     drain_duration_seconds: 900
     total_simulation_duration_seconds: 5400
     directional_bias: "Inbound to ITPL during morning peak (AM), outbound during evening peak (PM)"
+    demand_profile:
+      active_profile: "constant"  # Options: "constant", "time_varying"
+      constant_definition: "A constant 1,800 veh/h corresponds to a flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period, without modeling early-peak arrival ramp-up or late-peak decay."
+      time_varying_definition: "Trapezoidal AM peak profile: 15-min ramp-up (1,200 to 2,000 veh/h), 30-min peak plateau (2,000 veh/h), 15-min ramp-down (2,000 to 1,200 veh/h), averaging 1,800 veh/h over the 60-min window."
+    gateway_north_assumption:
+      selected_option: "Option 3"
+      description: "Gateway North (Sadaramangala Rd) demand reduced from 210 veh/h to 45 veh/h to reflect realistic residential feeder volumes and prevent side-road yield starvation queues onto the 6-lane ITPL Main Road."
+      gw_north_hourly_volume: 45
     peak_composition:
       through_traffic_trips: 1100
       through_traffic_share: 0.611
@@ -116,8 +143,8 @@ demand:
         entry_edges: ["1089723789#1", "135051894#2"]
         exit_edges: ["1089723789#1", "-135051894#3"]
       north_sadaramangala:
-        entry_edges: ["1056614610#1-AddedOnRampEdge"]
-        exit_edges: ["1056614610#1-AddedOnRampEdge"]
+        entry_edges: ["1487751770#1"]
+        exit_edges: ["1487751769#0"]
       south_hagadur:
         entry_edges: ["628341400#1"]
         exit_edges: ["628341400#0"]

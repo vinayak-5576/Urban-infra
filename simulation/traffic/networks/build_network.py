@@ -54,6 +54,8 @@ def build_and_analyze_network(config_path="simulation/traffic/config/default_cor
     net_variant_c = "simulation/traffic/networks/whitefield_corridor_tls_guess.net.xml"
     net_speed_40 = "simulation/traffic/networks/whitefield_corridor_speed_40.net.xml"
     net_speed_60 = "simulation/traffic/networks/whitefield_corridor_speed_60.net.xml"
+    net_gw_signal = "simulation/traffic/networks/whitefield_corridor_gw_north_signal.net.xml"
+    gw_signal_nod = "simulation/traffic/networks/variants/gateway_north_signal.nod.xml"
 
     cmd_base = [
         netconvert_bin,
@@ -130,6 +132,22 @@ def build_and_analyze_network(config_path="simulation/traffic/config/default_cor
     if res_s60.returncode != 0:
         raise RuntimeError(f"netconvert failed for 60 km/h network: {res_s60.stderr}")
     print(f"  [✓] Successfully compiled {net_speed_60}")
+
+    # Sensitivity Network: Option 1 Signal at Gateway North merge (cluster_1198163774_...)
+    print("Compiling Gateway North Signal Sensitivity Network (Option 1)...")
+    cmd_gw_sig = [
+        netconvert_bin,
+        "--sumo-net-file", net_file,
+        "--node-files", gw_signal_nod,
+        "--tls.default-type", "static",
+        "--tls.cycle.time", "90",
+        "-o", net_gw_signal,
+        "--no-warnings", "true"
+    ]
+    res_gw_sig = subprocess.run(cmd_gw_sig, capture_output=True, text=True)
+    if res_gw_sig.returncode != 0:
+        raise RuntimeError(f"netconvert failed for GW North signal network: {res_gw_sig.stderr}")
+    print(f"  [✓] Successfully compiled {net_gw_signal}")
 
     net = sumolib.net.readNet(net_file)
     net_guessed = sumolib.net.readNet(net_variant_c)
@@ -451,6 +469,11 @@ def build_and_analyze_network(config_path="simulation/traffic/config/default_cor
                 "path": net_speed_60,
                 "sha256": get_file_sha256(net_speed_60),
                 "description": "Sensitivity: Untagged arterial capped at 60 km/h"
+            },
+            "sensitivity_gw_north_signal": {
+                "path": net_gw_signal,
+                "sha256": get_file_sha256(net_gw_signal),
+                "description": "Sensitivity (Option 1): Fixed-time signal at Gateway North / Sadaramangala merge"
             }
         },
         "network_statistics": {
