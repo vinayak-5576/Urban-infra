@@ -47,7 +47,7 @@ To prevent uncalibrated side-road feeder approach queues from distorting corrido
 ## 3. Demand Architecture & Assumptions
 
 ### Gateway North Decision & Demand Profiles
-- **Gateway North Adjustment**: Reduced Gateway North inflow from 210 veh/h to **45 veh/h** (within approved 40–50 veh/h range) to reflect realistic residential feeder rates.
+- **Gateway North Adjustment (Model Assumption)**: Reduced Gateway North inflow from 210 veh/h to **45 veh/h** (within approved 40–50 veh/h range; documented as an explicit modeling assumption) to reflect realistic residential feeder rates.
 - **Current Baseline Design**: In the current operational baseline, the 165 veh/h difference was moved onto the primary East-West corridor axis (GW_WEST $\leftrightarrow$ GW_EAST and ITPL commutes), keeping the total network demand fixed at **1,800 veh/h**.
 - **Demand Profiles**:
   * `constant`: Flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period.
@@ -73,7 +73,7 @@ To isolate the feeder queue reduction from corridor demand rebalancing, a **cont
 
 > [!IMPORTANT]
 > **Controlled Comparison Findings**:
-> 1. Comparing the **Old Baseline** to the **Controlled Drop** shows that reducing GW_NORTH from 210 to 45 veh/h without rebalancing eliminates **48.55 veh-hrs** of feeder queue delay on `1487751770#1`, causing total network delay to drop by **51.41 veh-hrs**. The primary corridor delay remains completely invariant (18.63 vs 15.88 veh-hrs).
+> 1. Comparing the **Old Baseline** to the **Controlled Drop** shows that reducing GW_NORTH from 210 to 45 veh/h without rebalancing eliminates **48.55 veh-hrs** of feeder queue delay on `1487751770#1`, causing total network delay to drop by **51.41 veh-hrs**. The primary corridor delay decreased ~15%, CIs do not overlap (18.63 ± 0.63 vs 15.88 ± 1.45 veh-hrs).
 > 2. Comparing the **Controlled Drop** to the **Current Baseline** demonstrates that when the 165 veh/h is moved onto the corridor, primary corridor delay rises from **15.88** to **45.76 veh-hrs**.
 > 3. The current baseline rebalances volume onto the corridor; no claim of "throughput increased" is made.
 
@@ -109,7 +109,7 @@ All values report **Mean $\pm$ 95% Confidence Interval** ($t_{0.025, 4} = 2.776$
 - **Variant B minus Variant A (Corridor Delay)**: Diff = **-1.89 veh-hrs** (95% CI: [-12.78, 9.0]). Exceeds seed noise: **False**.
 - **Variant C minus Variant A (Stress Test)**: Diff = **+134.72 veh-hrs** (95% CI: [82.96, 186.49]). Exceeds seed noise: **True**.
 - **Option 1 Feeder Signal minus Variant A**: Diff = **+114.53 veh-hrs** (95% CI: [80.92, 148.13]).
-  *Note on Signalization Interpretation*: This result shows sensitivity to an uncoordinated, assumed fixed-time signal plan (allocating 42s red cycles to 6 lanes of arterial traffic for a 45 veh/h feeder) rather than proof that physical signalization is inherently inferior to side-road demand reduction (Option 3). In real-world operations, adaptive/actuated signals could allocate short clearance green times without stopping arterial flow for 42 seconds.
+  *Note on Signalization Interpretation*: This result shows sensitivity to an uncoordinated, assumed fixed-time signal plan (allocating 42s red cycles to 6 lanes of arterial traffic for a 45 veh/h feeder) rather than proof that physical signalization is inherently inferior to side-road demand reduction (Option 3).
 - **Speed 40 minus Variant A**: Diff = **-1.14 veh-hrs** (95% CI: [-9.34, 7.06]).
 - **Speed 60 minus Variant A**: Diff = **+3.52 veh-hrs** (95% CI: [-4.66, 11.7]).
 
@@ -136,10 +136,10 @@ To identify the stability boundary of the simulated corridor, a demand multiplie
 ### Instability Knee Identification & Proposed Operating Point
 - **Instability Knee**:
   At multipliers **0.6, 0.7, and 0.8**, the corridor operates below saturation: micro-stochastic seed variations produce minimal spread, with 95% confidence intervals spanning **<15% of the mean**.
-  Between **0.8 and 1.0**, queuing at signal stoplines and bottleneck merges transitions into non-linear, stochastic breakdown where small arrival fluctuations cause spillback cascades across adjacent links, causing relative CI to jump to **>40% of the mean**.
+  Between **0.9 and 1.0 (no data in between)**, queuing at signal stoplines and bottleneck merges transitions into non-linear, stochastic breakdown where small arrival fluctuations cause spillback cascades across adjacent links, causing relative CI to jump to **>40% of the mean**.
 - **Proposed Operating Point for Stage S3 Experiments**:
   We propose operating Stage S3 disruption experiments at **multiplier = 0.8 (1,440 veh/h)**. At this operating point:
-  * Traffic volume is substantial (80% of peak capacity).
+  * Traffic volume is substantial (80% of baseline demand).
   * Completion rate is 100.0%.
   * Confidence interval width is tightly bounded below 15% of the mean, allowing disruption impacts to be resolved without requiring dozens of random seeds to overcome baseline volatility.
   * *Note*: Operating point proposal is submitted for user review and approval before modifying the default baseline configuration.
