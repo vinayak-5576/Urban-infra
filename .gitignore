@@ -68,6 +68,10 @@ Desktop.ini
 validation/data/raw/
 simulation/traffic/networks/osm/
 simulation/traffic/data/raw/
+simulation/traffic/results/*.xml
+simulation/traffic/scenarios/*.rou.xml
+simulation/traffic/scenarios/*.rou.alt.xml
+simulation/traffic/scenarios/*.trips.xml
 *.osm.xml
 *.osm
 *.net.xml

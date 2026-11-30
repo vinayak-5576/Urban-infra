@@ -1,0 +1,267 @@
+"""
+CivicIntel Stage S2: Closed-System Traffic Demand Generator
+Generates SUMO trips and routes using DUAROUTER from OD matrix specifications and boundary gateways.
+Restricted strictly to the Largest Strongly Connected Component (LSCC).
+"""
+
+import os
+import random
+import yaml
+import json
+import subprocess
+import xml.etree.ElementTree as ET
+from xml.dom import minidom
+
+DEFAULT_CONFIG_PATH = "simulation/traffic/config/default_corridor_whitefield.yaml"
+
+# Vehicle Type Definitions (Keys match config vehicle_mix names)
+VTYPES = {
+    "passenger_car": {
+        "vClass": "passenger",
+        "accel": "2.6",
+        "decel": "4.5",
+        "sigma": "0.5",
+        "length": "4.5",
+        "width": "1.8",
+        "minGap": "2.0",
+        "maxSpeed": "33.33",
+        "color": "0.2,0.6,1.0"
+    },
+    "two_wheeler": {
+        "vClass": "motorcycle",
+        "accel": "3.2",
+        "decel": "5.0",
+        "sigma": "0.6",
+        "length": "2.2",
+        "width": "0.8",
+        "minGap": "1.0",
+        "maxSpeed": "25.0",
+        "latAlignment": "arbitrary",
+        "maxSpeedLat": "1.2",
+        "minGapLat": "0.25",
+        "color": "1.0,0.4,0.0"
+    },
+    "auto_rickshaw": {
+        "vClass": "passenger",
+        "accel": "1.8",
+        "decel": "3.5",
+        "sigma": "0.6",
+        "length": "2.8",
+        "width": "1.3",
+        "minGap": "1.5",
+        "maxSpeed": "16.67",
+        "latAlignment": "arbitrary",
+        "maxSpeedLat": "0.8",
+        "minGapLat": "0.35",
+        "color": "1.0,0.85,0.0"
+    },
+    "bus": {
+        "vClass": "bus",
+        "accel": "1.2",
+        "decel": "3.0",
+        "sigma": "0.4",
+        "length": "12.0",
+        "width": "2.5",
+        "minGap": "2.5",
+        "maxSpeed": "20.0",
+        "color": "0.0,0.7,0.3"
+    }
+}
+
+# Base Morning Peak (AM) Hourly OD Trips Matrix (Total 1800 veh/hr)
+# 60% through traffic, 40% tech-park commute
+AM_PEAK_BASE_OD = {
+    # Through traffic (East-West corridor axis)
+    ("GW_WEST", "GW_EAST"): 360,
+    ("GW_EAST", "GW_WEST"): 270,
+    ("GW_WEST", "GW_NORTH"): 70,
+    ("GW_WEST", "GW_SOUTH"): 50,
+    ("GW_EAST", "GW_NORTH"): 40,
+    ("GW_EAST", "GW_SOUTH"): 60,
+    ("GW_NORTH", "GW_EAST"): 50,
+    ("GW_NORTH", "GW_WEST"): 40,
+    ("GW_NORTH", "GW_SOUTH"): 30,
+    ("GW_SOUTH", "GW_EAST"): 60,
+    ("GW_SOUTH", "GW_WEST"): 50,
+    ("GW_SOUTH", "GW_NORTH"): 20,
+    
+    # Inbound Tech-Park Commute (AM Peak)
+    ("GW_WEST", "ITPL_MAIN"): 170,
+    ("GW_WEST", "ITPL_BACK"): 70,
+    ("GW_EAST", "ITPL_MAIN"): 150,
+    ("GW_EAST", "ITPL_BACK"): 60,
+    ("GW_NORTH", "ITPL_MAIN"): 60,
+    ("GW_NORTH", "ITPL_BACK"): 30,
+    ("GW_SOUTH", "ITPL_MAIN"): 40,
+    ("GW_SOUTH", "ITPL_BACK"): 20,
+    
+    # Internal Tech-Park & Outbound Trickle
+    ("ITPL_MAIN", "GW_WEST"): 30,
+    ("ITPL_MAIN", "GW_EAST"): 25,
+    ("ITPL_BACK", "GW_WEST"): 20,
+    ("ITPL_BACK", "GW_EAST"): 15,
+    ("ITPL_MAIN", "ITPL_BACK"): 10
+}
+
+ZONE_EDGES = {
+    "GW_EAST": {
+        "origin": "1196267096",
+        "dest": "1196267096"
+    },
+    "GW_WEST": {
+        "origin": "1089723789#1",
+        "dest": "1089723789#1"
+    },
+    "GW_NORTH": {
+        "origin": "1056614610#1-AddedOnRampEdge",
+        "dest": "1056614610#1-AddedOnRampEdge"
+    },
+    "GW_SOUTH": {
+        "origin": "628341400#1",
+        "dest": "628341400#0"
+    },
+    "ITPL_MAIN": {
+        "origin": "705882202#0",
+        "dest": "1084458390#0"
+    },
+    "ITPL_BACK": {
+        "origin": "124141061#0",
+        "dest": "124141061#0"
+    }
+}
+
+
+def load_config(config_path=DEFAULT_CONFIG_PATH):
+    with open(config_path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, seed=42):
+    random.seed(seed)
+    cfg = load_config(config_path)
+    net_file = cfg["network"]["net_output_path"]
+    
+    os.makedirs("simulation/traffic/scenarios", exist_ok=True)
+    trips_path = "simulation/traffic/scenarios/whitefield_corridor_baseline.trips.xml"
+    if output_routes_path is None:
+        output_routes_path = "simulation/traffic/scenarios/whitefield_corridor_baseline.rou.xml"
+
+    # Vehicle mix probabilities
+    vmix = cfg["assumptions"]["vehicle_mix"]
+    vtype_choices = list(vmix.keys())
+    vtype_weights = [vmix[k] for k in vtype_choices]
+    
+    multiplier = cfg["assumptions"].get("demand_multiplier", 1.0)
+    sim_duration = 3600  # 1 hour simulation
+    
+    trips = []
+    veh_counter = 0
+    od_summary_counts = {}
+
+    for (orig_zone, dest_zone), base_hourly in AM_PEAK_BASE_OD.items():
+        scaled_trips = int(round(base_hourly * multiplier))
+        od_summary_counts[f"{orig_zone} -> {dest_zone}"] = scaled_trips
+        
+        orig_edge = ZONE_EDGES[orig_zone]["origin"]
+        dest_edge = ZONE_EDGES[dest_zone]["dest"]
+        
+        for _ in range(scaled_trips):
+            veh_counter += 1
+            r_val = random.random()
+            if r_val < 0.15:
+                depart = random.uniform(0, 600)
+            elif r_val < 0.85:
+                depart = random.uniform(600, 3000)
+            else:
+                depart = random.uniform(3000, 3590)
+                
+            vtype = random.choices(vtype_choices, weights=vtype_weights)[0]
+            trips.append({
+                "id": f"veh_{veh_counter}_{vtype}",
+                "type": vtype,
+                "depart": depart,
+                "from": orig_edge,
+                "to": dest_edge,
+                "orig": orig_zone,
+                "dest": dest_zone
+            })
+
+    # Sort trips chronologically by departure time
+    trips.sort(key=lambda t: t["depart"])
+
+    # Write trips XML
+    root = ET.Element("routes")
+    root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
+    root.set("xsi:noNamespaceSchemaLocation", "http://sumo.dlr.de/xsd/routes_file.xsd")
+
+    # Add vTypes
+    for vt_name, attrs in VTYPES.items():
+        vt_elem = ET.SubElement(root, "vType")
+        vt_elem.set("id", vt_name)
+        for k, v in attrs.items():
+            vt_elem.set(k, v)
+
+    # Add trip instances
+    for t in trips:
+        t_elem = ET.SubElement(root, "trip")
+        t_elem.set("id", t["id"])
+        t_elem.set("type", t["type"])
+        t_elem.set("from", t["from"])
+        t_elem.set("to", t["to"])
+        t_elem.set("depart", f"{t['depart']:.1f}")
+
+    xml_str = minidom.parseString(ET.tostring(root, "utf-8")).toprettyxml(indent="  ")
+    xml_lines = [line for line in xml_str.split("\n") if line.strip()]
+    with open(trips_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(xml_lines) + "\n")
+
+    print(f"Generated {len(trips)} trips. Running duarouter to compile turn-by-turn routes...")
+
+    # Run duarouter to generate rou.xml
+    import sys
+    duarouter_bin = os.path.join(os.path.dirname(sys.executable), "duarouter.exe")
+    if not os.path.exists(duarouter_bin):
+        duarouter_bin = "duarouter"
+
+    cmd = [
+        duarouter_bin,
+        "-n", net_file,
+        "--route-files", trips_path,
+        "-o", output_routes_path,
+        "--ignore-errors", "true",
+        "--routing-threads", "4",
+        "--no-step-log", "true"
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        print("DUAROUTER Error:\n", res.stderr)
+        raise RuntimeError(f"duarouter failed with return code {res.returncode}")
+
+    print(f"DUAROUTER successfully routed trips to: {output_routes_path}")
+
+    # Write OD matrix summary JSON
+    summary_path = "simulation/traffic/scenarios/od_matrix_summary.json"
+    od_meta = {
+        "total_vehicles": len(trips),
+        "simulation_duration_seconds": sim_duration,
+        "demand_multiplier": multiplier,
+        "vehicle_type_counts": {
+            vt: sum(1 for v in trips if v["type"] == vt) for vt in vtype_choices
+        },
+        "vehicle_type_shares": {
+            vt: round(sum(1 for v in trips if v["type"] == vt) / len(trips) * 100, 1) for vt in vtype_choices
+        },
+        "od_pair_trip_counts": od_summary_counts,
+        "gateway_summary": {
+            "through_traffic_trips": sum(c for k, c in od_summary_counts.items() if "ITPL" not in k),
+            "tech_park_commute_trips": sum(c for k, c in od_summary_counts.items() if "ITPL" in k)
+        }
+    }
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump(od_meta, f, indent=2)
+    print(f"Saved OD summary to: {summary_path}")
+
+    return od_meta
+
+if __name__ == "__main__":
+    generate_demand()

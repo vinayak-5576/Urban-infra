@@ -357,5 +357,53 @@
       "road_names": []
     }
   ],
-  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "excluded_edges_analysis": {
+    "total_edges": 2787,
+    "lscc_edges": 2199,
+    "lscc_share_pct": 78.9,
+    "excluded_edges_count": 588,
+    "excluded_edges_share_pct": 21.1,
+    "geographic_breakdown": {
+      "western_pocket_south_of_hoodi": {
+        "count": 329,
+        "share_pct": 56.0,
+        "description": "Secondary strongly connected component (size 313) in residential layouts south of Hoodi Circle, separated by one-way feeder links"
+      },
+      "boundary_cutoffs": {
+        "count": 237,
+        "share_pct": 40.3,
+        "description": "Road stubs exiting the bounding box boundaries without returning edges in study area"
+      },
+      "northern_residential_pockets": {
+        "count": 17,
+        "share_pct": 2.9,
+        "description": "Internal cul-de-sacs and dead-ends in Sadaramangala residential layouts"
+      },
+      "southern_residential_cul_de_sacs": {
+        "count": 5,
+        "share_pct": 0.9,
+        "description": "Dead-end residential alleyways in Hagadur/Immadihalli"
+      }
+    },
+    "traffic_lights_outside_lscc": [
+      {
+        "junction_id": "12961423914",
+        "lat": 12.982967,
+        "lon": 77.76215,
+        "reason": "Located at lon 77.76215 > 77.7600 bounding box boundary on outbound dead-end connector"
+      },
+      {
+        "junction_id": "12961423913",
+        "lat": 12.982902,
+        "lon": 77.762127,
+        "reason": "Located at lon 77.762127 > 77.7600 bounding box boundary on outbound dead-end connector"
+      }
+    ],
+    "corridor_landmarks_in_lscc": {
+      "Hope Farm Junction": true,
+      "ITPL Main Gate": true,
+      "Hoodi Junction / Circle": true
+    }
+  }
 }

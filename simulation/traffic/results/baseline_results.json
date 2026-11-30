@@ -1,0 +1,325 @@
+{
+  "corridor_name": "Whitefield ITPL Corridor",
+  "pilot_zone": "Mahadevapura / Whitefield",
+  "label": "simulated",
+  "data_attribution": "OpenStreetMap contributors (ODbL 1.0 license, https://www.openstreetmap.org/copyright)",
+  "engine": {
+    "name": "sumo",
+    "version": "1.28.0",
+    "mode": "deterministic_macroscopic_microscopic_hybrid"
+  },
+  "simulation_settings": {
+    "duration_seconds": 3600,
+    "lateral_resolution_meters": 0.8,
+    "step_length_seconds": 1.0,
+    "demand_multiplier": 1.0
+  },
+  "demand_summary": {
+    "total_vehicles": 1800,
+    "simulation_duration_seconds": 3600,
+    "demand_multiplier": 1.0,
+    "vehicle_type_counts": {
+      "passenger_car": 999,
+      "two_wheeler": 566,
+      "auto_rickshaw": 154,
+      "bus": 81
+    },
+    "vehicle_type_shares": {
+      "passenger_car": 55.5,
+      "two_wheeler": 31.4,
+      "auto_rickshaw": 8.6,
+      "bus": 4.5
+    },
+    "od_pair_trip_counts": {
+      "GW_WEST -> GW_EAST": 360,
+      "GW_EAST -> GW_WEST": 270,
+      "GW_WEST -> GW_NORTH": 70,
+      "GW_WEST -> GW_SOUTH": 50,
+      "GW_EAST -> GW_NORTH": 40,
+      "GW_EAST -> GW_SOUTH": 60,
+      "GW_NORTH -> GW_EAST": 50,
+      "GW_NORTH -> GW_WEST": 40,
+      "GW_NORTH -> GW_SOUTH": 30,
+      "GW_SOUTH -> GW_EAST": 60,
+      "GW_SOUTH -> GW_WEST": 50,
+      "GW_SOUTH -> GW_NORTH": 20,
+      "GW_WEST -> ITPL_MAIN": 170,
+      "GW_WEST -> ITPL_BACK": 70,
+      "GW_EAST -> ITPL_MAIN": 150,
+      "GW_EAST -> ITPL_BACK": 60,
+      "GW_NORTH -> ITPL_MAIN": 60,
+      "GW_NORTH -> ITPL_BACK": 30,
+      "GW_SOUTH -> ITPL_MAIN": 40,
+      "GW_SOUTH -> ITPL_BACK": 20,
+      "ITPL_MAIN -> GW_WEST": 30,
+      "ITPL_MAIN -> GW_EAST": 25,
+      "ITPL_BACK -> GW_WEST": 20,
+      "ITPL_BACK -> GW_EAST": 15,
+      "ITPL_MAIN -> ITPL_BACK": 10
+    },
+    "gateway_summary": {
+      "through_traffic_trips": 1100,
+      "tech_park_commute_trips": 700
+    }
+  },
+  "signal_variants": {
+    "variant_A": {
+      "name": "OSM-tagged only (Ground-truth)",
+      "description": "Default corridor baseline using only junctions with explicit OSM highway=traffic_signals",
+      "signal_count": 8,
+      "lscc_active_signals": 6,
+      "candidate_signals_verified": true,
+      "verification_note": "",
+      "runtime_seconds": 37.41,
+      "network_statistics": {
+        "loaded": 1800,
+        "inserted": 1800,
+        "running": 192,
+        "waiting_uninserted": 0,
+        "completed": 1608,
+        "teleports_total": 0,
+        "teleports_jam": 0,
+        "teleports_yield": 0,
+        "teleports_wrong_lane": 0
+      },
+      "vehicle_safety": {
+        "collisions": 1,
+        "emergency_stops": 0,
+        "emergency_braking": 0
+      },
+      "performance_metrics": {
+        "completed_trips_count": 1608,
+        "mean_route_length_meters": 4073.8,
+        "mean_speed_mps": 15.3,
+        "mean_speed_kmh": 55.1,
+        "mean_duration_seconds": 287.1,
+        "mean_waiting_time_seconds": 32.8,
+        "mean_time_loss_seconds": 76.6,
+        "total_delay_vehicle_hours": 34.21
+      },
+      "candidate_route_travel_times": {
+        "R1_HOPE_FARM_TO_ITPL": {
+          "name": "Hope Farm Junction to ITPL (Westbound)",
+          "sample_trips_count": 145,
+          "simulated_mean_travel_time_seconds": 121.9,
+          "simulated_mean_travel_time_minutes": 2.03,
+          "free_flow_time_seconds": 102.6,
+          "simulated_delay_seconds": 19.3,
+          "simulated_time_loss_seconds": 11.4,
+          "simulated_waiting_time_seconds": 0.0
+        },
+        "R2_ITPL_TO_HOPE_FARM": {
+          "name": "ITPL to Hope Farm Junction (Eastbound)",
+          "sample_trips_count": 23,
+          "simulated_mean_travel_time_seconds": 322.3,
+          "simulated_mean_travel_time_minutes": 5.37,
+          "free_flow_time_seconds": 63.8,
+          "simulated_delay_seconds": 258.5,
+          "simulated_time_loss_seconds": 101.4,
+          "simulated_waiting_time_seconds": 26.8
+        },
+        "R3_HOODI_TO_ITPL": {
+          "name": "Hoodi Circle to ITPL (Eastbound)",
+          "sample_trips_count": 156,
+          "simulated_mean_travel_time_seconds": 294.3,
+          "simulated_mean_travel_time_minutes": 4.91,
+          "free_flow_time_seconds": 86.5,
+          "simulated_delay_seconds": 207.8,
+          "simulated_time_loss_seconds": 73.6,
+          "simulated_waiting_time_seconds": 27.1
+        },
+        "R4_ITPL_TO_HOODI": {
+          "name": "ITPL to Hoodi Circle (Westbound)",
+          "sample_trips_count": 28,
+          "simulated_mean_travel_time_seconds": 300.2,
+          "simulated_mean_travel_time_minutes": 5.0,
+          "free_flow_time_seconds": 226.4,
+          "simulated_delay_seconds": 73.8,
+          "simulated_time_loss_seconds": 59.3,
+          "simulated_waiting_time_seconds": 1.6
+        }
+      },
+      "calibration": {
+        "status": "template_pending",
+        "metric": "MAPE (Mean Absolute Percentage Error on travel times)",
+        "recorded_hours_count": 0,
+        "fitted_multiplier": 1.0,
+        "calibration_error_pct": null,
+        "evaluation_result": "Pending user entry of Google Maps typical travel times in simulation/traffic/calibration/typical_travel_times.csv",
+        "limitation_disclosure": "Google Maps typical times are modelled estimates, not physical ground-truth detector counts. Only demand multiplier is fitted."
+      }
+    },
+    "variant_B": {
+      "name": "OSM-tagged + Candidate Additions (Unverified)",
+      "description": "Variant A augmented with ITPL Main Gate & Big Bazaar candidate signals (currently unverified)",
+      "signal_count": 10,
+      "lscc_active_signals": 8,
+      "candidate_signals_verified": false,
+      "verification_note": "Awaiting visual satellite/Street View verification before operational acceptance",
+      "runtime_seconds": 33.65,
+      "network_statistics": {
+        "loaded": 1800,
+        "inserted": 1800,
+        "running": 188,
+        "waiting_uninserted": 0,
+        "completed": 1612,
+        "teleports_total": 0,
+        "teleports_jam": 0,
+        "teleports_yield": 0,
+        "teleports_wrong_lane": 0
+      },
+      "vehicle_safety": {
+        "collisions": 1,
+        "emergency_stops": 0,
+        "emergency_braking": 1
+      },
+      "performance_metrics": {
+        "completed_trips_count": 1612,
+        "mean_route_length_meters": 4088.6,
+        "mean_speed_mps": 14.9,
+        "mean_speed_kmh": 53.6,
+        "mean_duration_seconds": 301.4,
+        "mean_waiting_time_seconds": 42.7,
+        "mean_time_loss_seconds": 90.0,
+        "total_delay_vehicle_hours": 40.3
+      },
+      "candidate_route_travel_times": {
+        "R1_HOPE_FARM_TO_ITPL": {
+          "name": "Hope Farm Junction to ITPL (Westbound)",
+          "sample_trips_count": 145,
+          "simulated_mean_travel_time_seconds": 121.9,
+          "simulated_mean_travel_time_minutes": 2.03,
+          "free_flow_time_seconds": 102.6,
+          "simulated_delay_seconds": 19.3,
+          "simulated_time_loss_seconds": 11.5,
+          "simulated_waiting_time_seconds": 0.0
+        },
+        "R2_ITPL_TO_HOPE_FARM": {
+          "name": "ITPL to Hope Farm Junction (Eastbound)",
+          "sample_trips_count": 23,
+          "simulated_mean_travel_time_seconds": 312.2,
+          "simulated_mean_travel_time_minutes": 5.2,
+          "free_flow_time_seconds": 63.8,
+          "simulated_delay_seconds": 248.4,
+          "simulated_time_loss_seconds": 91.4,
+          "simulated_waiting_time_seconds": 21.4
+        },
+        "R3_HOODI_TO_ITPL": {
+          "name": "Hoodi Circle to ITPL (Eastbound)",
+          "sample_trips_count": 156,
+          "simulated_mean_travel_time_seconds": 306.3,
+          "simulated_mean_travel_time_minutes": 5.1,
+          "free_flow_time_seconds": 86.5,
+          "simulated_delay_seconds": 219.8,
+          "simulated_time_loss_seconds": 85.5,
+          "simulated_waiting_time_seconds": 36.0
+        },
+        "R4_ITPL_TO_HOODI": {
+          "name": "ITPL to Hoodi Circle (Westbound)",
+          "sample_trips_count": 28,
+          "simulated_mean_travel_time_seconds": 301.0,
+          "simulated_mean_travel_time_minutes": 5.02,
+          "free_flow_time_seconds": 226.4,
+          "simulated_delay_seconds": 74.6,
+          "simulated_time_loss_seconds": 59.9,
+          "simulated_waiting_time_seconds": 1.6
+        }
+      },
+      "calibration": {
+        "status": "template_pending",
+        "metric": "MAPE (Mean Absolute Percentage Error on travel times)",
+        "recorded_hours_count": 0,
+        "fitted_multiplier": 1.0,
+        "calibration_error_pct": null,
+        "evaluation_result": "Pending user entry of Google Maps typical travel times in simulation/traffic/calibration/typical_travel_times.csv",
+        "limitation_disclosure": "Google Maps typical times are modelled estimates, not physical ground-truth detector counts. Only demand multiplier is fitted."
+      }
+    },
+    "variant_C": {
+      "name": "Heuristic Guessing (--tls.guess)",
+      "description": "Sensitivity comparison using SUMO automatic conflict-based signal synthesis",
+      "signal_count": 519,
+      "lscc_active_signals": 412,
+      "candidate_signals_verified": false,
+      "verification_note": "Synthetic heuristic comparison only",
+      "runtime_seconds": 33.47,
+      "network_statistics": {
+        "loaded": 1800,
+        "inserted": 1800,
+        "running": 155,
+        "waiting_uninserted": 0,
+        "completed": 1645,
+        "teleports_total": 0,
+        "teleports_jam": 0,
+        "teleports_yield": 0,
+        "teleports_wrong_lane": 0
+      },
+      "vehicle_safety": {
+        "collisions": 2,
+        "emergency_stops": 0,
+        "emergency_braking": 2
+      },
+      "performance_metrics": {
+        "completed_trips_count": 1645,
+        "mean_route_length_meters": 4129.4,
+        "mean_speed_mps": 13.1,
+        "mean_speed_kmh": 47.2,
+        "mean_duration_seconds": 335.2,
+        "mean_waiting_time_seconds": 58.6,
+        "mean_time_loss_seconds": 121.5,
+        "total_delay_vehicle_hours": 55.52
+      },
+      "candidate_route_travel_times": {
+        "R1_HOPE_FARM_TO_ITPL": {
+          "name": "Hope Farm Junction to ITPL (Westbound)",
+          "sample_trips_count": 144,
+          "simulated_mean_travel_time_seconds": 204.2,
+          "simulated_mean_travel_time_minutes": 3.4,
+          "free_flow_time_seconds": 102.6,
+          "simulated_delay_seconds": 101.6,
+          "simulated_time_loss_seconds": 93.7,
+          "simulated_waiting_time_seconds": 56.0
+        },
+        "R2_ITPL_TO_HOPE_FARM": {
+          "name": "ITPL to Hope Farm Junction (Eastbound)",
+          "sample_trips_count": 23,
+          "simulated_mean_travel_time_seconds": 315.0,
+          "simulated_mean_travel_time_minutes": 5.25,
+          "free_flow_time_seconds": 63.8,
+          "simulated_delay_seconds": 251.2,
+          "simulated_time_loss_seconds": 93.9,
+          "simulated_waiting_time_seconds": 27.3
+        },
+        "R3_HOODI_TO_ITPL": {
+          "name": "Hoodi Circle to ITPL (Eastbound)",
+          "sample_trips_count": 156,
+          "simulated_mean_travel_time_seconds": 346.4,
+          "simulated_mean_travel_time_minutes": 5.77,
+          "free_flow_time_seconds": 86.5,
+          "simulated_delay_seconds": 259.9,
+          "simulated_time_loss_seconds": 125.6,
+          "simulated_waiting_time_seconds": 54.6
+        },
+        "R4_ITPL_TO_HOODI": {
+          "name": "ITPL to Hoodi Circle (Westbound)",
+          "sample_trips_count": 28,
+          "simulated_mean_travel_time_seconds": 327.9,
+          "simulated_mean_travel_time_minutes": 5.46,
+          "free_flow_time_seconds": 226.4,
+          "simulated_delay_seconds": 101.5,
+          "simulated_time_loss_seconds": 86.7,
+          "simulated_waiting_time_seconds": 17.9
+        }
+      },
+      "calibration": {
+        "status": "template_pending",
+        "metric": "MAPE (Mean Absolute Percentage Error on travel times)",
+        "recorded_hours_count": 0,
+        "fitted_multiplier": 1.0,
+        "calibration_error_pct": null,
+        "evaluation_result": "Pending user entry of Google Maps typical travel times in simulation/traffic/calibration/typical_travel_times.csv",
+        "limitation_disclosure": "Google Maps typical times are modelled estimates, not physical ground-truth detector counts. Only demand multiplier is fitted."
+      }
+    }
+  }
+}

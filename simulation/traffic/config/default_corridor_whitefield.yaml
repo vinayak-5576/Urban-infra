@@ -21,10 +21,13 @@ study_area:
   intended_landmarks:
     - name: "Hope Farm Junction"
       expected_coords: [12.9839, 77.7517]
+      role: "Eastern corridor terminal & SH-35 interchange"
     - name: "International Tech Park Bangalore (ITPL)"
       expected_coords: [12.9860, 77.7380]
-    - name: "Hoodi Junction / Railway Flyover"
-      expected_coords: [12.9915, 77.7160]
+      role: "Major tech park demand attractor / ITPL Main Road"
+    - name: "Hoodi Junction / Circle"
+      expected_coords: [12.9919, 77.7159]
+      role: "Western corridor gateway & bottleneck"
 
 network:
   osm_cache_path: "simulation/traffic/networks/osm/whitefield_corridor.osm.xml"
@@ -37,6 +40,83 @@ network:
     exclude_service_roads: true
     remove_isolated_edges: true
 
+signals:
+  modelling_note: "Fixed-time signal plans do not model real-time police manual control, adaptive scoot/scats, or signal coordination along the ITPL corridor."
+  active_variant: "A"  # Options: A (OSM-tagged only), B (A + verified additions), C (--tls.guess)
+  variants:
+    variant_A:
+      name: "OSM-tagged only"
+      description: "Default baseline using only junctions with explicit highway=traffic_signals in OpenStreetMap"
+      net_file: "simulation/traffic/networks/whitefield_corridor.net.xml"
+    variant_B:
+      name: "OSM-tagged + Verified Additions"
+      description: "Variant A augmented with field/satellite-verified physical signals at major corridor junctions"
+      enabled_only_if_verified: true
+    variant_C:
+      name: "Heuristic TLS Guess (--tls.guess)"
+      description: "Sensitivity comparison with SUMO heuristic signal guessing on all major corridor conflict points"
+      net_file: "simulation/traffic/networks/whitefield_corridor_tls_guess.net.xml"
+
+  unverified_signals:
+    - name: "ITPL Main Gate / KTPO Junction"
+      junction_ids: ["9937603726", "6632652240"]
+      coords: [12.9876, 77.7371]
+      verified: false
+      verification_source: "Pending visual satellite / Street View confirmation by user"
+      cycle_seconds: 90
+      phases:
+        - state: "GGrr"
+          duration: 42
+        - state: "yyrr"
+          duration: 3
+        - state: "rrGG"
+          duration: 42
+        - state: "rryy"
+          duration: 3
+    - name: "Big Bazaar / Pattandur Agrahara Junction"
+      junction_ids: ["cluster_955705462_955705471"]
+      coords: [12.9876, 77.7358]
+      verified: false
+      verification_source: "Pending visual satellite / Street View confirmation by user"
+      cycle_seconds: 90
+      phases:
+        - state: "GGrr"
+          duration: 42
+        - state: "yyrr"
+          duration: 3
+        - state: "rrGG"
+          duration: 42
+        - state: "rryy"
+          duration: 3
+
+demand:
+  closed_system_design:
+    description: "Closed-system demand architecture using boundary gateway entry/exit edges and internal tech-park gates"
+    directional_bias: "Inbound to ITPL during morning peak (AM), outbound during evening peak (PM)"
+    peak_composition:
+      through_traffic_share: 0.60
+      tech_park_commute_share: 0.40
+    boundary_gateways:
+      east_hope_farm:
+        entry_edges: ["1196267096", "133631823#8"]
+        exit_edges: ["1196267096", "95188135#1"]
+      west_hoodi:
+        entry_edges: ["1089723789#1", "135051894#2"]
+        exit_edges: ["1089723789#1", "-135051894#3"]
+      north_sadaramangala:
+        entry_edges: ["1056614610#1-AddedOnRampEdge"]
+        exit_edges: ["1056614610#1-AddedOnRampEdge"]
+      south_hagadur:
+        entry_edges: ["628341400#1"]
+        exit_edges: ["628341400#0"]
+    tech_park_gates:
+      itpl_main_gate:
+        edge_id: "705882202#0"
+        role: "Primary vehicle ingress/egress"
+      itpl_back_gate:
+        edge_id: "124141061#0"
+        role: "Secondary commuter and shuttle gate"
+
 assumptions:
   # Explicitly documented baseline simulation assumptions (not real-time sensor feeds)
   vehicle_mix:
@@ -44,16 +124,16 @@ assumptions:
     two_wheeler: 0.30
     auto_rickshaw: 0.10
     bus: 0.05
+  sublane_model:
+    enabled: true
+    lateral_resolution_meters: 0.8  # Permits realistic motorcycle sublane filtering
   time_of_day_profile:
     type: "morning_peak"
     peak_start_second: 1800
     peak_end_second: 5400
     peak_factor: 1.65
     trough_factor: 0.60
-  signal_timings: "OSM-tagged when present; default 90s fixed-time cycle where unconfigured"
-  sublane_model:
-    enabled: true
-    lateral_resolution_meters: 0.8  # Permits realistic motorcycle sublane filtering
+  demand_multiplier: 1.0  # Calibrated via typical travel times
 
 outputs:
   results_dir: "simulation/traffic/results"

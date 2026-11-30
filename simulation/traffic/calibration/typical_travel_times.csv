@@ -1,0 +1,25 @@
+route_id,day_of_week,hour_of_day,google_maps_typical_time_min_seconds,google_maps_typical_time_max_seconds,google_maps_typical_time_mid_seconds,source_notes
+R1_HOPE_FARM_TO_ITPL,Wednesday,8,,,,Awaiting manual entry from Google Maps typical travel times
+R1_HOPE_FARM_TO_ITPL,Wednesday,9,,,,Awaiting manual entry from Google Maps typical travel times
+R1_HOPE_FARM_TO_ITPL,Wednesday,10,,,,Awaiting manual entry from Google Maps typical travel times
+R1_HOPE_FARM_TO_ITPL,Wednesday,17,,,,Awaiting manual entry from Google Maps typical travel times
+R1_HOPE_FARM_TO_ITPL,Wednesday,18,,,,Awaiting manual entry from Google Maps typical travel times
+R1_HOPE_FARM_TO_ITPL,Wednesday,19,,,,Awaiting manual entry from Google Maps typical travel times
+R2_ITPL_TO_HOPE_FARM,Wednesday,8,,,,Awaiting manual entry from Google Maps typical travel times
+R2_ITPL_TO_HOPE_FARM,Wednesday,9,,,,Awaiting manual entry from Google Maps typical travel times
+R2_ITPL_TO_HOPE_FARM,Wednesday,10,,,,Awaiting manual entry from Google Maps typical travel times
+R2_ITPL_TO_HOPE_FARM,Wednesday,17,,,,Awaiting manual entry from Google Maps typical travel times
+R2_ITPL_TO_HOPE_FARM,Wednesday,18,,,,Awaiting manual entry from Google Maps typical travel times
+R2_ITPL_TO_HOPE_FARM,Wednesday,19,,,,Awaiting manual entry from Google Maps typical travel times
+R3_HOODI_TO_ITPL,Wednesday,8,,,,Awaiting manual entry from Google Maps typical travel times
+R3_HOODI_TO_ITPL,Wednesday,9,,,,Awaiting manual entry from Google Maps typical travel times
+R3_HOODI_TO_ITPL,Wednesday,10,,,,Awaiting manual entry from Google Maps typical travel times
+R3_HOODI_TO_ITPL,Wednesday,17,,,,Awaiting manual entry from Google Maps typical travel times
+R3_HOODI_TO_ITPL,Wednesday,18,,,,Awaiting manual entry from Google Maps typical travel times
+R3_HOODI_TO_ITPL,Wednesday,19,,,,Awaiting manual entry from Google Maps typical travel times
+R4_ITPL_TO_HOODI,Wednesday,8,,,,Awaiting manual entry from Google Maps typical travel times
+R4_ITPL_TO_HOODI,Wednesday,9,,,,Awaiting manual entry from Google Maps typical travel times
+R4_ITPL_TO_HOODI,Wednesday,10,,,,Awaiting manual entry from Google Maps typical travel times
+R4_ITPL_TO_HOODI,Wednesday,17,,,,Awaiting manual entry from Google Maps typical travel times
+R4_ITPL_TO_HOODI,Wednesday,18,,,,Awaiting manual entry from Google Maps typical travel times
+R4_ITPL_TO_HOODI,Wednesday,19,,,,Awaiting manual entry from Google Maps typical travel times

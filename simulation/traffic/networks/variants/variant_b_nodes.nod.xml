@@ -1,0 +1,5 @@
+<nodes>
+  <node id="cluster_955705462_955705471" type="traffic_light" tl="tl_big_bazaar"/>
+  <node id="9937603726" type="traffic_light" tl="tl_itpl_main_gate"/>
+  <node id="6632652240" type="traffic_light" tl="tl_itpl_main_gate"/>
+</nodes>
