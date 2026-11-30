@@ -1,8 +1,8 @@
 {
   "metadata": {
     "sumo_version": "1.28.0",
-    "git_commit": "6871b23076646e5a28467eb6066d8b05bbc644bb",
-    "dirty_working_tree": true,
+    "git_commit": "e81f744b56e180dd50c356cab7bfa37627ca7560",
+    "dirty_working_tree": false,
     "seeds_evaluated": [
       42,
       43,
@@ -64,70 +64,73 @@
     "data_attribution": "OpenStreetMap contributors (ODbL 1.0 license, https://www.openstreetmap.org/copyright)"
   },
   "demand_summary": {
-    "total_vehicles_generated": 2251,
-    "warmup_vehicles": 451,
-    "measurement_cohort_vehicles": 1800,
+    "total_vehicles_generated": 2023,
+    "warmup_vehicles": 403,
+    "measurement_cohort_vehicles": 1620,
     "warmup_duration_seconds": 900,
     "measurement_duration_seconds": 3600,
     "drain_duration_seconds": 900,
     "simulation_duration_seconds": 5400,
     "demand_profile": "constant",
     "demand_profile_description": "A constant 1,800 veh/h corresponds to a flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period.",
-    "gateway_north_hourly_volume": 210,
-    "gateway_north_assumption": "Uncalibrated 210 veh/h feeder volume (preserved for comparison).",
-    "measurement_demand_rate_vehicles_per_hour": 1800.0,
-    "demand_multiplier": 1.0,
+    "gateway_north_hourly_volume": 45,
+    "gateway_north_assumption": "Option 3 Baseline: GW_NORTH reduced to 45 veh/h with 165 veh/h moved to corridor axis (total demand = 1800 veh/h).",
+    "measurement_demand_rate_vehicles_per_hour": 1620.0,
+    "demand_multiplier": 0.9,
     "routing_method": "static_shortest_path_duarouter",
     "routing_limitation": "Static shortest-path routing does not model dynamic en-route re-routing in response to downstream congestion or queues.",
     "vehicle_type_counts": {
-      "passenger_car": 1243,
-      "two_wheeler": 638,
-      "auto_rickshaw": 242,
-      "bus": 128
+      "passenger_car": 1124,
+      "two_wheeler": 569,
+      "auto_rickshaw": 219,
+      "bus": 111
     },
     "vehicle_type_shares": {
-      "passenger_car": 55.2,
-      "two_wheeler": 28.3,
+      "passenger_car": 55.6,
+      "two_wheeler": 28.1,
       "auto_rickshaw": 10.8,
-      "bus": 5.7
+      "bus": 5.5
     },
     "od_pair_trip_counts": {
-      "GW_WEST -> GW_EAST": 360,
-      "GW_EAST -> GW_WEST": 270,
-      "GW_WEST -> GW_NORTH": 70,
-      "GW_WEST -> GW_SOUTH": 50,
-      "GW_EAST -> GW_NORTH": 40,
-      "GW_EAST -> GW_SOUTH": 60,
-      "GW_NORTH -> GW_EAST": 50,
-      "GW_NORTH -> GW_WEST": 40,
-      "GW_NORTH -> GW_SOUTH": 30,
-      "GW_SOUTH -> GW_EAST": 60,
-      "GW_SOUTH -> GW_WEST": 50,
-      "GW_SOUTH -> GW_NORTH": 20,
-      "GW_WEST -> ITPL_MAIN": 170,
-      "GW_WEST -> ITPL_BACK": 70,
-      "GW_EAST -> ITPL_MAIN": 150,
-      "GW_EAST -> ITPL_BACK": 60,
-      "GW_NORTH -> ITPL_MAIN": 60,
-      "GW_NORTH -> ITPL_BACK": 30,
-      "GW_SOUTH -> ITPL_MAIN": 40,
-      "GW_SOUTH -> ITPL_BACK": 20,
-      "ITPL_MAIN -> GW_WEST": 30,
-      "ITPL_MAIN -> GW_EAST": 25,
-      "ITPL_BACK -> GW_WEST": 20,
-      "ITPL_BACK -> GW_EAST": 15,
-      "ITPL_MAIN -> ITPL_BACK": 10
+      "GW_WEST -> GW_EAST": 369,
+      "GW_EAST -> GW_WEST": 284,
+      "GW_WEST -> GW_NORTH": 63,
+      "GW_WEST -> GW_SOUTH": 45,
+      "GW_EAST -> GW_NORTH": 36,
+      "GW_EAST -> GW_SOUTH": 54,
+      "GW_NORTH -> GW_EAST": 9,
+      "GW_NORTH -> GW_WEST": 9,
+      "GW_NORTH -> GW_SOUTH": 4,
+      "GW_SOUTH -> GW_EAST": 54,
+      "GW_SOUTH -> GW_WEST": 45,
+      "GW_SOUTH -> GW_NORTH": 18,
+      "GW_WEST -> ITPL_MAIN": 189,
+      "GW_WEST -> ITPL_BACK": 63,
+      "GW_EAST -> ITPL_MAIN": 162,
+      "GW_EAST -> ITPL_BACK": 54,
+      "GW_NORTH -> ITPL_MAIN": 14,
+      "GW_NORTH -> ITPL_BACK": 4,
+      "GW_SOUTH -> ITPL_MAIN": 36,
+      "GW_SOUTH -> ITPL_BACK": 18,
+      "ITPL_MAIN -> GW_WEST": 27,
+      "ITPL_MAIN -> GW_EAST": 22,
+      "ITPL_BACK -> GW_WEST": 18,
+      "ITPL_BACK -> GW_EAST": 14,
+      "ITPL_MAIN -> ITPL_BACK": 9
     },
     "gateway_summary": {
-      "through_traffic_trips": 1100,
-      "tech_park_inbound_trips": 610,
-      "tech_park_outbound_trips": 90,
-      "tech_park_internal_trips": 10,
-      "total_tech_park_related_trips": 710
+      "through_traffic_trips": 990,
+      "tech_park_inbound_trips": 549,
+      "tech_park_outbound_trips": 81,
+      "tech_park_internal_trips": 9,
+      "total_tech_park_related_trips": 639
     }
   },
   "gateway_north_comparison": {
     "old_gw_north_210": {
+      "description": "Old Baseline: 210 veh/h on GW_NORTH, total demand = 1800 veh/h",
+      "gw_north_demand_veh_h": 210,
+      "total_demand_rate_veh_h": 1800,
       "total_network_delay": {
         "mean": 75.98,
         "std": 4.53,
@@ -136,6 +139,7 @@
           70.37,
           81.6
         ],
+        "ci_pct_of_mean": 7.4,
         "raw_samples": [
           68.02,
           78.78,
@@ -152,6 +156,7 @@
           43.86,
           55.49
         ],
+        "ci_pct_of_mean": 11.7,
         "raw_samples": [
           41.51,
           53.14,
@@ -168,6 +173,7 @@
           18.0,
           19.27
         ],
+        "ci_pct_of_mean": 3.4,
         "raw_samples": [
           18.38,
           18.12,
@@ -178,7 +184,67 @@
       },
       "completion_rate_pct": 99.9
     },
-    "new_gw_north_45": {
+    "controlled_gw_north_45": {
+      "description": "Controlled Drop: GW_NORTH reduced to 45 veh/h, 165 veh/h dropped, total demand = 1635 veh/h",
+      "gw_north_demand_veh_h": 45,
+      "total_demand_rate_veh_h": 1635,
+      "total_network_delay": {
+        "mean": 24.57,
+        "std": 0.98,
+        "margin_of_error": 1.22,
+        "ci_95": [
+          23.35,
+          25.79
+        ],
+        "ci_pct_of_mean": 5.0,
+        "raw_samples": [
+          23.71,
+          24.38,
+          23.59,
+          25.77,
+          25.39
+        ]
+      },
+      "feeder_delay": {
+        "mean": 1.13,
+        "std": 0.36,
+        "margin_of_error": 0.44,
+        "ci_95": [
+          0.68,
+          1.57
+        ],
+        "ci_pct_of_mean": 39.4,
+        "raw_samples": [
+          0.69,
+          1.19,
+          0.99,
+          1.09,
+          1.67
+        ]
+      },
+      "corridor_delay": {
+        "mean": 15.88,
+        "std": 1.17,
+        "margin_of_error": 1.45,
+        "ci_95": [
+          14.42,
+          17.33
+        ],
+        "ci_pct_of_mean": 9.2,
+        "raw_samples": [
+          15.11,
+          16.07,
+          14.46,
+          17.53,
+          16.22
+        ]
+      },
+      "completion_rate_pct": 100.0
+    },
+    "rebalanced_gw_north_45": {
+      "description": "Rebalanced Baseline (Current): GW_NORTH reduced to 45 veh/h, 165 veh/h moved onto corridor, total demand = 1800 veh/h",
+      "gw_north_demand_veh_h": 45,
+      "total_demand_rate_veh_h": 1800,
       "total_network_delay": {
         "mean": 57.63,
         "std": 18.0,
@@ -187,6 +253,7 @@
           35.28,
           79.97
         ],
+        "ci_pct_of_mean": 38.8,
         "raw_samples": [
           80.36,
           39.19,
@@ -203,6 +270,7 @@
           1.65,
           4.98
         ],
+        "ci_pct_of_mean": 50.1,
         "raw_samples": [
           3.35,
           2.32,
@@ -219,6 +287,7 @@
           24.24,
           67.27
         ],
+        "ci_pct_of_mean": 47.0,
         "raw_samples": [
           68.5,
           28.56,
@@ -228,57 +297,203 @@
         ]
       },
       "completion_rate_pct": 100.0
-    },
-    "difference": {
-      "total_network_delay": {
-        "mean": -18.36,
-        "std": 21.62,
-        "margin_of_error": 26.84,
-        "ci_95": [
-          -45.2,
-          8.48
-        ],
-        "raw_samples": [
-          12.34,
-          -39.59,
-          -11.02,
-          -38.63,
-          -14.89
-        ]
-      },
-      "feeder_delay": {
-        "mean": -46.36,
-        "std": 4.84,
-        "margin_of_error": 6.01,
-        "ci_95": [
-          -52.37,
-          -40.35
-        ],
-        "raw_samples": [
-          -38.16,
-          -50.82,
-          -46.5,
-          -48.38,
-          -47.93
-        ]
-      },
+    }
+  },
+  "demand_sensitivity_sweep": {
+    "multiplier_0.6": {
+      "multiplier": 0.6,
+      "hourly_demand_rate": 1080,
       "corridor_delay": {
-        "mean": 27.12,
-        "std": 17.52,
-        "margin_of_error": 21.74,
+        "mean": 6.91,
+        "std": 0.15,
+        "margin_of_error": 0.19,
         "ci_95": [
-          5.38,
-          48.87
+          6.72,
+          7.1
         ],
+        "ci_pct_of_mean": 2.7,
         "raw_samples": [
-          50.12,
-          10.44,
-          34.5,
-          8.62,
-          31.94
+          6.93,
+          6.99,
+          7.03,
+          6.95,
+          6.65
         ]
       },
-      "completion_rate_pct": 0.0
+      "network_delay": {
+        "mean": 11.24,
+        "std": 0.27,
+        "margin_of_error": 0.33,
+        "ci_95": [
+          10.91,
+          11.57
+        ],
+        "ci_pct_of_mean": 2.9,
+        "raw_samples": [
+          11.25,
+          11.51,
+          11.17,
+          11.43,
+          10.83
+        ]
+      },
+      "completion_rate_pct": 100.0
+    },
+    "multiplier_0.7": {
+      "multiplier": 0.7,
+      "hourly_demand_rate": 1260,
+      "corridor_delay": {
+        "mean": 9.29,
+        "std": 0.8,
+        "margin_of_error": 0.99,
+        "ci_95": [
+          8.29,
+          10.28
+        ],
+        "ci_pct_of_mean": 10.7,
+        "raw_samples": [
+          9.85,
+          8.69,
+          10.42,
+          8.73,
+          8.74
+        ]
+      },
+      "network_delay": {
+        "mean": 14.84,
+        "std": 0.86,
+        "margin_of_error": 1.06,
+        "ci_95": [
+          13.77,
+          15.9
+        ],
+        "ci_pct_of_mean": 7.2,
+        "raw_samples": [
+          15.32,
+          14.54,
+          16.07,
+          14.31,
+          13.94
+        ]
+      },
+      "completion_rate_pct": 100.0
+    },
+    "multiplier_0.8": {
+      "multiplier": 0.8,
+      "hourly_demand_rate": 1440,
+      "corridor_delay": {
+        "mean": 11.97,
+        "std": 0.59,
+        "margin_of_error": 0.73,
+        "ci_95": [
+          11.24,
+          12.7
+        ],
+        "ci_pct_of_mean": 6.1,
+        "raw_samples": [
+          11.4,
+          11.59,
+          12.9,
+          11.83,
+          12.15
+        ]
+      },
+      "network_delay": {
+        "mean": 18.65,
+        "std": 0.68,
+        "margin_of_error": 0.85,
+        "ci_95": [
+          17.8,
+          19.49
+        ],
+        "ci_pct_of_mean": 4.5,
+        "raw_samples": [
+          18.05,
+          18.38,
+          19.79,
+          18.72,
+          18.29
+        ]
+      },
+      "completion_rate_pct": 100.0
+    },
+    "multiplier_0.9": {
+      "multiplier": 0.9,
+      "hourly_demand_rate": 1620,
+      "corridor_delay": {
+        "mean": 16.58,
+        "std": 1.97,
+        "margin_of_error": 2.44,
+        "ci_95": [
+          14.14,
+          19.02
+        ],
+        "ci_pct_of_mean": 14.7,
+        "raw_samples": [
+          15.27,
+          14.18,
+          18.63,
+          18.51,
+          16.3
+        ]
+      },
+      "network_delay": {
+        "mean": 25.15,
+        "std": 2.17,
+        "margin_of_error": 2.69,
+        "ci_95": [
+          22.46,
+          27.84
+        ],
+        "ci_pct_of_mean": 10.7,
+        "raw_samples": [
+          23.82,
+          22.31,
+          27.51,
+          26.99,
+          25.14
+        ]
+      },
+      "completion_rate_pct": 100.0
+    },
+    "multiplier_1.0": {
+      "multiplier": 1.0,
+      "hourly_demand_rate": 1800,
+      "corridor_delay": {
+        "mean": 45.76,
+        "std": 17.33,
+        "margin_of_error": 21.51,
+        "ci_95": [
+          24.24,
+          67.27
+        ],
+        "ci_pct_of_mean": 47.0,
+        "raw_samples": [
+          68.5,
+          28.56,
+          53.01,
+          28.09,
+          50.62
+        ]
+      },
+      "network_delay": {
+        "mean": 57.63,
+        "std": 18.0,
+        "margin_of_error": 22.34,
+        "ci_95": [
+          35.28,
+          79.97
+        ],
+        "ci_pct_of_mean": 38.8,
+        "raw_samples": [
+          80.36,
+          39.19,
+          67.32,
+          39.52,
+          61.74
+        ]
+      },
+      "completion_rate_pct": 100.0
     }
   },
   "signal_variants": {
@@ -300,6 +515,7 @@
             1798.49,
             1800.71
           ],
+          "ci_pct_of_mean": 0.1,
           "raw_samples": [
             1800,
             1800,
@@ -316,6 +532,7 @@
             -0.71,
             1.51
           ],
+          "ci_pct_of_mean": 277.6,
           "raw_samples": [
             0,
             0,
@@ -337,6 +554,7 @@
             24.24,
             67.27
           ],
+          "ci_pct_of_mean": 47.0,
           "raw_samples": [
             68.5,
             28.56,
@@ -353,6 +571,7 @@
             35.28,
             79.97
           ],
+          "ci_pct_of_mean": 38.8,
           "raw_samples": [
             80.36,
             39.19,
@@ -369,6 +588,7 @@
             1.65,
             4.98
           ],
+          "ci_pct_of_mean": 50.1,
           "raw_samples": [
             3.35,
             2.32,
@@ -385,6 +605,7 @@
             30.21,
             38.15
           ],
+          "ci_pct_of_mean": 11.6,
           "raw_samples": [
             30.1,
             37.7,
@@ -401,6 +622,7 @@
             386.0,
             488.68
           ],
+          "ci_pct_of_mean": 11.7,
           "raw_samples": [
             493.5,
             393.8,
@@ -417,6 +639,7 @@
             73.91,
             176.33
           ],
+          "ci_pct_of_mean": 40.9,
           "raw_samples": [
             180.9,
             81.6,
@@ -433,6 +656,7 @@
             30.12,
             87.88
           ],
+          "ci_pct_of_mean": 49.0,
           "raw_samples": [
             88.5,
             33.2,
@@ -442,19 +666,20 @@
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 230.95,
-          "std": 452.95,
-          "margin_of_error": 562.32,
+          "mean": 35.07,
+          "std": 4.83,
+          "margin_of_error": 6.0,
           "ci_95": [
-            -331.37,
-            793.26
+            29.07,
+            41.07
           ],
+          "ci_pct_of_mean": 17.1,
           "raw_samples": [
-            33.63,
-            25.42,
-            29.13,
-            25.37,
-            1041.18
+            40.31,
+            29.89,
+            35.66,
+            30.36,
+            39.13
           ]
         }
       },
@@ -471,6 +696,7 @@
               123.08,
               125.16
             ],
+            "ci_pct_of_mean": 0.8,
             "raw_samples": [
               123.4,
               124.0,
@@ -492,6 +718,7 @@
               435.57,
               662.95
             ],
+            "ci_pct_of_mean": 20.7,
             "raw_samples": [
               694.3,
               458.0,
@@ -513,6 +740,7 @@
               483.04,
               736.04
             ],
+            "ci_pct_of_mean": 20.8,
             "raw_samples": [
               743.4,
               517.7,
@@ -534,6 +762,7 @@
               390.08,
               410.68
             ],
+            "ci_pct_of_mean": 2.6,
             "raw_samples": [
               413.1,
               399.0,
@@ -572,6 +801,7 @@
             1798.49,
             1800.71
           ],
+          "ci_pct_of_mean": 0.1,
           "raw_samples": [
             1800,
             1800,
@@ -588,6 +818,7 @@
             -0.71,
             1.51
           ],
+          "ci_pct_of_mean": 277.6,
           "raw_samples": [
             0,
             0,
@@ -609,6 +840,7 @@
             26.74,
             60.99
           ],
+          "ci_pct_of_mean": 39.0,
           "raw_samples": [
             53.31,
             30.0,
@@ -625,6 +857,7 @@
             40.3,
             76.36
           ],
+          "ci_pct_of_mean": 30.9,
           "raw_samples": [
             68.32,
             42.83,
@@ -641,6 +874,7 @@
             1.45,
             4.92
           ],
+          "ci_pct_of_mean": 54.5,
           "raw_samples": [
             3.5,
             1.57,
@@ -657,6 +891,7 @@
             30.93,
             37.15
           ],
+          "ci_pct_of_mean": 9.1,
           "raw_samples": [
             32.0,
             36.8,
@@ -673,6 +908,7 @@
             398.25,
             477.27
           ],
+          "ci_pct_of_mean": 9.0,
           "raw_samples": [
             464.4,
             402.8,
@@ -689,6 +925,7 @@
             86.1,
             164.98
           ],
+          "ci_pct_of_mean": 31.4,
           "raw_samples": [
             151.8,
             90.6,
@@ -705,6 +942,7 @@
             36.64,
             82.84
           ],
+          "ci_pct_of_mean": 38.7,
           "raw_samples": [
             75.5,
             38.3,
@@ -714,19 +952,20 @@
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 640.37,
-          "std": 550.52,
-          "margin_of_error": 683.45,
+          "mean": 38.03,
+          "std": 3.01,
+          "margin_of_error": 3.74,
           "ci_95": [
-            -43.08,
-            1323.82
+            34.29,
+            41.78
           ],
+          "ci_pct_of_mean": 9.8,
           "raw_samples": [
-            1043.33,
-            1039.43,
-            1044.47,
-            34.54,
-            40.08
+            41.04,
+            35.46,
+            39.41,
+            34.2,
+            40.06
           ]
         }
       },
@@ -743,6 +982,7 @@
               123.05,
               124.95
             ],
+            "ci_pct_of_mean": 0.8,
             "raw_samples": [
               123.7,
               124.0,
@@ -764,6 +1004,7 @@
               442.4,
               622.28
             ],
+            "ci_pct_of_mean": 16.9,
             "raw_samples": [
               594.5,
               474.1,
@@ -785,6 +1026,7 @@
               487.21,
               697.07
             ],
+            "ci_pct_of_mean": 17.7,
             "raw_samples": [
               646.7,
               503.8,
@@ -806,6 +1048,7 @@
               394.46,
               415.42
             ],
+            "ci_pct_of_mean": 2.6,
             "raw_samples": [
               417.5,
               403.3,
@@ -844,6 +1087,7 @@
             1652.4,
             1732.0
           ],
+          "ci_pct_of_mean": 2.4,
           "raw_samples": [
             1712,
             1711,
@@ -860,6 +1104,7 @@
             68.0,
             147.6
           ],
+          "ci_pct_of_mean": 36.9,
           "raw_samples": [
             88,
             89,
@@ -881,6 +1126,7 @@
             140.8,
             220.15
           ],
+          "ci_pct_of_mean": 22.0,
           "raw_samples": [
             139.52,
             198.98,
@@ -897,6 +1143,7 @@
             151.03,
             229.92
           ],
+          "ci_pct_of_mean": 20.7,
           "raw_samples": [
             149.9,
             208.78,
@@ -913,6 +1160,7 @@
             0.4,
             0.47
           ],
+          "ci_pct_of_mean": 8.0,
           "raw_samples": [
             0.4,
             0.47,
@@ -929,6 +1177,7 @@
             17.75,
             21.81
           ],
+          "ci_pct_of_mean": 10.3,
           "raw_samples": [
             21.9,
             18.9,
@@ -945,6 +1194,7 @@
             670.29,
             822.31
           ],
+          "ci_pct_of_mean": 10.2,
           "raw_samples": [
             671.8,
             778.1,
@@ -961,6 +1211,7 @@
             360.27,
             513.65
           ],
+          "ci_pct_of_mean": 17.6,
           "raw_samples": [
             361.6,
             468.8,
@@ -977,6 +1228,7 @@
             210.42,
             310.46
           ],
+          "ci_pct_of_mean": 19.2,
           "raw_samples": [
             213.8,
             274.8,
@@ -986,19 +1238,20 @@
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 97.04,
-          "std": 10.12,
-          "margin_of_error": 12.56,
+          "mean": 494.19,
+          "std": 903.63,
+          "margin_of_error": 1121.82,
           "ci_95": [
-            84.48,
-            109.61
+            -627.64,
+            1616.01
           ],
+          "ci_pct_of_mean": 227.0,
           "raw_samples": [
-            84.85,
-            112.16,
-            98.36,
-            91.63,
-            98.22
+            76.93,
+            105.51,
+            92.47,
+            85.49,
+            2110.54
           ]
         }
       },
@@ -1015,6 +1268,7 @@
               179.8,
               184.32
             ],
+            "ci_pct_of_mean": 1.2,
             "raw_samples": [
               184.7,
               180.7,
@@ -1036,6 +1290,7 @@
               927.2,
               1313.68
             ],
+            "ci_pct_of_mean": 17.2,
             "raw_samples": [
               927.5,
               1220.6,
@@ -1057,6 +1312,7 @@
               1425.13,
               2013.87
             ],
+            "ci_pct_of_mean": 17.1,
             "raw_samples": [
               1448.0,
               1666.9,
@@ -1078,6 +1334,7 @@
               420.41,
               439.39
             ],
+            "ci_pct_of_mean": 2.2,
             "raw_samples": [
               438.4,
               431.0,
@@ -1116,6 +1373,7 @@
             1799.18,
             1802.42
           ],
+          "ci_pct_of_mean": 0.1,
           "raw_samples": [
             1800,
             1800,
@@ -1132,6 +1390,7 @@
             0.0,
             0.0
           ],
+          "ci_pct_of_mean": 0.0,
           "raw_samples": [
             0,
             0,
@@ -1153,6 +1412,7 @@
             28.66,
             60.58
           ],
+          "ci_pct_of_mean": 35.8,
           "raw_samples": [
             58.34,
             26.68,
@@ -1169,6 +1429,7 @@
             39.76,
             73.91
           ],
+          "ci_pct_of_mean": 30.0,
           "raw_samples": [
             70.61,
             37.61,
@@ -1185,6 +1446,7 @@
             1.48,
             4.68
           ],
+          "ci_pct_of_mean": 51.9,
           "raw_samples": [
             3.01,
             1.68,
@@ -1201,6 +1463,7 @@
             28.29,
             33.91
           ],
+          "ci_pct_of_mean": 9.0,
           "raw_samples": [
             28.6,
             34.2,
@@ -1217,6 +1480,7 @@
             436.6,
             521.12
           ],
+          "ci_pct_of_mean": 8.8,
           "raw_samples": [
             518.6,
             433.6,
@@ -1233,6 +1497,7 @@
             76.39,
             160.73
           ],
+          "ci_pct_of_mean": 35.6,
           "raw_samples": [
             157.8,
             73.3,
@@ -1249,6 +1514,7 @@
             27.0,
             77.96
           ],
+          "ci_pct_of_mean": 48.6,
           "raw_samples": [
             75.8,
             24.9,
@@ -1258,19 +1524,20 @@
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 31.75,
-          "std": 2.13,
-          "margin_of_error": 2.64,
+          "mean": 1237.42,
+          "std": 1084.29,
+          "margin_of_error": 1346.11,
           "ci_95": [
-            29.11,
-            34.39
+            -108.69,
+            2583.53
           ],
+          "ci_pct_of_mean": 108.8,
           "raw_samples": [
-            34.48,
-            29.3,
-            33.13,
-            30.09,
-            31.75
+            2032.97,
+            2024.74,
+            2030.11,
+            48.7,
+            50.58
           ]
         }
       },
@@ -1287,6 +1554,7 @@
               125.77,
               127.83
             ],
+            "ci_pct_of_mean": 0.8,
             "raw_samples": [
               126.2,
               126.5,
@@ -1308,6 +1576,7 @@
               489.5,
               602.38
             ],
+            "ci_pct_of_mean": 10.3,
             "raw_samples": [
               596.8,
               489.8,
@@ -1329,6 +1598,7 @@
               541.04,
               797.96
             ],
+            "ci_pct_of_mean": 19.2,
             "raw_samples": [
               803.3,
               537.9,
@@ -1350,6 +1620,7 @@
               430.57,
               458.91
             ],
+            "ci_pct_of_mean": 3.2,
             "raw_samples": [
               463.0,
               442.1,
@@ -1388,6 +1659,7 @@
             1799.24,
             1800.36
           ],
+          "ci_pct_of_mean": 0.0,
           "raw_samples": [
             1800,
             1800,
@@ -1404,6 +1676,7 @@
             0.0,
             0.0
           ],
+          "ci_pct_of_mean": 0.0,
           "raw_samples": [
             0,
             0,
@@ -1425,6 +1698,7 @@
             31.98,
             66.57
           ],
+          "ci_pct_of_mean": 35.1,
           "raw_samples": [
             60.41,
             33.47,
@@ -1441,6 +1715,7 @@
             43.3,
             78.74
           ],
+          "ci_pct_of_mean": 29.0,
           "raw_samples": [
             70.99,
             44.69,
@@ -1457,6 +1732,7 @@
             1.72,
             4.94
           ],
+          "ci_pct_of_mean": 48.5,
           "raw_samples": [
             2.2,
             2.79,
@@ -1473,6 +1749,7 @@
             32.62,
             39.58
           ],
+          "ci_pct_of_mean": 9.7,
           "raw_samples": [
             33.9,
             39.7,
@@ -1489,6 +1766,7 @@
             374.26,
             451.98
           ],
+          "ci_pct_of_mean": 9.4,
           "raw_samples": [
             437.7,
             373.7,
@@ -1505,6 +1783,7 @@
             93.58,
             171.42
           ],
+          "ci_pct_of_mean": 29.4,
           "raw_samples": [
             156.6,
             93.0,
@@ -1521,6 +1800,7 @@
             42.12,
             85.36
           ],
+          "ci_pct_of_mean": 33.9,
           "raw_samples": [
             75.5,
             41.3,
@@ -1530,19 +1810,20 @@
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 27.45,
-          "std": 2.29,
-          "margin_of_error": 2.85,
+          "mean": 46.95,
+          "std": 3.31,
+          "margin_of_error": 4.11,
           "ci_95": [
-            24.6,
-            30.3
+            42.84,
+            51.06
           ],
+          "ci_pct_of_mean": 8.8,
           "raw_samples": [
-            29.02,
-            24.47,
-            29.33,
-            25.48,
-            28.95
+            47.6,
+            43.19,
+            51.13,
+            44.04,
+            48.78
           ]
         }
       },
@@ -1559,6 +1840,7 @@
               121.43,
               124.13
             ],
+            "ci_pct_of_mean": 1.1,
             "raw_samples": [
               121.9,
               122.3,
@@ -1580,6 +1862,7 @@
               438.73,
               596.31
             ],
+            "ci_pct_of_mean": 15.2,
             "raw_samples": [
               554.7,
               441.5,
@@ -1601,6 +1884,7 @@
               465.54,
               708.86
             ],
+            "ci_pct_of_mean": 20.7,
             "raw_samples": [
               707.3,
               484.3,
@@ -1622,6 +1906,7 @@
               365.95,
               385.81
             ],
+            "ci_pct_of_mean": 2.6,
             "raw_samples": [
               387.7,
               374.7,
@@ -1645,7 +1930,7 @@
     "sensitivity_gw_north_signal": {
       "name": "Sensitivity: Gateway North Signal (Option 1)",
       "role": "Feeder Signal Sensitivity",
-      "description": "Sensitivity comparison signalizing junction cluster_1198163774_... with a 90s plan",
+      "description": "Sensitivity comparison signalizing junction cluster_1198163774_... with an assumed fixed-time 90s plan",
       "signal_count": 9,
       "lscc_active_signals": 7,
       "candidate_signals_verified": false,
@@ -1660,6 +1945,7 @@
             1687.42,
             1719.78
           ],
+          "ci_pct_of_mean": 0.9,
           "raw_samples": [
             1697,
             1725,
@@ -1676,6 +1962,7 @@
             80.19,
             113.01
           ],
+          "ci_pct_of_mean": 17.0,
           "raw_samples": [
             103,
             75,
@@ -1697,6 +1984,7 @@
             145.86,
             174.71
           ],
+          "ci_pct_of_mean": 9.0,
           "raw_samples": [
             141.86,
             167.01,
@@ -1713,6 +2001,7 @@
             153.7,
             182.29
           ],
+          "ci_pct_of_mean": 8.5,
           "raw_samples": [
             149.77,
             174.68,
@@ -1729,6 +2018,7 @@
             0.39,
             0.47
           ],
+          "ci_pct_of_mean": 9.0,
           "raw_samples": [
             0.4,
             0.47,
@@ -1745,6 +2035,7 @@
             19.87,
             21.81
           ],
+          "ci_pct_of_mean": 4.6,
           "raw_samples": [
             21.9,
             20.7,
@@ -1761,6 +2052,7 @@
             672.36,
             739.0
           ],
+          "ci_pct_of_mean": 4.7,
           "raw_samples": [
             670.0,
             711.5,
@@ -1777,6 +2069,7 @@
             362.5,
             429.06
           ],
+          "ci_pct_of_mean": 8.4,
           "raw_samples": [
             359.9,
             401.5,
@@ -1793,6 +2086,7 @@
             212.41,
             259.71
           ],
+          "ci_pct_of_mean": 10.0,
           "raw_samples": [
             216.1,
             229.4,
@@ -1802,19 +2096,20 @@
           ]
         },
         "wall_clock_runtime_seconds": {
-          "mean": 79.44,
-          "std": 12.19,
-          "margin_of_error": 15.13,
+          "mean": 99.56,
+          "std": 7.59,
+          "margin_of_error": 9.42,
           "ci_95": [
-            64.3,
-            94.57
+            90.14,
+            108.98
           ],
+          "ci_pct_of_mean": 9.5,
           "raw_samples": [
-            65.89,
-            75.92,
-            73.37,
-            84.14,
-            97.86
+            91.53,
+            99.45,
+            94.03,
+            101.8,
+            110.97
           ]
         }
       },
@@ -1831,6 +2126,7 @@
               160.7,
               165.94
             ],
+            "ci_pct_of_mean": 1.6,
             "raw_samples": [
               166.8,
               162.5,
@@ -1852,6 +2148,7 @@
               1020.62,
               1103.86
             ],
+            "ci_pct_of_mean": 3.9,
             "raw_samples": [
               1019.3,
               1069.9,
@@ -1873,6 +2170,7 @@
               1386.84,
               1700.52
             ],
+            "ci_pct_of_mean": 10.2,
             "raw_samples": [
               1408.3,
               1404.8,
@@ -1894,6 +2192,7 @@
               390.93,
               413.19
             ],
+            "ci_pct_of_mean": 2.8,
             "raw_samples": [
               414.0,
               397.9,
@@ -1924,6 +2223,7 @@
         9.0
       ],
       "margin_of_error": 10.89,
+      "ci_pct_of_mean": -576.5,
       "exceeds_seed_noise": false
     },
     "variant_C_minus_A_corridor_delay_diff": {
@@ -1933,6 +2233,7 @@
         186.49
       ],
       "margin_of_error": 51.77,
+      "ci_pct_of_mean": 38.4,
       "exceeds_seed_noise": true
     },
     "sensitivity_gw_signal_minus_A_corridor_delay_diff": {
@@ -1941,7 +2242,8 @@
         80.92,
         148.13
       ],
-      "margin_of_error": 33.6
+      "margin_of_error": 33.6,
+      "ci_pct_of_mean": 29.3
     },
     "sensitivity_speed_40_minus_A_corridor_delay_diff": {
       "mean_difference": -1.14,
@@ -1949,7 +2251,8 @@
         -9.34,
         7.06
       ],
-      "margin_of_error": 8.2
+      "margin_of_error": 8.2,
+      "ci_pct_of_mean": -721.8
     },
     "sensitivity_speed_60_minus_A_corridor_delay_diff": {
       "mean_difference": 3.52,
@@ -1957,7 +2260,8 @@
         -4.66,
         11.7
       ],
-      "margin_of_error": 8.18
+      "margin_of_error": 8.18,
+      "ci_pct_of_mean": 232.4
     }
   }
 }

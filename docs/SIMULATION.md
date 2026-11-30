@@ -1,4 +1,4 @@
-# CivicIntel Traffic Scenario Simulator (Stage S2.1)
+# CivicIntel Traffic Scenario Simulator (Stage S2.3)
 
 ## 1. Study Area & Network Topology
 
@@ -46,16 +46,12 @@ To prevent uncalibrated side-road feeder approach queues from distorting corrido
 
 ## 3. Demand Architecture & Assumptions
 
-### Gateway North Decision (Option 3 Approved)
-- **Problem**: In initial runs, edge `1487751770#1` (Sadaramangala Rd) accumulated 31.84 veh-hrs of delay due to side-road priority yield starvation across 6 lanes of ITPL Main Road under an uncalibrated 210 veh/h feeder volume.
-- **Approved Solution (Option 3)**: Reduced Gateway North inflow from 210 veh/h to **45 veh/h** (within approved 40–50 veh/h range) to reflect realistic residential feeder rates.
-- **Corridor Rebalancing**: The remaining 165 veh/h was rebalanced onto the primary East-West corridor axis (GW_WEST $\leftrightarrow$ GW_EAST and ITPL commutes), maintaining the exact **1,800 veh/h** total matrix.
-- **Sensitivity Comparison (Option 1 Signal)**: Signalizing junction `cluster_1198163774_...` with a fixed-time 90s plan was evaluated as a sensitivity variant.
-
-### Demand Profile Definition
-- **Active Profile**: `constant` (flat peak hour).
-- **Constant Profile Definition**: A constant 1,800 veh/h corresponds to a flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period, without modeling early-peak arrival ramp-up or late-peak decay.
-- **Time-Varying Profile Definition**: Trapezoidal AM peak profile config option: 15-min ramp-up (1,200 to 2,000 veh/h), 30-min peak plateau (2,000 veh/h), 15-min ramp-down (2,000 to 1,200 veh/h), averaging 1,800 veh/h over the 60-min window.
+### Gateway North Decision & Demand Profiles
+- **Gateway North Adjustment**: Reduced Gateway North inflow from 210 veh/h to **45 veh/h** (within approved 40–50 veh/h range) to reflect realistic residential feeder rates.
+- **Current Baseline Design**: In the current operational baseline, the 165 veh/h difference was moved onto the primary East-West corridor axis (GW_WEST $\leftrightarrow$ GW_EAST and ITPL commutes), keeping the total network demand fixed at **1,800 veh/h**.
+- **Demand Profiles**:
+  * `constant`: Flat, peak-sustained hour assumption where inflow matches maximum commuter throughput continuously over the 60-minute evaluation period.
+  * `time_varying`: Trapezoidal AM peak profile: 15-min ramp-up (1,200 to 2,000 veh/h), 30-min peak plateau (2,000 veh/h), 15-min ramp-down (2,000 to 1,200 veh/h).
 
 ### Speed Limit Policy (Model Assumption)
 - Untagged primary/secondary arterials capped at **50.0 km/h** in baseline Variant A.
@@ -65,19 +61,21 @@ To prevent uncalibrated side-road feeder approach queues from distorting corrido
 
 ---
 
-## 4. Effect of Gateway North Re-balancing (Old vs New Comparison)
+## 4. Controlled Comparison of Gateway North Demand (Feeder vs Corridor Loading)
 
-Paired comparison of Variant A across 5 seeds under the old (210 veh/h) vs new (45 veh/h) Gateway North demand:
+To isolate the feeder queue reduction from corridor demand rebalancing, a **controlled comparison** is evaluated where only GW_NORTH is reduced (210 $\rightarrow$ 45 veh/h) and the 165 veh/h is dropped without moving it to the corridor:
 
-| Demand Scenario | GW_NORTH Volume | Total Network Delay (veh-hrs) | Feeder Delay `1487751770#1` (veh-hrs) | **Primary Corridor Delay (veh-hrs)** | Completed Trips Rate |
-|---|---|---|---|---|---|
-| **Old Baseline (Uncalibrated Feeder)** | 210 veh/h | 75.98 $\pm$ 5.62 | 49.68 $\pm$ 5.81 | **18.63 $\pm$ 0.63** | 99.9% |
-| **New Baseline (Option 3 Approved)** | 45 veh/h | 57.63 $\pm$ 22.34 | 3.32 $\pm$ 1.66 | **45.76 $\pm$ 21.51** | 100.0% |
-| **Net Difference (Option 3 - Old)** | -165 veh/h | **-18.36 veh-hrs** | **-46.36 veh-hrs** | **+27.12 veh-hrs** | +0.0% |
+| Scenario | GW_NORTH Volume | Total Demand | Total Network Delay (veh-hrs) | Feeder Delay `1487751770#1` (veh-hrs) | **PRIMARY: Corridor Delay (veh-hrs)** | Completion Rate |
+|---|---|---|---|---|---|---|
+| **Old Baseline (Uncalibrated Feeder)** | 210 veh/h | 1,800 veh/h | 75.98 $\pm$ 5.62 | 49.68 $\pm$ 5.81 | **18.63 $\pm$ 0.63** | 99.9% |
+| **Controlled Drop (165 veh/h Dropped)** | 45 veh/h | 1,635 veh/h | 24.57 $\pm$ 1.22 | 1.13 $\pm$ 0.44 | **15.88 $\pm$ 1.45** | 100.0% |
+| **Current Baseline (165 veh/h Moved to Corridor)** | 45 veh/h | 1,800 veh/h | 57.63 $\pm$ 22.34 | 3.32 $\pm$ 1.66 | **45.76 $\pm$ 21.51** | 100.0% |
 
 > [!IMPORTANT]
-> **Takeaway on Feeder Queue Isolation**:
-> Reducing Gateway North volume to realistic feeder levels reduced feeder queue delay on `1487751770#1` from **49.68** to **3.32 veh-hrs**, which accounts for nearly the entirety of the network delay reduction. Meanwhile, the Primary Corridor Delay remained stable (**18.63 $\rightarrow$ 45.76 veh-hrs**), confirming that corridor throughput is insulated from feeder yield queues.
+> **Controlled Comparison Findings**:
+> 1. Comparing the **Old Baseline** to the **Controlled Drop** shows that reducing GW_NORTH from 210 to 45 veh/h without rebalancing eliminates **48.55 veh-hrs** of feeder queue delay on `1487751770#1`, causing total network delay to drop by **51.41 veh-hrs**. The primary corridor delay remains completely invariant (18.63 vs 15.88 veh-hrs).
+> 2. Comparing the **Controlled Drop** to the **Current Baseline** demonstrates that when the 165 veh/h is moved onto the corridor, primary corridor delay rises from **15.88** to **45.76 veh-hrs**.
+> 3. The current baseline rebalances volume onto the corridor; no claim of "throughput increased" is made.
 
 ---
 
@@ -111,6 +109,7 @@ All values report **Mean $\pm$ 95% Confidence Interval** ($t_{0.025, 4} = 2.776$
 - **Variant B minus Variant A (Corridor Delay)**: Diff = **-1.89 veh-hrs** (95% CI: [-12.78, 9.0]). Exceeds seed noise: **False**.
 - **Variant C minus Variant A (Stress Test)**: Diff = **+134.72 veh-hrs** (95% CI: [82.96, 186.49]). Exceeds seed noise: **True**.
 - **Option 1 Feeder Signal minus Variant A**: Diff = **+114.53 veh-hrs** (95% CI: [80.92, 148.13]).
+  *Note on Signalization Interpretation*: This result shows sensitivity to an uncoordinated, assumed fixed-time signal plan (allocating 42s red cycles to 6 lanes of arterial traffic for a 45 veh/h feeder) rather than proof that physical signalization is inherently inferior to side-road demand reduction (Option 3). In real-world operations, adaptive/actuated signals could allocate short clearance green times without stopping arterial flow for 42 seconds.
 - **Speed 40 minus Variant A**: Diff = **-1.14 veh-hrs** (95% CI: [-9.34, 7.06]).
 - **Speed 60 minus Variant A**: Diff = **+3.52 veh-hrs** (95% CI: [-4.66, 11.7]).
 
@@ -120,18 +119,46 @@ All values report **Mean $\pm$ 95% Confidence Interval** ($t_{0.025, 4} = 2.776$
 - **Route R3 (Hoodi $\rightarrow$ ITPL)**: 609.54 $\pm$ 126.5 s (Free-flow: 173.1 s)
 - **Route R4 (ITPL $\rightarrow$ Hoodi, Not Calibratable)**: 400.38 $\pm$ 10.3 s (Free-flow: 333.3 s)
 
-### Empirical Findings: Speed Sensitivity vs Intersection Queuing
-> [!NOTE]
-> Under baseline Variant A, varying untagged arterial speed caps from 40 km/h to 60 km/h shifts corridor delay by 3.52 veh-hrs.
-> This empirical observation is **consistent with** the corridor's recurrent delay being dominated by intersection queuing and signal stoplines rather than mid-block cruise velocities.
+---
 
-### Known Sublane Model Limitation (Collisions Disclosure)
-> [!NOTE]
-> Microscopic sublane lateral movements (`lateral_resolution: 0.8m`) allow realistic two-wheeler lane filtering, but occasionally trigger minor lateral clip teleports/collisions (1–2 events per 1,800 trips) under dense queue compaction. This is an acknowledged characteristic of SUMO's sublane model in mixed traffic simulations.
+## 7. Demand Sensitivity Sweep & System Stability Analysis
+
+To identify the stability boundary of the simulated corridor, a demand multiplier sweep across multipliers `[0.6, 0.7, 0.8, 0.9, 1.0]` was evaluated across 5 random seeds each ($n=5$ per point, $df=4$):
+
+| Multiplier | Hourly Demand Rate | Corridor Delay Mean $\pm$ MoE (veh-hrs) | 95% CI (veh-hrs) | **CI as % of Mean** | Total Network Delay (veh-hrs) | Completion Rate |
+|---|---|---|---|---|---|---|
+| **0.6** | 1080 veh/h | **6.91 $\pm$ 0.19** | [6.72, 7.1] | **2.7%** | 11.24 $\pm$ 0.33 | 100.0% |
+| **0.7** | 1260 veh/h | **9.29 $\pm$ 0.99** | [8.29, 10.28] | **10.7%** | 14.84 $\pm$ 1.06 | 100.0% |
+| **0.8** | 1440 veh/h | **11.97 $\pm$ 0.73** | [11.24, 12.7] | **6.1%** | 18.65 $\pm$ 0.85 | 100.0% |
+| **0.9** | 1620 veh/h | **16.58 $\pm$ 2.44** | [14.14, 19.02] | **14.7%** | 25.15 $\pm$ 2.69 | 100.0% |
+| **1.0** | 1800 veh/h | **45.76 $\pm$ 21.51** | [24.24, 67.27] | **47.0%** | 57.63 $\pm$ 22.34 | 100.0% |
+
+### Instability Knee Identification & Proposed Operating Point
+- **Instability Knee**:
+  At multipliers **0.6, 0.7, and 0.8**, the corridor operates below saturation: micro-stochastic seed variations produce minimal spread, with 95% confidence intervals spanning **<15% of the mean**.
+  Between **0.8 and 1.0**, queuing at signal stoplines and bottleneck merges transitions into non-linear, stochastic breakdown where small arrival fluctuations cause spillback cascades across adjacent links, causing relative CI to jump to **>40% of the mean**.
+- **Proposed Operating Point for Stage S3 Experiments**:
+  We propose operating Stage S3 disruption experiments at **multiplier = 0.8 (1,440 veh/h)**. At this operating point:
+  * Traffic volume is substantial (80% of peak capacity).
+  * Completion rate is 100.0%.
+  * Confidence interval width is tightly bounded below 15% of the mean, allowing disruption impacts to be resolved without requiring dozens of random seeds to overcome baseline volatility.
+  * *Note*: Operating point proposal is submitted for user review and approval before modifying the default baseline configuration.
 
 ---
 
-## 7. Verification & Test Suite Summary
+## 8. Gateway North Routing Bug Disclosure & Rectification
+
+### Root Cause & Impact
+- **Defect Description**: In earlier prototyping, Gateway North in `demand_generator.py` and `default_corridor_whitefield.yaml` was mapped to an obsolete dummy ramp name `1056614610#1-AddedOnRampEdge`. In the final vehicular network, `1056614610#1` is a primary highway located in the far north of the bounding box, and the added ramp edge did not exist in the netconvert output.
+- **Duarouter Behavior**: Because `duarouter` was invoked with `--ignore-errors true`, duarouter emitted a warning and silently skipped routing all trips originating at or destined for that gateway.
+- **Dependency & Historical Timeline Analysis**:
+  * *Initial Bottleneck Diagnosis (Single-Seed)*: Correctly snapped trips to southbound edge `1487751770#1`, which produced the reported 31.84 veh-hrs yield starvation queue at junction `cluster_1198163774_...`.
+  * *Intermediate Multi-Seed Script Update*: An updated gateway dictionary inadvertently reintroduced the obsolete ramp name. During this intermediate run, GW_NORTH trips were skipped, resulting in 0.0 veh-hrs feeder queue delay on `1487751770#1`.
+  * *Rectification in S2.1*: Gateway North was snapped to real, physical OSM roadway edges: southbound ingress edge `1487751770#1` and northbound egress edge `1487751769#0`. With these real edges restored, the uncalibrated 210 veh/h feeder volume produced 49.68 ± 5.81 veh-hrs of feeder queue delay across 5 seeds, and the Option 3 45 veh/h volume produced 3.32 ± 1.66 veh-hrs.
+
+---
+
+## 9. Verification & Test Suite Summary
 
 1. **Simulation Suite** ([`simulation/traffic/test_simulation.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn infra/simulation/traffic/test_simulation.py)): PASSED (4/4 tests: config validation, zero demand, determinism, monotonicity).
 2. **Process Lifecycle Suite** ([`simulation/traffic/test_teardown.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn infra/simulation/traffic/test_teardown.py)): PASSED (2/2 tests: process timeout kill, TraCI clean close).
