@@ -92,10 +92,19 @@ signals:
 demand:
   closed_system_design:
     description: "Closed-system demand architecture using boundary gateway entry/exit edges and internal tech-park gates"
+    demand_rate_veh_per_hour: 1800
+    simulation_duration_seconds: 3600
     directional_bias: "Inbound to ITPL during morning peak (AM), outbound during evening peak (PM)"
     peak_composition:
-      through_traffic_share: 0.60
-      tech_park_commute_share: 0.40
+      through_traffic_trips: 1100
+      through_traffic_share: 0.611
+      tech_park_inbound_commute_trips: 600
+      tech_park_outbound_and_internal_trips: 100
+      total_tech_park_related_trips: 700
+      total_tech_park_related_share: 0.389
+    routing:
+      method: "static_shortest_path_duarouter"
+      limitation: "Static shortest-path routing assumes fixed vehicle paths without dynamic en-route re-routing in response to emergent downstream congestion waves."
     boundary_gateways:
       east_hope_farm:
         entry_edges: ["1196267096", "133631823#8"]

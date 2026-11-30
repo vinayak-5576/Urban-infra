@@ -241,10 +241,20 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
 
     # Write OD matrix summary JSON
     summary_path = "simulation/traffic/scenarios/od_matrix_summary.json"
+    
+    # Calculate detailed gateway and tech-park splits
+    through_count = sum(c for k, c in od_summary_counts.items() if "ITPL" not in k)
+    inbound_tech_park = sum(c for k, c in od_summary_counts.items() if k.endswith("-> ITPL_MAIN") or k.endswith("-> ITPL_BACK"))
+    outbound_tech_park = sum(c for k, c in od_summary_counts.items() if (k.startswith("ITPL_MAIN ->") or k.startswith("ITPL_BACK ->")) and "ITPL" not in k.split("->")[1])
+    internal_tech_park = sum(c for k, c in od_summary_counts.items() if k.startswith("ITPL_") and k.endswith("ITPL_BACK"))
+    
     od_meta = {
         "total_vehicles": len(trips),
         "simulation_duration_seconds": sim_duration,
+        "demand_rate_vehicles_per_hour": len(trips) / (sim_duration / 3600.0),
         "demand_multiplier": multiplier,
+        "routing_method": "static_shortest_path_duarouter",
+        "routing_limitation": "Static shortest-path routing does not model dynamic en-route re-routing in response to downstream congestion or queues.",
         "vehicle_type_counts": {
             vt: sum(1 for v in trips if v["type"] == vt) for vt in vtype_choices
         },
@@ -253,8 +263,11 @@ def generate_demand(config_path=DEFAULT_CONFIG_PATH, output_routes_path=None, se
         },
         "od_pair_trip_counts": od_summary_counts,
         "gateway_summary": {
-            "through_traffic_trips": sum(c for k, c in od_summary_counts.items() if "ITPL" not in k),
-            "tech_park_commute_trips": sum(c for k, c in od_summary_counts.items() if "ITPL" in k)
+            "through_traffic_trips": through_count,
+            "tech_park_inbound_trips": inbound_tech_park,
+            "tech_park_outbound_trips": outbound_tech_park,
+            "tech_park_internal_trips": internal_tech_park,
+            "total_tech_park_related_trips": inbound_tech_park + outbound_tech_park + internal_tech_park
         }
     }
     with open(summary_path, "w", encoding="utf-8") as f:
