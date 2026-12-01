@@ -9,6 +9,8 @@ At least one lane must remain open on any disrupted link.
 """
 
 import os
+import random
+import socket
 import sys
 import time
 import math
@@ -321,8 +323,38 @@ def run_traci_simulation(
     disruption_removed = False
     base_edge_speed = None
 
-    traci.start(cmd, port=port, label=label)
-    conn = traci.getConnection(label)
+    def _pick_free_port(preferred: Optional[int] = None) -> int:
+        if preferred is not None:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                try:
+                    s.bind(("127.0.0.1", preferred))
+                    return preferred
+                except OSError:
+                    pass
+        for _ in range(20):
+            candidate = random.randint(18000, 29000)
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                try:
+                    s.bind(("127.0.0.1", candidate))
+                    return candidate
+                except OSError:
+                    continue
+        return sumolib.miscutils.getFreeSocketPort()
+
+    last_err = None
+    conn = None
+    for attempt in range(5):
+        chosen_port = _pick_free_port(port if attempt == 0 else None)
+        try:
+            traci.start(cmd, port=chosen_port, label=label)
+            conn = traci.getConnection(label)
+            break
+        except traci.exceptions.FatalTraCIError as exc:
+            last_err = exc
+            time.sleep(0.3 + random.uniform(0.0, 0.5))
+    if conn is None:
+        raise last_err if last_err else RuntimeError("Failed to start TraCI connection.")
+
     try:
         step = 0
         while conn.simulation.getMinExpectedNumber() > 0 and step < sim_duration:
