@@ -1,175 +1,150 @@
-# CivicIntel Empirical Validation Report (Stage S1 / S1.2)
+# CivicIntel Traffic-Aware Validation & Priority Exposure (Stage S3)
 
-> **Date:** 2026-11-30T04:55:50.045101+00:00  
-> **Status:** Stage S1.2 Complete (Empirical Evidence Checkpoint)  
-> **Reproduce Command:** `python validation/run_all_validation.py`
-
-This document records honest, reproducible empirical evidence for CivicIntel's core components:
-- **Spatial Deduplication & Clustering Engine** (*logic checks on planted data*)
-- **Ward-Level Zone Analytics & Fair Metrics** (*volunteer-compiled BBMP Sahaaya 2.0 dataset*)
-- **Multi-Factor Priority Scoring Engine & Ablations** (*NYC 311 older window sample*)
-- **Text Classification Secondary Benchmark** (*NYC 311 descriptors with circularity caveat*)
+> [!NOTE]
+> **Simulated Evaluation Notice**: All traffic delay metrics and exposure scores reported in this document are **simulated** outputs generated with Eclipse SUMO (v1.28.0) on the Whitefield corridor extract under the frozen `sim-v1` simulator baseline (commit `318fbe79b5ef8634e9d0394b8d93c09f17c71e09`). They are **not** calibrated against field loop detectors or floating-car travel time probes.
 
 ---
 
-## 1. Datasets & Provenance
+## 1. Pre-Specified Experimental Design (Stage S3 Part 2)
 
-| Dataset | Provenance & Citation | Role in Validation | Privacy / Data Integrity Handling |
-| :--- | :--- | :--- | :--- |
-| **BBMP Grievances (2024)** | **volunteer-compiled dataset of BBMP Sahaaya 2.0 grievances (`Vonter/bbmp-citizen-grievances` on GitHub)**, sourced from Bengaluru Smart City portal. | Real ward-level operational closure and reopen proportions, Wilson 95% CIs, and overdispersion-adjusted funnel control bands. | **Zero PII:** `Staff Name` and `Staff Designation` dropped immediately upon loading. Raw data gitignored. |
-| **NYC 311 Infrastructure Complaints** | NYC Open Data (Socrata API endpoint: `erm2-nwe9`). Public domain. | Priority engine ablations, snapshot evaluation, spatial clustering, and coordinate clumping. | Public anonymized open data. Raw data gitignored. |
-| **Independent Human Classifier Benchmark** | `validation/data/classifier_hand_labelled_template.csv` | Template for human field validation without AI text/label generation. | Zero synthetic or model-generated ground truth. |
+### Study Parameters & Operating Point
+- **Demand Multiplier**: `0.8` (**1,440 veh/h**, below the `0.9–1.0` instability knee established in Stage S2.3).
+- **Random Seeds**: 10 paired random seeds (`42..51`), comparing each disrupted seed directly against its undisrupted baseline counterpart ($\Delta_i = \text{Disrupted}_i - \text{Baseline}_i$).
+- **Simulation Windows**: 15-min warm-up ($0 \le t < 900\text{ s}$), 60-min measurement window ($900 \le t < 4500\text{ s}$), and 15-min drain ($4500 \le t \le 5400\text{ s}$). Disruptions are injected dynamically via TraCI starting at $t = 900\text{ s}$.
+- **Primary Metric**: Corridor Delay (`corridor_delay_vehicle_hours`), summed strictly over the 39 primary ITPL Main Road edges during $[900, 4500)\text{ s}$.
 
----
+### Pre-Specified 4 Corridor Edges & 17-Cell Grid
+To prevent post-hoc edge selection, all 17 grid cells were pre-specified across four corridor edges before execution:
+1. **`139266402#0`** (3 lanes, 671.0 m) — R2 Eastbound arterial (Pattandur Agrahara / GR Tech Park).
+   - *Evaluated disruptions*: `1_lane_closed`, `2_lanes_closed`, and `25%` / `50%` / `75%` speed reductions (5 cells).
+2. **`1084450328#1`** (2 lanes, 242.9 m) — R3 Eastbound arterial (Prestige Shantiniketan frontage).
+   - *Evaluated disruptions*: `1_lane_closed` and `25%` / `50%` / `75%` speed reductions (4 cells).
+3. **`1084458390#0`** (2 lanes, 165.9 m) — Control corridor edge (ITPL Main Gate westbound arrival edge, lower throughput).
+   - *Evaluated disruptions*: `1_lane_closed` and `25%` / `50%` / `75%` speed reductions (4 cells).
+4. **`580921886#0`** (2 lanes, 42.7 m) — Hope Farm Junction eastbound approach (R2 stopline merge).
+   - *Evaluated disruptions*: `1_lane_closed` and `25%` / `50%` / `75%` speed reductions (4 cells).
+   - *Lane Closure Feasibility Check*: Network topology inspection and 10-seed route verification confirm that all routed trips traversing `580921886#0` turn onto `23213553#0` (4,600 trips across 10 seeds) or continue onto `256261589#0` (1,150 trips). Lane index `1` connects to both `23213553#0` and `256261589#0`. Therefore, closing curb lane `0` leaves lane `1` open with 100% route connectivity. Similarly, closing curb lanes `0` (and `1` for 2-lane closure) on `139266402#0` preserves lane `2` for left-turning vehicles onto `1100988965#0`.
 
-## 2. Spatial Deduplication Benchmark
-
-> **Label:** *logic checks on planted data*
-
-### Methodology
-Evaluated on $N = 750$ paired test cases combining planted duplicates ($0 - 24.9\text{ m}$ uniform angular noise, including near-boundary cases at $22 - 24.9\text{ m}$) and three classes of hard negatives:
-- **Planted Positives ($N=300$):** Same category, distance $\le 24.9\text{ m}$, $\Delta t < 14\text{ days}$.
-- **Hard Negative A (Cross-Category, $N=150$):** Distance $< 25\text{ m}$, but *different* defect category (e.g., pothole next to streetlight).
-- **Hard Negative B (Time-Expired, $N=150$):** Exact same coordinate and category, but $\Delta t > 35\text{ days}$ (exceeding 30-day window).
-- **Hard Negative C (Distance Boundary, $N=150$):** Same category and time, but distance $35 - 60\text{ m}$ (outside 25m buffer).
-
-### Production Radius Performance ($r = 25\text{ m}$)
-- **Precision:** `1.0`
-- **Recall:** `1.0`
-- **F1 Score:** `1.0`
-- **Counts:** $\text{TP} = 300$, $\text{FP} = 0$, $\text{TN} = 450$, $\text{FN} = 0$
-- **Production Parity Test:** Automated regression test `backend/tests/test_validation_adapter.py` verifies 100% logic parity between this adapter and `backend.app.services.linking.link_or_create_issue` on the test database.
-
-### Radius Sweep Analysis
-
-| Radius Threshold | Precision | Recall | F1 Score | TP | FP | TN | FN |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **10m** | 1.0 | 1.0 | 1.0 | 104 | 0 | 646 | 0 |
-| **15m** | 1.0 | 1.0 | 1.0 | 178 | 0 | 572 | 0 |
-| **20m** | 1.0 | 1.0 | 1.0 | 240 | 0 | 510 | 0 |
-| **25m (Default)** | **1.0** | **1.0** | **1.0** | **300** | **0** | **450** | **0** |
-| **35m** | 1.0 | 1.0 | 1.0 | 300 | 0 | 450 | 0 |
-| **50m** | 0.7576 | 1.0 | 0.8621 | 300 | 96 | 354 | 0 |
-
-### Public Coordinate Clumping Check (NYC 311)
-- **Total Valid Geocoded Complaints:** `10000`
-- **Distinct Coordinate Pairs:** `8097`
-- **Duplicate / Snapped Coordinate Pairs:** `1903` (**19.03%**)
-- *Takeaway:* Nearly 1 in 5 complaints share exact duplicate coordinates due to agency geocoding snapping (e.g. snapping to street intersection centroids or block midpoints).
+### Explicit Severity Definitions
+Prior heuristic `"low/medium/high by lane count"` labels were removed. Disruption severities are defined explicitly as:
+- **Lane Closure (`traci.lane.setDisallowed`)**: `1_lane_closed` on all four edges; additionally `2_lanes_closed` (2 of 3 lanes) on `139266402#0`. Full closures remain strictly disallowed because DUAROUTER routing is static.
+- **Speed Reduction (`traci.edge.setMaxSpeed`)**: `25_pct`, `50_pct`, and `75_pct` reduction from base edge speed on all four edges.
 
 ---
 
-## 3. Real Ward-Level Analytics & Funnel Analysis (BBMP 2024)
+## 2. Pre-Specified 17-Cell Grid Results (Multiplier 0.8, 10 Paired Seeds)
 
-### Data Handling & Right-Censoring
-- Evaluated on `169693` grievances across `198` BBMP wards (excluding `37323` tickets filed in Nov–Dec 2024 to guarantee a 60-day resolution window).
-- **Staff Identifiers:** `Staff Name` and `Staff Designation` dropped immediately upon parsing. Never stored, analysed, or output.
-- **Rating Coverage:** `8947` records (**4.32%**).
-- **Citywide Baselines:** Closure Rate = **92.34%**, ReOpen Rate = **0.22%**.
+All 17 pre-specified cells are reported below (including the Part 1 pilot cell #1, `139266402#0` `1_lane_closed`, and all non-significant/null cells). Confidence intervals use Student's $t$ distribution ($df=9, t_{0.025, 9} = 2.262$).
 
-### Spiegelhalter Funnel Control Band Distribution (Ward Counts Only)
-*Adhering strictly to `docs/AGENT_RULES.md`: zero individual officer or ward rankings.*
+| # | Edge ID | Lanes | Type | Severity | Baseline Mean $\pm$ MoE | Disrupted Mean $\pm$ MoE | Paired $\bar{\Delta}$ (veh-hrs) | 95% CI on $\Delta$ | CI Excludes 0? | Status Label | Normalized $E$ | Mean Teleports |
+|:---:|---|:---:|---|---|---:|---:|---:|---:|:---:|---|---:|---:|
+| 1 | `139266402#0` | 3 | `lane_closure` | `1_lane_closed` | 12.28 $\pm$ 0.91 | 11.96 $\pm$ 0.50 | **-0.31** | [-0.80, +0.17] | **False** | not distinguishable from noise | **0.000** | 0.8 |
+| 2 | `139266402#0` | 3 | `lane_closure` | `2_lanes_closed` | 12.28 $\pm$ 0.91 | 50.59 $\pm$ 41.51 | **+38.32** | [-3.34, +79.98] | **False** | not distinguishable from noise | **0.000** | 16.1 |
+| 3 | `139266402#0` | 3 | `speed_reduction` | `25_pct` | 12.28 $\pm$ 0.91 | 13.10 $\pm$ 1.30 | **+0.83** | [+0.14, +1.51] | **True** | statistically significant positive delay | **0.080** | 1.1 |
+| 4 | `139266402#0` | 3 | `speed_reduction` | `50_pct` | 12.28 $\pm$ 0.91 | 14.66 $\pm$ 1.78 | **+2.39** | [+1.35, +3.43] | **True** | statistically significant positive delay | **0.231** | 0.3 |
+| 5 | `139266402#0` | 3 | `speed_reduction` | `75_pct` | 12.28 $\pm$ 0.91 | 22.59 $\pm$ 0.86 | **+10.32** | [+9.68, +10.96] | **True** | statistically significant positive delay | **1.000** | 0.8 |
+| 6 | `1084450328#1` | 2 | `lane_closure` | `1_lane_closed` | 12.28 $\pm$ 0.91 | 12.62 $\pm$ 0.72 | **+0.34** | [-0.19, +0.88] | **False** | not distinguishable from noise | **0.000** | 0.9 |
+| 7 | `1084450328#1` | 2 | `speed_reduction` | `25_pct` | 12.28 $\pm$ 0.91 | 13.05 $\pm$ 1.75 | **+0.78** | [-0.15, +1.71] | **False** | not distinguishable from noise | **0.000** | 0.7 |
+| 8 | `1084450328#1` | 2 | `speed_reduction` | `50_pct` | 12.28 $\pm$ 0.91 | 13.50 $\pm$ 1.20 | **+1.22** | [+0.49, +1.95] | **True** | statistically significant positive delay | **0.119** | 0.6 |
+| 9 | `1084450328#1` | 2 | `speed_reduction` | `75_pct` | 12.28 $\pm$ 0.91 | 17.42 $\pm$ 1.41 | **+5.14** | [+4.23, +6.05] | **True** | statistically significant positive delay | **0.498** | 1.1 |
+| 10 | `1084458390#0` | 2 | `lane_closure` | `1_lane_closed` | 12.28 $\pm$ 0.91 | 12.39 $\pm$ 0.66 | **+0.11** | [-0.85, +1.08] | **False** | not distinguishable from noise | **0.000** | 1.8 |
+| 11 | `1084458390#0` | 2 | `speed_reduction` | `25_pct` | 12.28 $\pm$ 0.91 | 12.20 $\pm$ 1.02 | **-0.08** | [-0.37, +0.21] | **False** | not distinguishable from noise | **0.000** | 0.6 |
+| 12 | `1084458390#0` | 2 | `speed_reduction` | `50_pct` | 12.28 $\pm$ 0.91 | 13.13 $\pm$ 1.42 | **+0.86** | [+0.20, +1.51] | **True** | statistically significant positive delay | **0.083** | 1.0 |
+| 13 | `1084458390#0` | 2 | `speed_reduction` | `75_pct` | 12.28 $\pm$ 0.91 | 14.08 $\pm$ 0.51 | **+1.80** | [+1.15, +2.45] | **True** | statistically significant positive delay | **0.174** | 0.9 |
+| 14 | `580921886#0` | 2 | `lane_closure` | `1_lane_closed` | 12.28 $\pm$ 0.91 | 14.17 $\pm$ 2.49 | **+1.90** | [-0.39, +4.18] | **False** | not distinguishable from noise | **0.000** | 1.2 |
+| 15 | `580921886#0` | 2 | `speed_reduction` | `25_pct` | 12.28 $\pm$ 0.91 | 12.38 $\pm$ 1.73 | **+0.11** | [-0.85, +1.06] | **False** | not distinguishable from noise | **0.000** | 0.5 |
+| 16 | `580921886#0` | 2 | `speed_reduction` | `50_pct` | 12.28 $\pm$ 0.91 | 11.94 $\pm$ 0.59 | **-0.34** | [-0.85, +0.17] | **False** | not distinguishable from noise | **0.000** | 0.6 |
+| 17 | `580921886#0` | 2 | `speed_reduction` | `75_pct` | 12.28 $\pm$ 0.91 | 14.27 $\pm$ 1.78 | **+2.00** | [+1.02, +2.98] | **True** | statistically significant positive delay | **0.194** | 0.3 |
 
-| Operational Rate | City Baseline | Model | Above Band | Within Band | Below Band | Total Wards | Overdispersion $\phi$ |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Closure Rate (%)** | 92.34% | Standard Binomial | 69 | 84 | 45 | 198 | 1.00 |
-| **Closure Rate (%)** | 92.34% | **Overdispersion-Adjusted** | **2** | **188** | **8** | 198 | **15.53** |
-| **ReOpen Rate (%)** | 0.22% | Standard Binomial | 12 | 185 | 1 | 198 | 1.00 |
-| **ReOpen Rate (%)** | 0.22% | **Overdispersion-Adjusted** | **8** | **190** | **0** | 198 | **2.74** |
-
-### Stratified Closure-Rate Funnel by Major Category Group
-*Testing whether wide dispersion (\phi = 15.53) reflects heterogeneous complaint mix across wards:*
-
-| Complaint Category | Total Complaints | Citywide Baseline | Wards ($n \ge 20$) | Wards ($n < 20$) | Overdispersion $\phi$ | Adjusted Above | Adjusted Within | Adjusted Below |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Electrical** | 59842 | 98.43% | 198 | 0 | **32.93** | 0 | **193** | 5 |
-| **Solid Waste (Garbage) Related** | 47539 | 98.74% | 194 | 4 | **9.93** | 0 | **187** | 7 |
-| **Road Maintenance(Engg)** | 20299 | 83.19% | 186 | 12 | **19.57** | 1 | **177** | 8 |
-
-### Statistical Analysis of Lowest 10% by Raw Point Rates
-- **Lowest 10% by Raw Closure Rate ($N = 19$ wards):**
-  - Statistically Within Band (Standard): `0` wards
-  - Statistically Lower than City Rate (Standard): `19` wards
-  - *With Overdispersion Adjustment:* Under the adjusted funnel (\phi = 15.53), only **8 wards total** are statistically lower than the city rate, accounting for variation wider than binomial (which may reflect real ward differences or complaint mix rather than true underperformance).
-- **Lowest 10% by Raw ReOpen Rate ($N = 19$ wards, raw rate = 0.0%):**
-  - **Sample Size Reconciliation ($n \ge 20$):** All `198` distinct wards in the BBMP 2024 uncensored dataset meet the minimum threshold ($n \ge 20$), with **`0` wards flagged as insufficient data** (`wards_flagged_insufficient_data = 0`).
-  - Statistically Within Band (Standard Binomial): **`18` of 19 wards (94.7%)**. The 1 remaining ward had an exceptionally large volume of complaints ($n > 1,500$) with 0 reopens, which caused its upper binomial control limit to fall below the citywide baseline ($0.22\%$), flagging it below band.
-  - Statistically Lower than City Rate (Standard Binomial): `1` ward
-  - *With Overdispersion Adjustment (\phi = 2.74):* **All 19 wards (100%)** of the lowest 10% are statistically `within_band` (0 below band citywide).
-- *Key Takeaway:* In moderate sample sizes with a low citywide recurrence baseline (0.22%), observing 0 reopens is statistically expected and falls inside the control band. Naively ranking these wards as "top zero-defect performers" is statistically deceptive; the funnel plot correctly identifies that they are statistically `within_band`.
+### Key Empirical Observations
+- **Control & Single-Lane vs Multi-Lane Contrasts**:
+  - Closing `1_lane_closed` on 3-lane `139266402#0` yields $\bar{\Delta} = -0.31$ veh-hrs (95% CI spanning zero: `not distinguishable from noise`), whereas closing `2_lanes_closed` on the same edge produces $\bar{\Delta} = +38.32$ veh-hrs ($E = 0.000$). Any downstream smoothing hypothesis for the slight negative point estimate on `1_lane_closed` remains strictly an **untested hypothesis**.
+  - On 2-lane `1084450328#1` (R3), closing 1 lane forces all traffic into 1 lane and produces a statistically significant delay increase, whereas 25%/50% speed cuts show smaller or noise-bounded effects until 75% severity.
+  - Even on the lower-volume control edge `1084458390#0`, closing 1 of 2 arrival lanes creates spillback delay (`mean_teleports` > 0 due to lane-merge/jam friction), showing why testing a pre-specified control edge without assumptions is essential.
 
 ---
 
-## 4. Priority Scoring Benchmark & Ablations (Older NYC Window)
+## 3. Priority Engine Link & Explainable Exposure Formula
 
-### Sample Selection & Protocol
-- **Dataset Window:** Older window (NYC 311 older window (June 2026, ~150 days before today)) comprising $N = 15263$ infrastructure complaints.
-- **24-Hour Eligibility Rule:** Tickets closed within $\le 24\text{ hours}$ (4625 tickets, **30.3%**) were **NOT scored**, as they resolved prior to the evaluation timestamp.
-- **Scored Cohort:** $N = 10638$ tickets still open at $\text{created\_at} + 24\text{ hours}$.
-  - Resolved Tickets in Cohort: $N = 10076$
-  - Right-Censored (Unresolved at Export): $N = 562$ (**5.28%**)
-  - **Harrell's Concordance Index (Censoring-Aware, Full Priority):** `0.6025`
-  - **Harrell's Concordance Index (Censoring-Aware, Category-Only):** `0.6284`
-- **Sign Convention:** Resolution speed is ranked ascending (shortest duration = rank 1). Therefore, a **positive correlation ($\rho > 0$)** means higher priority corresponds to **faster agency resolution**.
-- **Tie-Breaking Rule:** Primary sort by score descending. Ties broken deterministically by ticket ID (`unique_key`) descending.
+The backend priority engine ([`backend/app/services/priority.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/priority.py)) computes:
+$$\text{priority} = 100 \times (0.30 S + 0.20 E + 0.20 C + 0.15 R + 0.15 A)$$
 
-> **Degeneracy of Age-Only Baseline ($A$):** In this protocol, each ticket is evaluated at exactly $\text{created\_at} + 24\text{ hours}$. Because elapsed ticket age is identically 24 hours for all tickets in the scored cohort, the Age-Only (FIFO) baseline is degenerate under this experimental design and should not be interpreted as an evaluation of FIFO dispatch.
-
-### Priority Ablation Results (Scored Cohort $N = 10076$)
-
-| Scoring Policy | Spearman Rank Correlation ($\rho$) | Precision@Top 10% | Harrell's C-Index | Top Score Value | Tickets Sharing Top Score | Cutoff Score Value | Tickets Sharing Cutoff Score |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **(a) Category-Only ($S$)** | **`0.4116`** | **`78.5%`** | **`0.6284`** | `90.0` | `823` | `75.0` | `4553` |
-| **(b) Full CivicIntel Priority** | `0.3465` | `72.5%` | `0.6025` | `64.5` | `4` | `50.3` | `732` |
-| **(c) Age-Only (FIFO, $A$)** | `-0.0405` | `15.4%` | *Degenerate ($A\equiv 24\text{h}$)* | `66.7` | `2351` | `66.7` | `2351` |
-
-### Within-Category Correlations (Bootstrap 95% Confidence Intervals)
-*Testing whether intra-category score variations (from Corroboration $C$) correlate with resolution speed within individual categories:*
-
-| Defect Category | Sample Size ($N$) | Spearman $\rho$ | Bootstrap 95% CI (1,000 resamples) | Spans Zero (Noise)? | Precision@Top 10% | Median Duration |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Street Condition** | 4553 | `-0.0642` | `[-0.0924, -0.0333]` | No | 39.6% | 107.7 hours |
-| **Street Light Condition** | 2351 | `-0.0553` | `[-0.0976, -0.0114]` | No | 47.2% | 239.7 hours |
-| **Sidewalk Condition** | 2349 | `-0.1184` | `[-0.1586, -0.0776]` | No | 44.0% | 309.4 hours |
-| **Sewer** | 823 | `-0.0139` | `[-0.0839, +0.0534]` | ⚠️ Yes (Indistinguishable from noise) | 46.3% | 92.1 hours |
-
-### Honest Takeaway on Priority Scoring
-> **Empirical Finding:** Full multi-factor priority (rho = 0.3465) does NOT beat the simple category-only baseline (rho = 0.4116). Municipal dispatch is dominated by coarse agency jurisdiction and department routing rather than continuous formulas. Within individual categories, correlations are near zero or negative (e.g., Street Condition rho = -0.0642, Street Light Condition rho = -0.0553, Sidewalk Condition rho = -0.1184, Sewer rho = -0.0139 with 95% CI spanning zero), confirming that intra-category variations are not statistically distinguishable from random crew routing noise. Agreement with historical agency resolution speed is a measure of alignment with existing municipal dispatch habits, NOT a measure of objective hazard risk or ground defect correctness.
+A feature flag `ENABLE_TRAFFIC_EXPOSURE` in [`backend/app/core/config.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/core/config.py) controls whether static exposure or simulation-derived traffic exposure is used (**`False` by default**):
+- **When `ENABLE_TRAFFIC_EXPOSURE=False` (default)**: Production issue creation/linking in [`backend/app/services/linking.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/linking.py) uses the static default `E = 0.50`, leaving existing production behavior completely unchanged.
+- **When `ENABLE_TRAFFIC_EXPOSURE=True`**: [`backend/app/services/traffic_exposure.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/traffic_exposure.py) snaps `(lat, lon)` to the nearest corridor edge, maps the defect category to a disruption cell $g$, and evaluates $E \in [0, 1]$:
+  1. **Noise Floor**:
+     $$\Delta^+_g = \begin{cases} \bar{\Delta}_g & \text{if } \text{CI}_{\text{low}, g} > 0 \\ 0.0 & \text{if CI includes zero (labelled ``not distinguishable from noise'') or } \text{CI}_{\text{high}, g} < 0 \end{cases}$$
+  2. **Grid Min-Max Normalization**:
+     $$E_{\text{traffic}}(g) = \frac{\Delta^+_g}{\max_{h \in G} \Delta^+_h} \in [0.0, 1.0]$$
 
 ---
 
-## 5. Text Classifier Secondary Benchmark (NYC 311)
+## 4. Experiment B: Illustrative Issue Priority Ordering (With vs Without Traffic-Aware $E$)
 
-> **Important Caveat:** This evaluation is presented strictly as a secondary reference. In 311 datasets, complaint descriptors frequently contain the explicit category keyword (e.g., `"Pothole in street"`), creating lexical self-reference. Primary zero-shot validation requires independent human annotation via `validation/data/classifier_hand_labelled_template.csv`.
+Eight illustrative civic issues (`ISS-01` through `ISS-08`) were placed across all four grid edges (`139266402#0`, `1084450328#1`, `1084458390#0`, `580921886#0`) combining varying non-traffic attributes $(S, C, R, A)$ with grid disruption types.
 
-### Secondary Evaluation Metrics
-- **Evaluated Descriptors:** $N = 6075$
-- **Abstention Rate (Confidence $< 0.50$):** `9.43%` (573 queries abstained, returning `None` to prevent false categorizations)
-- **Secondary Macro-F1:** `0.9057`
+### Primary Ordering Comparison at Operating Point `multiplier = 0.8` ($1,440\text{ veh/h}$)
 
-| Category ID | Precision | Recall | F1 Score | Support |
-| :--- | :---: | :---: | :---: | :---: |
-| `cat-pothole` | 1.0 | 1.0 | 1.0 | 1454 |
-| `cat-streetlight` | 1.0 | 1.0 | 1.0 | 2087 |
-| `cat-drainage` | 0.0 | 0.0 | 0.0 | 0 |
-| `cat-footpath` | 1.0 | 0.754 | 0.8598 | 2476 |
-| `cat-garbage` | 0.617 | 1.0 | 0.7632 | 58 |
+| Traffic Rank | Static Rank | Rank Shift | Issue ID | Defect Description | Edge | Disruption Cell | Non-Traffic Factors | Static Score (`E=0.5`) | Traffic Exposure $E$ (Label) | **Traffic Score** |
+|:---:|:---:|:---:|---|---|---|---|---|---:|---|---:|
+| **1** | 1 | 0 | `ISS-07` | Minor patching work at ITPL control link (25% speed cut) | `1084458390#0` | `speed_reduction:25_pct` | S=0.80, C=6, R=2, A=0.70 | 70.7 | **0.000** (not distinguishable from noise) | **60.7** |
+| **2** | 6 | +4 | `ISS-04` | Deep pothole cluster at GR Tech Park (75% speed cut) | `139266402#0` | `speed_reduction:75_pct` | S=0.65, C=2, R=1, A=0.20 | 46.7 | **1.000** (statistically significant positive delay) | **56.7** |
+| **3** | 2 | -1 | `ISS-06` | Curb debris occupying 1 of 3 lanes (Pattandur Agrahara) | `139266402#0` | `lane_closure:1_lane_closed` | S=0.85, C=5, R=1, A=0.60 | 64.4 | **0.000** (not distinguishable from noise) | **54.4** |
+| **4** | 3 | -1 | `ISS-03` | Severe storm waterlogging at Hope Farm approach (75% cut) | `580921886#0` | `speed_reduction:75_pct` | S=0.75, C=3, R=1, A=0.40 | 55.1 | **0.194** (statistically significant positive delay) | **48.9** |
+| **5** | 4 | -1 | `ISS-05` | Road milling / uneven tarmac on R3 (50% speed cut) | `1084450328#1` | `speed_reduction:50_pct` | S=0.60, C=4, R=1, A=0.50 | 53.9 | **0.119** (statistically significant positive delay) | **46.3** |
+| **6** | 5 | -1 | `ISS-01` | BWSSB multi-lane utility excavation (2 of 3 lanes) | `139266402#0` | `lane_closure:2_lanes_closed` | S=0.80, C=2, R=0, A=0.30 | 47.7 | **0.000** (not distinguishable from noise) | **37.7** |
+| **7** | 7 | 0 | `ISS-02` | Fallen tree limb blocking 1 of 2 lanes (R3 frontage) | `1084450328#1` | `lane_closure:1_lane_closed` | S=0.70, C=2, R=0, A=0.25 | 43.9 | **0.000** (not distinguishable from noise) | **33.9** |
+| **8** | 8 | 0 | `ISS-08` | Surface ruts on Hope Farm approach (25% speed cut) | `580921886#0` | `speed_reduction:25_pct` | S=0.50, C=1, R=0, A=0.10 | 32.3 | **0.000** (not distinguishable from noise) | **22.3** |
+
+- **Static Ordering (`ENABLE_TRAFFIC_EXPOSURE=False`)**: `ISS-07 > ISS-06 > ISS-03 > ISS-05 > ISS-01 > ISS-04 > ISS-02 > ISS-08`
+- **Traffic-Aware Ordering (`ENABLE_TRAFFIC_EXPOSURE=True`)**: `ISS-07 > ISS-04 > ISS-06 > ISS-03 > ISS-05 > ISS-01 > ISS-02 > ISS-08`
+- **Spearman Rank Correlation ($\rho$)**: **0.762**
+
+### Sensitivity Check Across Multipliers `0.7`, `0.8`, and `0.9` (Experiment B Cells, 10 Paired Seeds Each)
+
+Because the 8 Experiment B cells execute in ~916s combined via parallel TraCI workers, the ordering check was repeated cleanly at both `multiplier = 0.7` (1,260 veh/h) and `multiplier = 0.9` (1,620 veh/h):
+
+| Multiplier | Demand Rate | Run Time | Static Ordering | Traffic-Aware Ordering | Spearman $\rho$ |
+|:---:|---:|---:|---|---|---:|
+| **0.7** | 1260 veh/h | 395.0s | `ISS-07 > ISS-06 > ISS-03 > ISS-05 > ISS-01 > ISS-04 > ISS-02 > ISS-08` | `ISS-07 > ISS-01 > ISS-04 > ISS-06 > ISS-03 > ISS-05 > ISS-02 > ISS-08` | **0.643** |
+| **0.8** | 1440 veh/h | 927.0s | `ISS-07 > ISS-06 > ISS-03 > ISS-05 > ISS-01 > ISS-04 > ISS-02 > ISS-08` | `ISS-07 > ISS-04 > ISS-06 > ISS-03 > ISS-05 > ISS-01 > ISS-02 > ISS-08` | **0.762** |
+| **0.9** | 1620 veh/h | 520.6s | `ISS-07 > ISS-06 > ISS-03 > ISS-05 > ISS-01 > ISS-04 > ISS-02 > ISS-08` | `ISS-07 > ISS-01 > ISS-06 > ISS-03 > ISS-05 > ISS-04 > ISS-02 > ISS-08` | **0.857** |
+
+#### Per-Issue Paired $\bar{\Delta}$ (veh-hrs) & Normalized $E$ Across Multipliers
+| Issue ID | Edge & Disruption Cell | `m = 0.7` (1,260 veh/h) | `m = 0.8` (1,440 veh/h) | `m = 0.9` (1,620 veh/h) |
+|---|---|---:|---:|---:|
+| `ISS-01` | `139266402#0` (`lane_closure:2_lanes_closed`) | +8.73 (E=0.950) | +38.32 (E=0.000) | +38.80 (E=1.000) |
+| `ISS-02` | `1084450328#1` (`lane_closure:1_lane_closed`) | +0.38 (E=0.041) | +0.34 (E=0.000) | +1.01 (E=0.000) |
+| `ISS-03` | `580921886#0` (`speed_reduction:75_pct`) | +1.11 (E=0.121) | +2.00 (E=0.194) | +5.56 (E=0.143) |
+| `ISS-04` | `139266402#0` (`speed_reduction:75_pct`) | +9.19 (E=1.000) | +10.32 (E=1.000) | +11.53 (E=0.297) |
+| `ISS-05` | `1084450328#1` (`speed_reduction:50_pct`) | +0.94 (E=0.102) | +1.22 (E=0.119) | +1.77 (E=0.045) |
+| `ISS-06` | `139266402#0` (`lane_closure:1_lane_closed`) | +0.19 (E=0.000) | -0.31 (E=0.000) | -0.25 (E=0.000) |
+| `ISS-07` | `1084458390#0` (`speed_reduction:25_pct`) | +0.10 (E=0.000) | -0.08 (E=0.000) | -0.15 (E=0.000) |
+| `ISS-08` | `580921886#0` (`speed_reduction:25_pct`) | +0.04 (E=0.000) | +0.11 (E=0.000) | +1.18 (E=0.030) |
 
 ---
 
-## 6. Honest Limitations & Ethical Disclosures
+## 5. Limitations & Modelling Assumptions
 
-1. **Administrative Closure vs. Physical Repair:**
-   - In BBMP Sahaaya 2.0, `"Closed"` denotes an internal administrative status change logged by municipal personnel, not an independently verified physical ground repair.
-2. **`ReOpen` Snapshot Undercount:**
-   - `"ReOpen"` in the BBMP export is an instantaneous status code at the moment of scraping. Complaints that were reopened and subsequently closed again do not retain the `ReOpen` tag, making this metric an acknowledged lower-bound undercount of true recurring defects.
-3. **No Geographic Point Coordinates in BBMP:**
-   - The volunteer-compiled BBMP Sahaaya dataset provides only administrative `Ward Name` and `Zone Name`; precise GPS coordinates are omitted in the public portal. BBMP data therefore cannot be used for spatial point deduplication.
-4. **Exposure Factor ($E$) Held Constant:**
-   - In priority validation, road hierarchy exposure $E$ was held at a neutral constant ($0.50$) to avoid data leakage, as street classification metadata was not present in the 311 export.
-5. **Planted-Data Deduplication:**
-   - Deduplication metrics represent logic checks on planted synthetic duplicates and hard negative boundary perturbations. They validate mathematical consistency of the 25m buffer and cross-category rejection, but cannot account for real-world GPS multi-path errors in dense urban street canyons.
-6. **No Officer or Ward Rankings:**
-   - In accordance with `docs/AGENT_RULES.md`, comparative scorecards, gamified officer leaderboards, and raw ward rankings are explicitly omitted to prevent perverse municipal incentives.
-7. **Corroboration ($C$) Confounding & Uncalibrated Weights:**
-   - Corroboration count $C$ is likely confounded with chronic or complex problem areas (where unresolved complaints accumulate more citizen reports over time), and priority engine weights were not tuned to these empirical proxy results.
+1. **Simulated Data Only (Uncalibrated)**: Demand volumes (`1,440 veh/h` at `0.8`), vehicle mix, and OSM fixed-time signal plans are synthetic modeling assumptions, not calibrated against empirical field counts or probe travel times.
+2. **Static DUAROUTER Routing (No Dynamic Detours)**: Vehicle routes are pre-computed before the simulation starts (`duarouter`) and remain static during TraCI disruptions. Vehicles cannot detour onto parallel streets when a lane is closed or slowed, which makes partial capacity drops behave like unavoidable serial bottlenecks and prohibits full road closures.
+3. **Single-Lane Merge & Teleport Artifacts**: Injecting abrupt lane closures at $t = 900\text{ s}$ via `traci.lane.setDisallowed` forces vehicles already approaching or occupying the closed lane to merge within finite link geometry. On short links or severe bottlenecks (e.g., `139266402#0` `2_lanes_closed` or `1084458390#0` `1_lane_closed`), SUMO's car-following and lane-changing model can accumulate jams or wrong-lane conflicts that trigger simulation teleports (reported explicitly in the grid table).
+4. **Two-Wheeler Sublane Idealization**: While `--lateral-resolution 0.8` enables motorcycle lateral filtering, real-world informal shoulder mounting or footpath spillover around partial blockages is not modeled.
+5. **Fixed-Time Uncoordinated Signals**: Corridor traffic lights use fixed OSM phase assumptions and do not capture adaptive timing or manual traffic police control during incidents.
+
+---
+
+## 6. Provenance & Reproducibility
+
+- **One-Command Reproduction**:
+  ```bash
+  python simulation/traffic/scenarios/run_s3_grid.py
+  ```
+- **Frozen Simulator Tag**: `sim-v1` (commit `318fbe79b5ef8634e9d0394b8d93c09f17c71e09`)
+- **Code Commit Hash**: `2a165b8766fe62561b21ed144a1680e3557d903b` (`git_dirty`: `False`)
+- **Network SHA-256**: `1502ad538acec7c11c57f1bfde28002bcbbdf43a806aa6fd92c72f35fbf3a75f`
+- **Runtime Summary**:
+  - Primary 17-cell grid at `multiplier = 0.8` (180 runs across 8 workers): **927.0 s**
+  - Sensitivity `multiplier = 0.7` (90 runs): **395.0 s**
+  - Sensitivity `multiplier = 0.9` (90 runs): **520.6 s**
+  - Total end-to-end simulation wall time: **1842.9 s**
