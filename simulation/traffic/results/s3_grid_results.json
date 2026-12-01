@@ -25,7 +25,10 @@
       0.9
     ],
     "max_workers": 8,
-    "total_wall_clock_seconds": 1842.9
+    "total_wall_clock_seconds": 1842.9,
+    "recomputed_at": "2026-12-01T18:31:06+0530",
+    "recompute_git_commit": "d84748008a7e818a80b26a7685d8b490c59510aa",
+    "recompute_git_dirty": false
   },
   "edge_geometries": {
     "139266402#0": {
@@ -275,9 +278,32 @@
             0.4587
           ]
         },
+        "sign_test": {
+          "n_positive": 3,
+          "n_negative": 7,
+          "n_zero": 0,
+          "p_value": 0.34375,
+          "significant_p05": false
+        },
+        "wilcoxon_test": {
+          "statistic": 17.0,
+          "p_value": 0.322266,
+          "significant_p05": false
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            -0.7399,
+            0.0387
+          ],
+          "excludes_zero": false
+        },
         "effect_as_multiple_of_baseline_ci": -0.17,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": false,
+        "distinguishable_positive": false,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.8,
@@ -286,7 +312,8 @@
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.0,
       "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "exposure_E": 0.0,
+      "distinguishable_from_noise": false
     },
     {
       "edge_id": "139266402#0",
@@ -361,18 +388,42 @@
             175.8995
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            10.7318,
+            76.832
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 21.13,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 16.1,
       "max_teleports": 67,
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
-      "effective_delta_veh_hrs": 0.0,
-      "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "effective_delta_veh_hrs": 38.3158,
+      "noise_label": "distinguishable from noise (nonparametric)",
+      "exposure_E": 1.0,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "139266402#0",
@@ -447,9 +498,32 @@
             0.7659
           ]
         },
+        "sign_test": {
+          "n_positive": 9,
+          "n_negative": 1,
+          "n_zero": 0,
+          "p_value": 0.021484,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 2.0,
+          "p_value": 0.005859,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            0.3291,
+            1.4415
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 0.46,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 1.1,
@@ -457,8 +531,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.8271,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.0802
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.0216,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "139266402#0",
@@ -533,9 +608,32 @@
             2.6124
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            1.5922,
+            3.3047
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 1.32,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": true
       },
       "mean_teleports": 0.3,
@@ -543,8 +641,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 2.3883,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.2314
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.0623,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "139266402#0",
@@ -619,9 +718,32 @@
             10.6339
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            9.7839,
+            10.8301
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 5.69,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": true
       },
       "mean_teleports": 0.8,
@@ -629,8 +751,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 10.3189,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 1.0
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.2693,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "1084450328#1",
@@ -705,9 +828,32 @@
             1.6465
           ]
         },
+        "sign_test": {
+          "n_positive": 7,
+          "n_negative": 3,
+          "n_zero": 0,
+          "p_value": 0.34375,
+          "significant_p05": false
+        },
+        "wilcoxon_test": {
+          "statistic": 17.0,
+          "p_value": 0.322266,
+          "significant_p05": false
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            -0.0811,
+            0.7797
+          ],
+          "excludes_zero": false
+        },
         "effect_as_multiple_of_baseline_ci": 0.19,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": false,
+        "distinguishable_positive": false,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.9,
@@ -716,7 +862,8 @@
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.0,
       "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "exposure_E": 0.0,
+      "distinguishable_from_noise": false
     },
     {
       "edge_id": "1084450328#1",
@@ -791,18 +938,42 @@
             0.2513
           ]
         },
+        "sign_test": {
+          "n_positive": 9,
+          "n_negative": 1,
+          "n_zero": 0,
+          "p_value": 0.021484,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 7.0,
+          "p_value": 0.037109,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            0.1807,
+            1.6407
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 0.43,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.7,
       "max_teleports": 4,
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
-      "effective_delta_veh_hrs": 0.0,
-      "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "effective_delta_veh_hrs": 0.7791,
+      "noise_label": "distinguishable from noise (nonparametric)",
+      "exposure_E": 0.0203,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "1084450328#1",
@@ -877,9 +1048,32 @@
             1.7828
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            0.7089,
+            1.8846
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 0.67,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.6,
@@ -887,8 +1081,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 1.2237,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.1186
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.0319,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "1084450328#1",
@@ -963,9 +1158,32 @@
             4.7672
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            4.4667,
+            5.9323
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 2.84,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": true
       },
       "mean_teleports": 1.1,
@@ -973,8 +1191,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 5.1435,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.4985
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.1342,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "1084458390#0",
@@ -1049,9 +1268,32 @@
             0.8732
           ]
         },
+        "sign_test": {
+          "n_positive": 6,
+          "n_negative": 4,
+          "n_zero": 0,
+          "p_value": 0.753906,
+          "significant_p05": false
+        },
+        "wilcoxon_test": {
+          "statistic": 22.0,
+          "p_value": 0.625,
+          "significant_p05": false
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            -0.7179,
+            0.8648
+          ],
+          "excludes_zero": false
+        },
         "effect_as_multiple_of_baseline_ci": 0.06,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": false,
+        "distinguishable_positive": false,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 1.8,
@@ -1060,7 +1302,8 @@
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.0,
       "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "exposure_E": 0.0,
+      "distinguishable_from_noise": false
     },
     {
       "edge_id": "1084458390#0",
@@ -1135,9 +1378,32 @@
             0.2572
           ]
         },
+        "sign_test": {
+          "n_positive": 5,
+          "n_negative": 5,
+          "n_zero": 0,
+          "p_value": 1.0,
+          "significant_p05": false
+        },
+        "wilcoxon_test": {
+          "statistic": 22.0,
+          "p_value": 0.625,
+          "significant_p05": false
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            -0.3115,
+            0.1576
+          ],
+          "excludes_zero": false
+        },
         "effect_as_multiple_of_baseline_ci": -0.04,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": false,
+        "distinguishable_positive": false,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.6,
@@ -1146,7 +1412,8 @@
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.0,
       "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "exposure_E": 0.0,
+      "distinguishable_from_noise": false
     },
     {
       "edge_id": "1084458390#0",
@@ -1221,9 +1488,32 @@
             0.2642
           ]
         },
+        "sign_test": {
+          "n_positive": 9,
+          "n_negative": 1,
+          "n_zero": 0,
+          "p_value": 0.021484,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 1.0,
+          "p_value": 0.003906,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            0.3715,
+            1.4245
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 0.47,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 1.0,
@@ -1231,8 +1521,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.8581,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.0832
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.0224,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "1084458390#0",
@@ -1307,9 +1598,32 @@
             2.066
           ]
         },
+        "sign_test": {
+          "n_positive": 9,
+          "n_negative": 1,
+          "n_zero": 0,
+          "p_value": 0.021484,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 1.0,
+          "p_value": 0.003906,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            1.1916,
+            2.2064
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 0.99,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.9,
@@ -1317,8 +1631,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 1.8011,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.1745
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.047,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "580921886#0",
@@ -1393,18 +1708,42 @@
             0.2205
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            0.4198,
+            4.0483
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 1.05,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 1.2,
       "max_teleports": 4,
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1439.8,
-      "effective_delta_veh_hrs": 0.0,
-      "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "effective_delta_veh_hrs": 1.899,
+      "noise_label": "distinguishable from noise (nonparametric)",
+      "exposure_E": 0.0496,
+      "distinguishable_from_noise": true
     },
     {
       "edge_id": "580921886#0",
@@ -1479,9 +1818,32 @@
             -0.2428
           ]
         },
+        "sign_test": {
+          "n_positive": 3,
+          "n_negative": 7,
+          "n_zero": 0,
+          "p_value": 0.34375,
+          "significant_p05": false
+        },
+        "wilcoxon_test": {
+          "statistic": 14.0,
+          "p_value": 0.193359,
+          "significant_p05": false
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            -0.4671,
+            1.0034
+          ],
+          "excludes_zero": false
+        },
         "effect_as_multiple_of_baseline_ci": 0.06,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": false,
+        "distinguishable_positive": false,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.5,
@@ -1490,7 +1852,8 @@
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.0,
       "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "exposure_E": 0.0,
+      "distinguishable_from_noise": false
     },
     {
       "edge_id": "580921886#0",
@@ -1565,9 +1928,32 @@
             0.4981
           ]
         },
+        "sign_test": {
+          "n_positive": 3,
+          "n_negative": 7,
+          "n_zero": 0,
+          "p_value": 0.34375,
+          "significant_p05": false
+        },
+        "wilcoxon_test": {
+          "statistic": 13.0,
+          "p_value": 0.160156,
+          "significant_p05": false
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            -0.7874,
+            0.0377
+          ],
+          "excludes_zero": false
+        },
         "effect_as_multiple_of_baseline_ci": -0.19,
         "ci_excludes_zero": false,
         "ci_strictly_positive": false,
+        "distinguishable_from_noise": false,
+        "distinguishable_positive": false,
         "exceeds_seed_noise": false
       },
       "mean_teleports": 0.6,
@@ -1576,7 +1962,8 @@
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 0.0,
       "noise_label": "not distinguishable from noise",
-      "exposure_E": 0.0
+      "exposure_E": 0.0,
+      "distinguishable_from_noise": false
     },
     {
       "edge_id": "580921886#0",
@@ -1651,9 +2038,32 @@
             3.1693
           ]
         },
+        "sign_test": {
+          "n_positive": 10,
+          "n_negative": 0,
+          "n_zero": 0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "wilcoxon_test": {
+          "statistic": 0.0,
+          "p_value": 0.001953,
+          "significant_p05": true
+        },
+        "bootstrap_ci": {
+          "n_resamples": 10000,
+          "seed": 42,
+          "ci_95": [
+            1.3437,
+            2.902
+          ],
+          "excludes_zero": true
+        },
         "effect_as_multiple_of_baseline_ci": 1.1,
         "ci_excludes_zero": true,
         "ci_strictly_positive": true,
+        "distinguishable_from_noise": true,
+        "distinguishable_positive": true,
         "exceeds_seed_noise": true
       },
       "mean_teleports": 0.3,
@@ -1661,8 +2071,9 @@
       "mean_unfinished_trips": 0.0,
       "mean_completed_trips": 1440.0,
       "effective_delta_veh_hrs": 1.9986,
-      "noise_label": "statistically significant positive delay",
-      "exposure_E": 0.1937
+      "noise_label": "distinguishable from noise (t-CI + nonparam)",
+      "exposure_E": 0.0522,
+      "distinguishable_from_noise": true
     }
   ],
   "primary_grid_m0_8": {
@@ -1745,9 +2156,32 @@
               0.4587
             ]
           },
+          "sign_test": {
+            "n_positive": 3,
+            "n_negative": 7,
+            "n_zero": 0,
+            "p_value": 0.34375,
+            "significant_p05": false
+          },
+          "wilcoxon_test": {
+            "statistic": 17.0,
+            "p_value": 0.322266,
+            "significant_p05": false
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              -0.7399,
+              0.0387
+            ],
+            "excludes_zero": false
+          },
           "effect_as_multiple_of_baseline_ci": -0.17,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": false,
+          "distinguishable_positive": false,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.8,
@@ -1756,7 +2190,8 @@
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.0,
         "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "exposure_E": 0.0,
+        "distinguishable_from_noise": false
       },
       {
         "edge_id": "139266402#0",
@@ -1831,18 +2266,42 @@
               175.8995
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              10.7318,
+              76.832
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 21.13,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 16.1,
         "max_teleports": 67,
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
-        "effective_delta_veh_hrs": 0.0,
-        "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "effective_delta_veh_hrs": 38.3158,
+        "noise_label": "distinguishable from noise (nonparametric)",
+        "exposure_E": 1.0,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "139266402#0",
@@ -1917,9 +2376,32 @@
               0.7659
             ]
           },
+          "sign_test": {
+            "n_positive": 9,
+            "n_negative": 1,
+            "n_zero": 0,
+            "p_value": 0.021484,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 2.0,
+            "p_value": 0.005859,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              0.3291,
+              1.4415
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 0.46,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 1.1,
@@ -1927,8 +2409,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.8271,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.0802
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.0216,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "139266402#0",
@@ -2003,9 +2486,32 @@
               2.6124
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              1.5922,
+              3.3047
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 1.32,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": true
         },
         "mean_teleports": 0.3,
@@ -2013,8 +2519,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 2.3883,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.2314
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.0623,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "139266402#0",
@@ -2089,9 +2596,32 @@
               10.6339
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              9.7839,
+              10.8301
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 5.69,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": true
         },
         "mean_teleports": 0.8,
@@ -2099,8 +2629,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 10.3189,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 1.0
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.2693,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "1084450328#1",
@@ -2175,9 +2706,32 @@
               1.6465
             ]
           },
+          "sign_test": {
+            "n_positive": 7,
+            "n_negative": 3,
+            "n_zero": 0,
+            "p_value": 0.34375,
+            "significant_p05": false
+          },
+          "wilcoxon_test": {
+            "statistic": 17.0,
+            "p_value": 0.322266,
+            "significant_p05": false
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              -0.0811,
+              0.7797
+            ],
+            "excludes_zero": false
+          },
           "effect_as_multiple_of_baseline_ci": 0.19,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": false,
+          "distinguishable_positive": false,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.9,
@@ -2186,7 +2740,8 @@
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.0,
         "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "exposure_E": 0.0,
+        "distinguishable_from_noise": false
       },
       {
         "edge_id": "1084450328#1",
@@ -2261,18 +2816,42 @@
               0.2513
             ]
           },
+          "sign_test": {
+            "n_positive": 9,
+            "n_negative": 1,
+            "n_zero": 0,
+            "p_value": 0.021484,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 7.0,
+            "p_value": 0.037109,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              0.1807,
+              1.6407
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 0.43,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.7,
         "max_teleports": 4,
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
-        "effective_delta_veh_hrs": 0.0,
-        "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "effective_delta_veh_hrs": 0.7791,
+        "noise_label": "distinguishable from noise (nonparametric)",
+        "exposure_E": 0.0203,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "1084450328#1",
@@ -2347,9 +2926,32 @@
               1.7828
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              0.7089,
+              1.8846
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 0.67,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.6,
@@ -2357,8 +2959,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 1.2237,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.1186
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.0319,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "1084450328#1",
@@ -2433,9 +3036,32 @@
               4.7672
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              4.4667,
+              5.9323
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 2.84,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": true
         },
         "mean_teleports": 1.1,
@@ -2443,8 +3069,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 5.1435,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.4985
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.1342,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "1084458390#0",
@@ -2519,9 +3146,32 @@
               0.8732
             ]
           },
+          "sign_test": {
+            "n_positive": 6,
+            "n_negative": 4,
+            "n_zero": 0,
+            "p_value": 0.753906,
+            "significant_p05": false
+          },
+          "wilcoxon_test": {
+            "statistic": 22.0,
+            "p_value": 0.625,
+            "significant_p05": false
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              -0.7179,
+              0.8648
+            ],
+            "excludes_zero": false
+          },
           "effect_as_multiple_of_baseline_ci": 0.06,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": false,
+          "distinguishable_positive": false,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 1.8,
@@ -2530,7 +3180,8 @@
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.0,
         "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "exposure_E": 0.0,
+        "distinguishable_from_noise": false
       },
       {
         "edge_id": "1084458390#0",
@@ -2605,9 +3256,32 @@
               0.2572
             ]
           },
+          "sign_test": {
+            "n_positive": 5,
+            "n_negative": 5,
+            "n_zero": 0,
+            "p_value": 1.0,
+            "significant_p05": false
+          },
+          "wilcoxon_test": {
+            "statistic": 22.0,
+            "p_value": 0.625,
+            "significant_p05": false
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              -0.3115,
+              0.1576
+            ],
+            "excludes_zero": false
+          },
           "effect_as_multiple_of_baseline_ci": -0.04,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": false,
+          "distinguishable_positive": false,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.6,
@@ -2616,7 +3290,8 @@
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.0,
         "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "exposure_E": 0.0,
+        "distinguishable_from_noise": false
       },
       {
         "edge_id": "1084458390#0",
@@ -2691,9 +3366,32 @@
               0.2642
             ]
           },
+          "sign_test": {
+            "n_positive": 9,
+            "n_negative": 1,
+            "n_zero": 0,
+            "p_value": 0.021484,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 1.0,
+            "p_value": 0.003906,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              0.3715,
+              1.4245
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 0.47,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 1.0,
@@ -2701,8 +3399,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.8581,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.0832
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.0224,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "1084458390#0",
@@ -2777,9 +3476,32 @@
               2.066
             ]
           },
+          "sign_test": {
+            "n_positive": 9,
+            "n_negative": 1,
+            "n_zero": 0,
+            "p_value": 0.021484,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 1.0,
+            "p_value": 0.003906,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              1.1916,
+              2.2064
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 0.99,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.9,
@@ -2787,8 +3509,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 1.8011,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.1745
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.047,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "580921886#0",
@@ -2863,18 +3586,42 @@
               0.2205
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              0.4198,
+              4.0483
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 1.05,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 1.2,
         "max_teleports": 4,
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1439.8,
-        "effective_delta_veh_hrs": 0.0,
-        "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "effective_delta_veh_hrs": 1.899,
+        "noise_label": "distinguishable from noise (nonparametric)",
+        "exposure_E": 0.0496,
+        "distinguishable_from_noise": true
       },
       {
         "edge_id": "580921886#0",
@@ -2949,9 +3696,32 @@
               -0.2428
             ]
           },
+          "sign_test": {
+            "n_positive": 3,
+            "n_negative": 7,
+            "n_zero": 0,
+            "p_value": 0.34375,
+            "significant_p05": false
+          },
+          "wilcoxon_test": {
+            "statistic": 14.0,
+            "p_value": 0.193359,
+            "significant_p05": false
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              -0.4671,
+              1.0034
+            ],
+            "excludes_zero": false
+          },
           "effect_as_multiple_of_baseline_ci": 0.06,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": false,
+          "distinguishable_positive": false,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.5,
@@ -2960,7 +3730,8 @@
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.0,
         "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "exposure_E": 0.0,
+        "distinguishable_from_noise": false
       },
       {
         "edge_id": "580921886#0",
@@ -3035,9 +3806,32 @@
               0.4981
             ]
           },
+          "sign_test": {
+            "n_positive": 3,
+            "n_negative": 7,
+            "n_zero": 0,
+            "p_value": 0.34375,
+            "significant_p05": false
+          },
+          "wilcoxon_test": {
+            "statistic": 13.0,
+            "p_value": 0.160156,
+            "significant_p05": false
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              -0.7874,
+              0.0377
+            ],
+            "excludes_zero": false
+          },
           "effect_as_multiple_of_baseline_ci": -0.19,
           "ci_excludes_zero": false,
           "ci_strictly_positive": false,
+          "distinguishable_from_noise": false,
+          "distinguishable_positive": false,
           "exceeds_seed_noise": false
         },
         "mean_teleports": 0.6,
@@ -3046,7 +3840,8 @@
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 0.0,
         "noise_label": "not distinguishable from noise",
-        "exposure_E": 0.0
+        "exposure_E": 0.0,
+        "distinguishable_from_noise": false
       },
       {
         "edge_id": "580921886#0",
@@ -3121,9 +3916,32 @@
               3.1693
             ]
           },
+          "sign_test": {
+            "n_positive": 10,
+            "n_negative": 0,
+            "n_zero": 0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "wilcoxon_test": {
+            "statistic": 0.0,
+            "p_value": 0.001953,
+            "significant_p05": true
+          },
+          "bootstrap_ci": {
+            "n_resamples": 10000,
+            "seed": 42,
+            "ci_95": [
+              1.3437,
+              2.902
+            ],
+            "excludes_zero": true
+          },
           "effect_as_multiple_of_baseline_ci": 1.1,
           "ci_excludes_zero": true,
           "ci_strictly_positive": true,
+          "distinguishable_from_noise": true,
+          "distinguishable_positive": true,
           "exceeds_seed_noise": true
         },
         "mean_teleports": 0.3,
@@ -3131,8 +3949,9 @@
         "mean_unfinished_trips": 0.0,
         "mean_completed_trips": 1440.0,
         "effective_delta_veh_hrs": 1.9986,
-        "noise_label": "statistically significant positive delay",
-        "exposure_E": 0.1937
+        "noise_label": "distinguishable from noise (t-CI + nonparam)",
+        "exposure_E": 0.0522,
+        "distinguishable_from_noise": true
       }
     ]
   },
@@ -3253,7 +4072,7 @@
   "experiment_b": {
     "multiplier_0.8": {
       "n_issues": 8,
-      "spearman_rho": 0.7619,
+      "spearman_rho": 0.8571,
       "static_ordering_ids": [
         "ISS-07",
         "ISS-06",
@@ -3266,11 +4085,11 @@
       ],
       "traffic_ordering_ids": [
         "ISS-07",
-        "ISS-04",
+        "ISS-01",
         "ISS-06",
         "ISS-03",
         "ISS-05",
-        "ISS-01",
+        "ISS-04",
         "ISS-02",
         "ISS-08"
       ],
@@ -3300,28 +4119,28 @@
           "rank_shift": 0
         },
         {
-          "issue_id": "ISS-04",
-          "title": "Deep pothole cluster at GR Tech Park (75% speed cut)",
+          "issue_id": "ISS-01",
+          "title": "BWSSB multi-lane utility excavation (2 of 3 lanes)",
           "edge_id": "139266402#0",
-          "scenario_type": "speed_reduction",
-          "severity_key": "75_pct",
-          "S": 0.65,
+          "scenario_type": "lane_closure",
+          "severity_key": "2_lanes_closed",
+          "S": 0.8,
           "C": 2,
-          "R": 1,
-          "A": 0.2,
+          "R": 0,
+          "A": 0.3,
           "static_exposure": 0.5,
-          "static_priority_score": 46.7,
+          "static_priority_score": 47.7,
           "traffic_exposure_E": 1.0,
-          "noise_label": "statistically significant positive delay",
-          "paired_delta_veh_hrs": 10.3189,
+          "noise_label": "distinguishable from noise (nonparametric)",
+          "paired_delta_veh_hrs": 38.3158,
           "paired_ci_95": [
-            9.6765,
-            10.9613
+            -3.3442,
+            79.9759
           ],
-          "traffic_priority_score": 56.7,
-          "static_rank": 6,
+          "traffic_priority_score": 57.7,
+          "static_rank": 5,
           "traffic_rank": 2,
-          "rank_shift": 4
+          "rank_shift": 3
         },
         {
           "issue_id": "ISS-06",
@@ -3359,14 +4178,14 @@
           "A": 0.4,
           "static_exposure": 0.5,
           "static_priority_score": 55.1,
-          "traffic_exposure_E": 0.1937,
-          "noise_label": "statistically significant positive delay",
+          "traffic_exposure_E": 0.0522,
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
           "paired_delta_veh_hrs": 1.9986,
           "paired_ci_95": [
             1.0167,
             2.9805
           ],
-          "traffic_priority_score": 48.9,
+          "traffic_priority_score": 46.1,
           "static_rank": 3,
           "traffic_rank": 4,
           "rank_shift": -1
@@ -3383,41 +4202,41 @@
           "A": 0.5,
           "static_exposure": 0.5,
           "static_priority_score": 53.9,
-          "traffic_exposure_E": 0.1186,
-          "noise_label": "statistically significant positive delay",
+          "traffic_exposure_E": 0.0319,
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
           "paired_delta_veh_hrs": 1.2237,
           "paired_ci_95": [
             0.4943,
             1.9531
           ],
-          "traffic_priority_score": 46.3,
+          "traffic_priority_score": 44.6,
           "static_rank": 4,
           "traffic_rank": 5,
           "rank_shift": -1
         },
         {
-          "issue_id": "ISS-01",
-          "title": "BWSSB multi-lane utility excavation (2 of 3 lanes)",
+          "issue_id": "ISS-04",
+          "title": "Deep pothole cluster at GR Tech Park (75% speed cut)",
           "edge_id": "139266402#0",
-          "scenario_type": "lane_closure",
-          "severity_key": "2_lanes_closed",
-          "S": 0.8,
+          "scenario_type": "speed_reduction",
+          "severity_key": "75_pct",
+          "S": 0.65,
           "C": 2,
-          "R": 0,
-          "A": 0.3,
+          "R": 1,
+          "A": 0.2,
           "static_exposure": 0.5,
-          "static_priority_score": 47.7,
-          "traffic_exposure_E": 0.0,
-          "noise_label": "not distinguishable from noise",
-          "paired_delta_veh_hrs": 38.3158,
+          "static_priority_score": 46.7,
+          "traffic_exposure_E": 0.2693,
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "paired_delta_veh_hrs": 10.3189,
           "paired_ci_95": [
-            -3.3442,
-            79.9759
+            9.6765,
+            10.9613
           ],
-          "traffic_priority_score": 37.7,
-          "static_rank": 5,
+          "traffic_priority_score": 42.0,
+          "static_rank": 6,
           "traffic_rank": 6,
-          "rank_shift": -1
+          "rank_shift": 0
         },
         {
           "issue_id": "ISS-02",
@@ -3551,9 +4370,32 @@
                 12.362
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                5.1074,
+                12.8526
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 8.75,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": true
           },
           "mean_teleports": 9.1,
@@ -3561,8 +4403,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 8.7329,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.9501
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.9501,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "1084450328#1",
@@ -3637,9 +4480,32 @@
                 0.4809
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                0.2667,
+                0.4837
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 0.38,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 0.6,
@@ -3647,8 +4513,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 0.3792,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.0413
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.0413,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "580921886#0",
@@ -3723,9 +4590,32 @@
                 1.8996
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                0.8611,
+                1.3754
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 1.11,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": true
           },
           "mean_teleports": 0.3,
@@ -3733,8 +4623,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 1.1099,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.1208
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.1208,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "139266402#0",
@@ -3809,9 +4700,32 @@
                 8.8678
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                8.8127,
+                9.546
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 9.21,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": true
           },
           "mean_teleports": 0.6,
@@ -3819,8 +4733,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 9.1916,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 1.0
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 1.0,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "1084450328#1",
@@ -3895,9 +4810,32 @@
                 0.9949
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                0.7396,
+                1.1155
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 0.94,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 0.1,
@@ -3905,8 +4843,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 0.9361,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.1018
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.1018,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "139266402#0",
@@ -3981,9 +4920,32 @@
                 0.3104
               ]
             },
+            "sign_test": {
+              "n_positive": 8,
+              "n_negative": 2,
+              "n_zero": 0,
+              "p_value": 0.109375,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 14.0,
+              "p_value": 0.193359,
+              "significant_p05": false
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                -0.0285,
+                0.3956
+              ],
+              "excludes_zero": false
+            },
             "effect_as_multiple_of_baseline_ci": 0.19,
             "ci_excludes_zero": false,
             "ci_strictly_positive": false,
+            "distinguishable_from_noise": false,
+            "distinguishable_positive": false,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 0.4,
@@ -3992,7 +4954,8 @@
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 0.0,
           "noise_label": "not distinguishable from noise",
-          "exposure_E": 0.0
+          "exposure_E": 0.0,
+          "distinguishable_from_noise": false
         },
         {
           "edge_id": "1084458390#0",
@@ -4067,9 +5030,32 @@
                 0.5187
               ]
             },
+            "sign_test": {
+              "n_positive": 6,
+              "n_negative": 4,
+              "n_zero": 0,
+              "p_value": 0.753906,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 21.0,
+              "p_value": 0.556641,
+              "significant_p05": false
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                -0.094,
+                0.3266
+              ],
+              "excludes_zero": false
+            },
             "effect_as_multiple_of_baseline_ci": 0.1,
             "ci_excludes_zero": false,
             "ci_strictly_positive": false,
+            "distinguishable_from_noise": false,
+            "distinguishable_positive": false,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 0.3,
@@ -4078,7 +5064,8 @@
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 0.0,
           "noise_label": "not distinguishable from noise",
-          "exposure_E": 0.0
+          "exposure_E": 0.0,
+          "distinguishable_from_noise": false
         },
         {
           "edge_id": "580921886#0",
@@ -4153,9 +5140,32 @@
                 0.0901
               ]
             },
+            "sign_test": {
+              "n_positive": 7,
+              "n_negative": 3,
+              "n_zero": 0,
+              "p_value": 0.34375,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 20.0,
+              "p_value": 0.492188,
+              "significant_p05": false
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                -0.1219,
+                0.1772
+              ],
+              "excludes_zero": false
+            },
             "effect_as_multiple_of_baseline_ci": 0.04,
             "ci_excludes_zero": false,
             "ci_strictly_positive": false,
+            "distinguishable_from_noise": false,
+            "distinguishable_positive": false,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 0.1,
@@ -4164,7 +5174,8 @@
           "mean_completed_trips": 1260.0,
           "effective_delta_veh_hrs": 0.0,
           "noise_label": "not distinguishable from noise",
-          "exposure_E": 0.0
+          "exposure_E": 0.0,
+          "distinguishable_from_noise": false
         }
       ],
       "experiment_b": {
@@ -4228,7 +5239,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 47.7,
             "traffic_exposure_E": 0.9501,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 8.7329,
             "paired_ci_95": [
               3.9639,
@@ -4252,7 +5263,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 46.7,
             "traffic_exposure_E": 1.0,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 9.1916,
             "paired_ci_95": [
               8.7422,
@@ -4300,7 +5311,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 55.1,
             "traffic_exposure_E": 0.1208,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 1.1099,
             "paired_ci_95": [
               0.8007,
@@ -4324,7 +5335,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 53.9,
             "traffic_exposure_E": 0.1018,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 0.9361,
             "paired_ci_95": [
               0.7058,
@@ -4348,7 +5359,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 43.9,
             "traffic_exposure_E": 0.0413,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 0.3792,
             "paired_ci_95": [
               0.2453,
@@ -4466,9 +5477,32 @@
                 23.3558
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                16.4665,
+                67.61
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 13.2,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": true
           },
           "mean_teleports": 17.1,
@@ -4476,8 +5510,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 38.7995,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 1.0
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 1.0,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "1084450328#1",
@@ -4552,9 +5587,32 @@
                 -4.4354
               ]
             },
+            "sign_test": {
+              "n_positive": 8,
+              "n_negative": 2,
+              "n_zero": 0,
+              "p_value": 0.109375,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 11.0,
+              "p_value": 0.105469,
+              "significant_p05": false
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                -0.4976,
+                2.273
+              ],
+              "excludes_zero": false
+            },
             "effect_as_multiple_of_baseline_ci": 0.34,
             "ci_excludes_zero": false,
             "ci_strictly_positive": false,
+            "distinguishable_from_noise": false,
+            "distinguishable_positive": false,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 1.2,
@@ -4563,7 +5621,8 @@
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 0.0,
           "noise_label": "not distinguishable from noise",
-          "exposure_E": 0.0
+          "exposure_E": 0.0,
+          "distinguishable_from_noise": false
         },
         {
           "edge_id": "580921886#0",
@@ -4638,9 +5697,32 @@
                 4.5003
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                4.1093,
+                7.3892
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 1.89,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": true
           },
           "mean_teleports": 1.7,
@@ -4648,8 +5730,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 5.5644,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.1434
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.1434,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "139266402#0",
@@ -4724,9 +5807,32 @@
                 9.9848
               ]
             },
+            "sign_test": {
+              "n_positive": 10,
+              "n_negative": 0,
+              "n_zero": 0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 0.0,
+              "p_value": 0.001953,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                10.7438,
+                12.3272
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 3.92,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": true
           },
           "mean_teleports": 1.2,
@@ -4734,8 +5840,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 11.5286,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.2971
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.2971,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "1084450328#1",
@@ -4810,9 +5917,32 @@
                 -0.2488
               ]
             },
+            "sign_test": {
+              "n_positive": 7,
+              "n_negative": 3,
+              "n_zero": 0,
+              "p_value": 0.34375,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 6.0,
+              "p_value": 0.027344,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                0.7547,
+                2.784
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 0.6,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 0.9,
@@ -4820,8 +5950,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 1.7671,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.0455
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.0455,
+          "distinguishable_from_noise": true
         },
         {
           "edge_id": "139266402#0",
@@ -4896,9 +6027,32 @@
                 -2.4531
               ]
             },
+            "sign_test": {
+              "n_positive": 5,
+              "n_negative": 5,
+              "n_zero": 0,
+              "p_value": 1.0,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 22.0,
+              "p_value": 0.625,
+              "significant_p05": false
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                -1.0564,
+                0.536
+              ],
+              "excludes_zero": false
+            },
             "effect_as_multiple_of_baseline_ci": -0.09,
             "ci_excludes_zero": false,
             "ci_strictly_positive": false,
+            "distinguishable_from_noise": false,
+            "distinguishable_positive": false,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 1.6,
@@ -4907,7 +6061,8 @@
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 0.0,
           "noise_label": "not distinguishable from noise",
-          "exposure_E": 0.0
+          "exposure_E": 0.0,
+          "distinguishable_from_noise": false
         },
         {
           "edge_id": "1084458390#0",
@@ -4982,9 +6137,32 @@
                 -4.244
               ]
             },
+            "sign_test": {
+              "n_positive": 6,
+              "n_negative": 4,
+              "n_zero": 0,
+              "p_value": 0.753906,
+              "significant_p05": false
+            },
+            "wilcoxon_test": {
+              "statistic": 24.0,
+              "p_value": 0.769531,
+              "significant_p05": false
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                -1.2692,
+                0.661
+              ],
+              "excludes_zero": false
+            },
             "effect_as_multiple_of_baseline_ci": -0.05,
             "ci_excludes_zero": false,
             "ci_strictly_positive": false,
+            "distinguishable_from_noise": false,
+            "distinguishable_positive": false,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 1.6,
@@ -4993,7 +6171,8 @@
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 0.0,
           "noise_label": "not distinguishable from noise",
-          "exposure_E": 0.0
+          "exposure_E": 0.0,
+          "distinguishable_from_noise": false
         },
         {
           "edge_id": "580921886#0",
@@ -5068,9 +6247,32 @@
                 1.2648
               ]
             },
+            "sign_test": {
+              "n_positive": 9,
+              "n_negative": 1,
+              "n_zero": 0,
+              "p_value": 0.021484,
+              "significant_p05": true
+            },
+            "wilcoxon_test": {
+              "statistic": 8.0,
+              "p_value": 0.048828,
+              "significant_p05": true
+            },
+            "bootstrap_ci": {
+              "n_resamples": 10000,
+              "seed": 42,
+              "ci_95": [
+                0.3628,
+                2.0172
+              ],
+              "excludes_zero": true
+            },
             "effect_as_multiple_of_baseline_ci": 0.4,
             "ci_excludes_zero": true,
             "ci_strictly_positive": true,
+            "distinguishable_from_noise": true,
+            "distinguishable_positive": true,
             "exceeds_seed_noise": false
           },
           "mean_teleports": 1.4,
@@ -5078,8 +6280,9 @@
           "mean_unfinished_trips": 0.0,
           "mean_completed_trips": 1620.0,
           "effective_delta_veh_hrs": 1.1828,
-          "noise_label": "statistically significant positive delay",
-          "exposure_E": 0.0305
+          "noise_label": "distinguishable from noise (t-CI + nonparam)",
+          "exposure_E": 0.0305,
+          "distinguishable_from_noise": true
         }
       ],
       "experiment_b": {
@@ -5143,7 +6346,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 47.7,
             "traffic_exposure_E": 1.0,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 38.7995,
             "paired_ci_95": [
               6.6176,
@@ -5191,7 +6394,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 55.1,
             "traffic_exposure_E": 0.1434,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 5.5644,
             "paired_ci_95": [
               3.5544,
@@ -5215,7 +6418,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 53.9,
             "traffic_exposure_E": 0.0455,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 1.7671,
             "paired_ci_95": [
               0.5312,
@@ -5239,7 +6442,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 46.7,
             "traffic_exposure_E": 0.2971,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 11.5286,
             "paired_ci_95": [
               10.5752,
@@ -5287,7 +6490,7 @@
             "static_exposure": 0.5,
             "static_priority_score": 32.3,
             "traffic_exposure_E": 0.0305,
-            "noise_label": "statistically significant positive delay",
+            "noise_label": "distinguishable from noise (t-CI + nonparam)",
             "paired_delta_veh_hrs": 1.1828,
             "paired_ci_95": [
               0.1885,
