@@ -81,3 +81,23 @@ def test_compute_paired_statistics():
     assert stats["paired_difference"]["ci_95"][0] > 0.0
     assert stats["effect_as_multiple_of_baseline_ci"] > 1.0
     assert stats["exceeds_seed_noise"] is True
+    assert stats["sign_test"]["n_positive"] == 10
+    assert stats["sign_test"]["p_value"] < 0.05
+    assert stats["wilcoxon_test"]["p_value"] < 0.05
+    assert stats["bootstrap_ci"]["n_resamples"] == 10000
+    assert stats["bootstrap_ci"]["ci_95"][0] > 0.0
+    assert stats["distinguishable_positive"] is True
+
+
+def test_paired_statistics_heavy_tailed_nonparametric():
+    """Verify Sign and Wilcoxon tests catch 10/10 positive gridlock cell even when t-CI spans zero."""
+    baseline = [11.40, 11.59, 12.90, 11.83, 12.15, 12.79, 11.91, 10.82, 15.43, 11.92]
+    disrupted = [21.34, 24.41, 26.19, 126.24, 29.25, 20.14, 27.99, 20.14, 22.38, 187.82]
+
+    stats = compute_paired_statistics(baseline, disrupted)
+    assert stats["paired_difference"]["ci_95"][0] < 0.0  # t-CI overlaps zero
+    assert stats["sign_test"]["n_positive"] == 10
+    assert stats["sign_test"]["p_value"] < 0.05
+    assert stats["wilcoxon_test"]["p_value"] < 0.05
+    assert stats["bootstrap_ci"]["ci_95"][0] > 0.0
+    assert stats["distinguishable_positive"] is True

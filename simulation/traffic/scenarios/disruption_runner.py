@@ -17,6 +17,7 @@ import math
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, asdict, field
 from typing import Optional, Dict, Any, List
+from scipy import stats as scipy_stats
 import sumolib
 import traci
 
@@ -406,12 +407,18 @@ def run_traci_simulation(
 
 def compute_paired_statistics(
     baseline_delays: List[float],
-    disrupted_delays: List[float]
+    disrupted_delays: List[float],
+    bootstrap_resamples: int = 10000,
+    bootstrap_seed: int = 42,
 ) -> Dict[str, Any]:
     """
     Computes paired statistical comparison:
     Delta_i = Disrupted_i - Baseline_i
-    Student's t-based 95% Confidence Interval for paired difference.
+    Includes:
+      1. Student's t-based 95% Confidence Interval (df = n - 1)
+      2. Exact two-sided Sign Test on non-zero paired differences
+      3. Exact two-sided Wilcoxon Signed-Rank Test on paired differences
+      4. Percentile Bootstrap 95% CI with 10,000 resamples (deterministic seed)
     """
     n = len(baseline_delays)
     if n != len(disrupted_delays) or n < 2:
@@ -444,9 +451,46 @@ def compute_paired_statistics(
 
     effect_as_multiple_of_baseline_ci = (diff_mean / base_ci_width) if base_ci_width > 1e-4 else float("inf")
 
-    # CI excludes zero strictly (either positive or negative; for positive delay exposure we check > 0)
+    # 1. Parametric Student's t check
     ci_excludes_zero = (diff_ci_lower > 0.0) or (diff_ci_upper < 0.0)
     ci_strictly_positive = diff_ci_lower > 0.0
+
+    # 2. Exact two-sided Sign test
+    n_pos = sum(1 for d in diffs if d > 0.0)
+    n_neg = sum(1 for d in diffs if d < 0.0)
+    n_zero = n - n_pos - n_neg
+    n_nz = n_pos + n_neg
+    if n_nz > 0:
+        sign_p = float(scipy_stats.binomtest(n_pos, n_nz, p=0.5, alternative="two-sided").pvalue)
+    else:
+        sign_p = 1.0
+
+    # 3. Exact two-sided Wilcoxon signed-rank test
+    if n_nz > 0:
+        try:
+            w_res = scipy_stats.wilcoxon(diffs, alternative="two-sided", method="exact")
+            wilcoxon_stat = float(w_res.statistic)
+            wilcoxon_p = float(w_res.pvalue)
+        except Exception:
+            w_res = scipy_stats.wilcoxon(diffs, alternative="two-sided")
+            wilcoxon_stat = float(w_res.statistic)
+            wilcoxon_p = float(w_res.pvalue)
+    else:
+        wilcoxon_stat = 0.0
+        wilcoxon_p = 1.0
+
+    # 4. Deterministic Bootstrap 95% CI (10,000 resamples)
+    rng = random.Random(bootstrap_seed)
+    boot_means = sorted(sum(rng.choices(diffs, k=n)) / n for _ in range(bootstrap_resamples))
+    boot_low = boot_means[int(0.025 * bootstrap_resamples)]
+    boot_high = boot_means[min(bootstrap_resamples - 1, int(0.975 * bootstrap_resamples))]
+    boot_excludes_zero = (boot_low > 0.0) or (boot_high < 0.0)
+
+    # Revised S3.1 rule: distinguishable from noise if t-CI OR Sign test (p<0.05) OR Wilcoxon (p<0.05) supports it
+    distinguishable_from_noise = ci_excludes_zero or (sign_p < 0.05) or (wilcoxon_p < 0.05)
+    distinguishable_positive = ci_strictly_positive or (
+        diff_mean > 0.0 and (sign_p < 0.05 or wilcoxon_p < 0.05)
+    )
     exceeds_seed_noise = ci_strictly_positive and (effect_as_multiple_of_baseline_ci >= 1.0)
 
     return {
@@ -475,8 +519,28 @@ def compute_paired_statistics(
             "ci_95": [round(diff_ci_lower, 4), round(diff_ci_upper, 4)],
             "samples": [round(x, 4) for x in diffs]
         },
+        "sign_test": {
+            "n_positive": n_pos,
+            "n_negative": n_neg,
+            "n_zero": n_zero,
+            "p_value": round(sign_p, 6),
+            "significant_p05": sign_p < 0.05,
+        },
+        "wilcoxon_test": {
+            "statistic": round(wilcoxon_stat, 4),
+            "p_value": round(wilcoxon_p, 6),
+            "significant_p05": wilcoxon_p < 0.05,
+        },
+        "bootstrap_ci": {
+            "n_resamples": bootstrap_resamples,
+            "seed": bootstrap_seed,
+            "ci_95": [round(boot_low, 4), round(boot_high, 4)],
+            "excludes_zero": boot_excludes_zero,
+        },
         "effect_as_multiple_of_baseline_ci": round(effect_as_multiple_of_baseline_ci, 2),
         "ci_excludes_zero": ci_excludes_zero,
         "ci_strictly_positive": ci_strictly_positive,
+        "distinguishable_from_noise": distinguishable_from_noise,
+        "distinguishable_positive": distinguishable_positive,
         "exceeds_seed_noise": exceeds_seed_noise
     }

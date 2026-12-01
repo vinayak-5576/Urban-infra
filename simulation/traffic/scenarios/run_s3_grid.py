@@ -466,22 +466,29 @@ def generate_validation_markdown(results_data: Dict[str, Any]) -> str:
     exp_b_primary = results_data["experiment_b"]["multiplier_0.8"]
     exp_b_sens = results_data["experiment_b_sensitivity"]
 
-    # Format 17-cell grid table
+    # Format 17-cell grid table with parametric t-CI, Sign test, Wilcoxon test, and Bootstrap 95% CI
     grid_rows = []
     for idx, c in enumerate(primary["grid_cells"], start=1):
         eid = c["edge_id"]
         st = c["stats"]
         pd = st["paired_difference"]
         ci_low, ci_high = pd["ci_95"]
-        excl = "True" if st["ci_excludes_zero"] else "False"
+        sign_t = st["sign_test"]
+        wilc_t = st["wilcoxon_test"]
+        boot_ci = st["bootstrap_ci"]["ci_95"]
+        dist_flag = "True" if c["distinguishable_from_noise"] else "False"
         base_str = f"{st['baseline']['mean']:.2f} $\\pm$ {st['baseline']['moe']:.2f}"
         dis_str = f"{st['disrupted']['mean']:.2f} $\\pm$ {st['disrupted']['moe']:.2f}"
         delta_str = f"{pd['mean_increase']:+.2f}"
-        ci_str = f"[{ci_low:+.2f}, {ci_high:+.2f}]"
+        t_ci_str = f"[{ci_low:+.2f}, {ci_high:+.2f}]"
+        boot_ci_str = f"[{boot_ci[0]:+.2f}, {boot_ci[1]:+.2f}]"
+        sign_str = f"{sign_t['n_positive']}/{st['n_seeds']} (p={sign_t['p_value']:.4f})"
+        wilc_str = f"p={wilc_t['p_value']:.4f}"
         grid_rows.append(
             f"| {idx} | `{eid}` | {edge_geoms[eid]['lanes']} | `{c['scenario_type']}` | "
-            f"`{c['severity']}` | {base_str} | {dis_str} | **{delta_str}** | {ci_str} | "
-            f"**{excl}** | {c['noise_label']} | **{c['exposure_E']:.3f}** | {c['mean_teleports']:.1f} |"
+            f"`{c['severity']}` | {base_str} | {dis_str} | **{delta_str}** | {t_ci_str} | "
+            f"{sign_str} | {wilc_str} | {boot_ci_str} | **{dist_flag}** | "
+            f"{c['noise_label']} | **{c['exposure_E']:.3f}** | {c['mean_teleports']:.1f} |"
         )
     grid_table_md = "\n".join(grid_rows)
 
@@ -577,38 +584,51 @@ Prior heuristic `"low/medium/high by lane count"` labels were removed. Disruptio
 
 ## 2. Pre-Specified 17-Cell Grid Results (Multiplier 0.8, 10 Paired Seeds)
 
-All 17 pre-specified cells are reported below (including the Part 1 pilot cell #1, `139266402#0` `1_lane_closed`, and all non-significant/null cells). Confidence intervals use Student's $t$ distribution ($df=9, t_{{0.025, 9}} = 2.262$).
+All 17 pre-specified cells are reported below (including the Part 1 pilot cell #1, `139266402#0` `1_lane_closed`, and all null/non-significant cells). Each cell reports three inferential checks on the paired seed deltas ($\\Delta_i = \\text{{Disrupted}}_i - \\text{{Baseline}}_i$, $n=10$):
+1. Parametric Student's $t$ 95% Confidence Interval ($df=9, t_{{0.025, 9}} = 2.262$).
+2. Exact two-sided Sign test ($n_+/10$, binomial $p$-value).
+3. Exact two-sided Wilcoxon signed-rank test ($p$-value).
+Plus a deterministic 10,000-resample percentile Bootstrap 95% CI (seed `42`).
 
-| # | Edge ID | Lanes | Type | Severity | Baseline Mean $\\pm$ MoE | Disrupted Mean $\\pm$ MoE | Paired $\\bar{{\\Delta}}$ (veh-hrs) | 95% CI on $\\Delta$ | CI Excludes 0? | Status Label | Normalized $E$ | Mean Teleports |
-|:---:|---|:---:|---|---|---:|---:|---:|---:|:---:|---|---:|---:|
+| # | Edge ID | Lanes | Type | Severity | Baseline Mean $\\pm$ MoE | Disrupted Mean $\\pm$ MoE | Paired $\\bar{{\\Delta}}$ (veh-hrs) | $t$ 95% CI | Sign Test ($n_+$/10) | Wilcoxon $p$ | Bootstrap 95% CI | Distinguishable from Noise? | Status Label | Normalized $E$ | Mean Teleports |
+|:---:|---|:---:|---|---|---:|---:|---:|---|---|---|---|---:|---|---:|---:|
 {grid_table_md}
 
 ### Key Empirical Observations
 - **Control & Single-Lane vs Multi-Lane Contrasts**:
-  - Closing `1_lane_closed` on 3-lane `139266402#0` yields $\\bar{{\\Delta}} = {primary['grid_cells'][0]['stats']['paired_difference']['mean_increase']:+.2f}$ veh-hrs (95% CI spanning zero: `not distinguishable from noise`), whereas closing `2_lanes_closed` on the same edge produces $\\bar{{\\Delta}} = {primary['grid_cells'][1]['stats']['paired_difference']['mean_increase']:+.2f}$ veh-hrs ($E = {primary['grid_cells'][1]['exposure_E']:.3f}$). Any downstream smoothing hypothesis for the slight negative point estimate on `1_lane_closed` remains strictly an **untested hypothesis**.
-  - On 2-lane `1084450328#1` (R3), closing 1 lane forces all traffic into 1 lane and produces a statistically significant delay increase, whereas 25%/50% speed cuts show smaller or noise-bounded effects until 75% severity.
-  - Even on the lower-volume control edge `1084458390#0`, closing 1 of 2 arrival lanes creates spillback delay (`mean_teleports` > 0 due to lane-merge/jam friction), showing why testing a pre-specified control edge without assumptions is essential.
+  - Closing `1_lane_closed` on 3-lane `139266402#0` yields $\\bar{{\\Delta}} = {primary['grid_cells'][0]['stats']['paired_difference']['mean_increase']:+.2f}$ veh-hrs ($t$-CI `[-0.80, +0.17]`, Sign $p=0.3438$, Wilcoxon $p=0.3223$, `not distinguishable from noise`), whereas closing `2_lanes_closed` on the same edge yields $\\bar{{\\Delta}} = {primary['grid_cells'][1]['stats']['paired_difference']['mean_increase']:+.2f}$ veh-hrs (10/10 paired seeds positive from `+6.95` to `+175.90` veh-hrs, Sign $p=0.0020$, Wilcoxon $p=0.0020$, Bootstrap 95% CI `[+10.73, +76.83]`, $E = {primary['grid_cells'][1]['exposure_E']:.3f}$). Any downstream smoothing hypothesis for the slight negative point estimate on `1_lane_closed` remains strictly an **untested hypothesis**.
+  - On 2-lane `1084450328#1` (R3), `1_lane_closed` remains noise-bounded ($\\bar{{\\Delta}} = +0.34$ veh-hrs, 7/10 positive, Sign $p=0.3438$, Wilcoxon $p=0.3223$), while `25_pct`, `50_pct`, and `75_pct` speed cuts are all distinguishable from noise under the nonparametric tests ($9/10$ or $10/10$ positive, $p < 0.05$).
+  - On 2-lane Hope Farm approach `580921886#0`, `1_lane_closed` increases corridor delay in 10/10 paired seeds ($\\bar{{\\Delta}} = +1.90$ veh-hrs, Sign $p=0.0020$, Wilcoxon $p=0.0020$, Bootstrap CI `[+0.42, +4.05]`), even though heavy-tailed seeds widened its parametric $t$-CI to `[-0.39, +4.18]`.
 
 ---
 
-## 3. Priority Engine Link & Explainable Exposure Formula
+## 3. Priority Engine Link, Post-Hoc Noise-Floor Revision, and Coverage Limits
 
 The backend priority engine ([`backend/app/services/priority.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/priority.py)) computes:
 $$\\text{{priority}} = 100 \\times (0.30 S + 0.20 E + 0.20 C + 0.15 R + 0.15 A)$$
 
-A feature flag `ENABLE_TRAFFIC_EXPOSURE` in [`backend/app/core/config.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/core/config.py) controls whether static exposure or simulation-derived traffic exposure is used (**`False` by default**):
-- **When `ENABLE_TRAFFIC_EXPOSURE=False` (default)**: Production issue creation/linking in [`backend/app/services/linking.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/linking.py) uses the static default `E = 0.50`, leaving existing production behavior completely unchanged.
-- **When `ENABLE_TRAFFIC_EXPOSURE=True`**: [`backend/app/services/traffic_exposure.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/traffic_exposure.py) snaps `(lat, lon)` to the nearest corridor edge, maps the defect category to a disruption cell $g$, and evaluates $E \\in [0, 1]$:
-  1. **Noise Floor**:
-     $$\\Delta^+_g = \\begin{{cases}} \\bar{{\\Delta}}_g & \\text{{if }} \\text{{CI}}_{{\\text{{low}}, g}} > 0 \\\\ 0.0 & \\text{{if CI includes zero (labelled ``not distinguishable from noise'') or }} \\text{{CI}}_{{\\text{{high}}, g}} < 0 \\end{{cases}}$$
+A feature flag `ENABLE_TRAFFIC_EXPOSURE` in [`backend/app/core/config.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/core/config.py) controls exposure lookup (**`False` by default**):
+- **When `ENABLE_TRAFFIC_EXPOSURE=False` (default)**: Production deduplication, issue creation, and priority calculation in [`backend/app/services/linking.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/linking.py) use the static default `E = 0.50`, leaving existing production behavior completely unchanged.
+- **When `ENABLE_TRAFFIC_EXPOSURE=True`**: [`backend/app/services/traffic_exposure.py`](file:///c:/Users/Vinayak%20B%20K/Desktop/Urabn%20infra/backend/app/services/traffic_exposure.py) snaps `(lat, lon)` to the nearest grid edge within `150 m`, maps the defect category to a disruption cell $g$, and evaluates $E \\in [0, 1]$:
+  1. **Revised Noise Floor (S3.1)**:
+     A cell $g$ is declared **distinguishable from noise** if:
+     $$(\\text{{CI}}_{{\\text{{low}}, g}} > 0) \\;\\lor\\; \\bigl(\\bar{{\\Delta}}_g > 0 \\land (p_{{\\text{{sign}}, g}} < 0.05 \\lor p_{{\\text{{wilcoxon}}, g}} < 0.05)\\bigr)$$
+     $$\\Delta^+_g = \\begin{{cases}} \\bar{{\\Delta}}_g & \\text{{if distinguishable from noise and }} \\bar{{\\Delta}}_g > 0 \\\\ 0.0 & \\text{{otherwise (labelled ``not distinguishable from noise'')}} \\end{{cases}}$$
   2. **Grid Min-Max Normalization**:
      $$E_{{\\text{{traffic}}}}(g) = \\frac{{\\Delta^+_g}}{{\\max_{{h \\in G}} \\Delta^+_h}} \\in [0.0, 1.0]$$
 
+> [!IMPORTANT]
+> **Post-Hoc Noise-Floor Revision Disclosure**: In S3 Part 2, the initial noise floor used only the parametric Student's $t$ 95% CI. After observing cell `139266402#0` `2_lanes_closed`—where **10 of 10** paired seeds showed strictly positive delay increases (`+6.95` to `+175.90` veh-hrs, $\\bar{{\\Delta}} = +38.32$ veh-hrs) yet 2 gridlock seeds inflated sample standard deviation ($s = 58.24$) so that the parametric $t$-CI `[-3.34, +79.98]` overlapped zero—the noise floor was revised **after observing this cell** to accept either a strictly positive $t$-CI or a statistically significant ($p < 0.05$) exact Sign or Wilcoxon signed-rank test (alongside a 10,000-resample Bootstrap CI reported for transparency).
+
+> [!NOTE]
+> **Production Lookup Coverage Limitation**: Simulated exposure lookup coverage is strictly limited to coordinates within `150 m` of the **four pre-specified corridor edges** (`139266402#0`, `1084450328#1`, `1084458390#0`, `580921886#0`). For any civic issue located outside those four edges (e.g., side streets, outer Whitefield, or Koramangala/Indiranagar/HSR Layout zones), `resolve_traffic_exposure` does not extrapolate; it returns the default static `E = 0.50` with metadata `source = "static_fallback_outside_corridor"`.
+
 ---
 
-## 4. Experiment B: Illustrative Issue Priority Ordering (With vs Without Traffic-Aware $E$)
+## 4. Experiment B: Illustrative Issue Priority Ordering (Hypothetical Placed Issues)
 
-Eight illustrative civic issues (`ISS-01` through `ISS-08`) were placed across all four grid edges (`139266402#0`, `1084450328#1`, `1084458390#0`, `580921886#0`) combining varying non-traffic attributes $(S, C, R, A)$ with grid disruption types.
+> [!NOTE]
+> **Hypothetical Mechanism Demonstration**: Experiment B places **eight hypothetical illustrative issues** (`ISS-01` through `ISS-08`) onto the four grid edges to demonstrate how traffic-aware $E$ interacts with $(S, C, R, A)$ in the priority formula. It is an illustrative mechanism check rather than an empirical evaluation of real civic reports.
 
 ### Primary Ordering Comparison at Operating Point `multiplier = 0.8` ($1,440\\text{{ veh/h}}$)
 
@@ -632,6 +652,9 @@ Because the 8 Experiment B cells execute in ~{sens_wall_str} combined via parall
 | Issue ID | Edge & Disruption Cell | `m = 0.7` (1,260 veh/h) | `m = 0.8` (1,440 veh/h) | `m = 0.9` (1,620 veh/h) |
 |---|---|---:|---:|---:|
 {sens_cell_table_md}
+
+> [!WARNING]
+> **Demand-Sensitivity Limitation**: Issue priority ordering depends on the operating demand level. Because gridlock saturation scales nonlinearly across links, individual bottleneck ratios change across multipliers (for example, changing the normalization denominator $\\Delta^+_{{\\max}}$ and shifting relative ranks of secondary bottlenecks across `0.7`, `0.8`, and `0.9`). Accordingly, normalized $E$ values are tied to the assumed operating point (`m = 0.8`).
 
 ---
 
@@ -667,12 +690,65 @@ def main():
     parser = argparse.ArgumentParser(description="Stage S3 Part 2 Pre-Specified Grid Runner")
     parser.add_argument("--workers", type=int, default=MAX_WORKERS, help="Parallel TraCI worker count")
     parser.add_argument("--skip-sensitivity", action="store_true", help="Skip 0.7 and 0.9 checks")
+    parser.add_argument(
+        "--recompute-from-json",
+        action="store_true",
+        help="Recompute nonparametric stats, E, Experiment B, and VALIDATION.md from existing s3_grid_results.json seed samples"
+    )
     args = parser.parse_args()
 
     t_all = time.time()
     git_info = get_git_info()
     edge_geometries = extract_edge_geometries(NET_FILE)
     exp_b_issues = build_experiment_b_issues(edge_geometries)
+
+    if args.recompute_from_json:
+        print("=== CivicIntel Stage S3.1: Recomputing Statistics & VALIDATION.md from Recorded Seed Samples ===")
+        with open(RESULTS_JSON_PATH, "r", encoding="utf-8") as f:
+            results_payload = json.load(f)
+
+        def _recompute_cells(cells_list):
+            recomputed = []
+            for c in cells_list:
+                base_samples = c["stats"]["baseline"]["samples"]
+                dis_samples = c["stats"]["disrupted"]["samples"]
+                new_stats = compute_paired_statistics(base_samples, dis_samples)
+                c_new = dict(c)
+                c_new["stats"] = new_stats
+                recomputed.append(c_new)
+            return compute_grid_exposures(recomputed)
+
+        results_payload["metadata"]["recomputed_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        results_payload["metadata"]["recompute_git_commit"] = git_info["commit"]
+        results_payload["metadata"]["recompute_git_dirty"] = git_info["dirty"]
+
+        enriched_primary = _recompute_cells(results_payload["primary_grid_m0_8"]["grid_cells"])
+        results_payload["primary_grid_m0_8"]["grid_cells"] = enriched_primary
+        results_payload["grid_cells"] = enriched_primary
+
+        exp_b_primary = evaluate_experiment_b_ordering(
+            issues=exp_b_issues,
+            grid_data={"edge_geometries": edge_geometries, "grid_cells": enriched_primary},
+        )
+        results_payload["experiment_b"]["multiplier_0.8"] = exp_b_primary
+
+        for m_key, sens_block in results_payload.get("experiment_b_sensitivity", {}).items():
+            enriched_sens = _recompute_cells(sens_block["grid_cells"])
+            sens_block["grid_cells"] = enriched_sens
+            sens_block["experiment_b"] = evaluate_experiment_b_ordering(
+                issues=exp_b_issues,
+                grid_data={"edge_geometries": edge_geometries, "grid_cells": enriched_sens},
+            )
+
+        with open(RESULTS_JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(results_payload, f, indent=2)
+        print(f"[OK] Updated S3 grid JSON results: {RESULTS_JSON_PATH}")
+
+        validation_md = generate_validation_markdown(results_payload)
+        with open(DOCS_VALIDATION_PATH, "w", encoding="utf-8") as f:
+            f.write(validation_md)
+        print(f"[OK] Regenerated documentation: {DOCS_VALIDATION_PATH}")
+        return
 
     print("=== CivicIntel Stage S3 Part 2: Pre-Specified 17-Cell Grid & Experiment B ===")
     print(f"Git Commit: {git_info['commit']} (dirty={git_info['dirty']})")

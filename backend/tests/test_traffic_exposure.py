@@ -5,7 +5,6 @@ Unit tests for Stage S3 Traffic-Aware Exposure service and priority feature flag
 from backend.app.core.config import settings
 from backend.app.services.traffic_exposure import (
     NOISE_FLOOR_LABEL,
-    SIGNIFICANT_LABEL,
     compute_grid_exposures,
     evaluate_experiment_b_ordering,
     resolve_traffic_exposure,
@@ -19,46 +18,62 @@ def test_enable_traffic_exposure_defaults_false():
 
 def test_compute_grid_exposures_noise_floor_and_normalization():
     """
-    Verify noise floor (CI includes zero -> E = 0.0 and labelled 'not distinguishable from noise')
-    and [0, 1] proportional normalization for statistically significant positive delay cells.
+    Verify revised S3.1 noise floor:
+      - CI includes zero AND nonparametric p >= 0.05 -> E = 0.0 ('not distinguishable from noise')
+      - t-CI includes zero BUT Sign/Wilcoxon p < 0.05 with positive mean -> distinguishable from noise
+      - [0, 1] normalization scales against the max effective positive delta.
     """
     sample_cells = [
         {
             "edge_id": "139266402#0",
             "scenario_type": "lane_closure",
             "severity": "1_lane_closed",
-            "stats": {"paired_difference": {"mean_increase": -0.31, "ci_95": [-0.80, 0.17]}},
+            "stats": {
+                "paired_difference": {"mean_increase": -0.31, "ci_95": [-0.80, 0.17]},
+                "sign_test": {"p_value": 0.3438},
+                "wilcoxon_test": {"p_value": 0.3223},
+            },
         },
         {
             "edge_id": "1084450328#1",
             "scenario_type": "lane_closure",
             "severity": "1_lane_closed",
-            "stats": {"paired_difference": {"mean_increase": 2.50, "ci_95": [1.80, 3.20]}},
+            "stats": {
+                "paired_difference": {"mean_increase": 2.50, "ci_95": [1.80, 3.20]},
+                "sign_test": {"p_value": 0.0020},
+                "wilcoxon_test": {"p_value": 0.0020},
+            },
         },
         {
             "edge_id": "139266402#0",
             "scenario_type": "lane_closure",
             "severity": "2_lanes_closed",
-            "stats": {"paired_difference": {"mean_increase": 10.00, "ci_95": [8.50, 11.50]}},
+            "stats": {
+                "paired_difference": {"mean_increase": 10.00, "ci_95": [-1.50, 21.50]},
+                "sign_test": {"p_value": 0.0020},
+                "wilcoxon_test": {"p_value": 0.0020},
+            },
         },
     ]
 
     enriched = compute_grid_exposures(sample_cells)
 
-    # Cell 0: CI includes zero -> E = 0.0, noise label
+    # Cell 0: noise under both t-CI and nonparametric -> E = 0.0
     assert enriched[0]["effective_delta_veh_hrs"] == 0.0
     assert enriched[0]["exposure_E"] == 0.0
+    assert enriched[0]["distinguishable_from_noise"] is False
     assert enriched[0]["noise_label"] == NOISE_FLOOR_LABEL
 
     # Cell 1: 2.50 / 10.00 = 0.25
     assert enriched[1]["effective_delta_veh_hrs"] == 2.5
     assert enriched[1]["exposure_E"] == 0.25
-    assert enriched[1]["noise_label"] == SIGNIFICANT_LABEL
+    assert enriched[1]["distinguishable_from_noise"] is True
 
-    # Cell 2: max cell -> E = 1.0
+    # Cell 2: t-CI overlapped zero, but nonparametric p=0.002 < 0.05 -> distinguishable, E = 1.0
     assert enriched[2]["effective_delta_veh_hrs"] == 10.0
     assert enriched[2]["exposure_E"] == 1.0
-    assert enriched[2]["noise_label"] == SIGNIFICANT_LABEL
+    assert enriched[2]["distinguishable_from_noise"] is True
+    assert "nonparametric" in enriched[2]["noise_label"]
 
 
 def test_resolve_traffic_exposure_and_experiment_b():
@@ -93,7 +108,7 @@ def test_resolve_traffic_exposure_and_experiment_b():
     assert e_val == 1.0
     assert meta["edge_id"] == "1084450328#1"
 
-    # Outside corridor (Koramangala) -> falls back safely to 0.5
+    # Outside corridor (Koramangala) -> falls back safely to default 0.5
     e_out, meta_out = resolve_traffic_exposure(
         latitude=12.9352,
         longitude=77.6245,
@@ -103,6 +118,17 @@ def test_resolve_traffic_exposure_and_experiment_b():
     )
     assert e_out == 0.5
     assert meta_out["source"] == "static_fallback_outside_corridor"
+
+    # Elsewhere in Whitefield (>150m away from the 4 simulated corridor edges) -> falls back safely to 0.5
+    e_wf_out, meta_wf_out = resolve_traffic_exposure(
+        latitude=12.9980,
+        longitude=77.7550,
+        category_id="cat-pothole",
+        fallback_exposure=0.5,
+        grid_data=mock_grid,
+    )
+    assert e_wf_out == 0.5
+    assert meta_wf_out["source"] == "static_fallback_outside_corridor"
 
     # Experiment B ranking shift
     issues = [

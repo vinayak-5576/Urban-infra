@@ -86,3 +86,70 @@ def test_spatial_adapter_matches_production_linking():
 
     finally:
         db.close()
+
+
+def test_linking_unchanged_when_traffic_exposure_disabled():
+    """
+    Confirm that with ENABLE_TRAFFIC_EXPOSURE=False (default), deduplication,
+    issue creation, and exposure=0.5 / priority scoring in linking.py are unchanged.
+    """
+    from backend.app.core.config import settings
+    from backend.app.services.priority import compute_priority_score
+
+    assert settings.ENABLE_TRAFFIC_EXPOSURE is False
+
+    db = SessionLocal()
+    try:
+        cat_pothole = db.query(Category).filter(Category.id == "cat-pothole").first()
+        zone = db.query(Zone).first()
+        assert cat_pothole is not None
+        assert zone is not None
+
+        # Use Whitefield corridor coordinate (edge 139266402#0) so any leak of traffic exposure would change E != 0.5
+        lat, lon = 12.986444, 77.744861
+        issue_a, created_a = link_or_create_issue(
+            db=db,
+            category=cat_pothole,
+            zone_id=zone.id,
+            latitude=lat,
+            longitude=lon,
+            is_synthetic=True,
+        )
+        assert created_a is True
+        expected_a = compute_priority_score(
+            severity=cat_pothole.severity_weight,
+            exposure=0.5,
+            corroboration_count=1,
+            recurrence_count=0,
+            age_vs_sla=0.0,
+        )
+        assert issue_a.priority_score == expected_a["total_score"]
+        assert issue_a.priority_breakdown["exposure"] == 0.5
+        assert issue_a.priority_breakdown["exposure_meta"]["traffic_exposure_enabled"] is False
+
+        # Second report within dedup radius links to issue_a and increments report_count
+        issue_b, created_b = link_or_create_issue(
+            db=db,
+            category=cat_pothole,
+            zone_id=zone.id,
+            latitude=lat + (5.0 / 111139.0),
+            longitude=lon,
+            is_synthetic=True,
+        )
+        assert created_b is False
+        assert issue_b.id == issue_a.id
+        assert issue_b.report_count == 2
+        expected_b = compute_priority_score(
+            severity=issue_b.severity_score,
+            exposure=0.5,
+            corroboration_count=2,
+            recurrence_count=issue_b.reopen_count,
+            age_vs_sla=0.1,
+        )
+        assert issue_b.priority_score == expected_b["total_score"]
+        assert issue_b.priority_breakdown["exposure"] == 0.5
+
+        db.delete(issue_a)
+        db.commit()
+    finally:
+        db.close()

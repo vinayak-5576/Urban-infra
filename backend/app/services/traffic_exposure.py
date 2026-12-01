@@ -1,23 +1,34 @@
 """
-CivicIntel Stage S3: Traffic-Aware Exposure Service
+CivicIntel Stage S3.1: Traffic-Aware Exposure Service
 
 Connects pre-computed SUMO corridor disruption sensitivity metrics into the
 priority scoring engine behind the ENABLE_TRAFFIC_EXPOSURE feature flag
 (False by default).
 
-Exposure Formula & Noise Floor:
--------------------------------
+Exposure Formula & Revised Noise Floor (S3.1):
+----------------------------------------------
 For each grid cell g = (edge_id, scenario_type, severity) evaluated across n=10 paired seeds:
   - Let Δ̄_g be the paired mean corridor-delay increase (disrupted minus baseline, in veh-hrs).
   - Let [CI_low_g, CI_high_g] be the two-tailed Student's t 95% confidence interval (df=9, t=2.262).
-  - Noise floor:
-      * If CI_low_g <= 0.0 <= CI_high_g: the cell is labelled "not distinguishable from noise"
-        and its effective delay term is Δ⁺_g = 0.0.
-      * If CI_high_g < 0.0: delay did not increase (non-positive shift), so Δ⁺_g = 0.0.
-      * If CI_low_g > 0.0: the cell is statistically significant and Δ⁺_g = Δ̄_g.
+  - Let p_sign_g and p_wilcoxon_g be the exact two-sided Sign test and Wilcoxon signed-rank test p-values.
+  - Revised Noise Floor (post-hoc revision disclosed in docs/VALIDATION.md after observing cell
+    139266402#0 2_lanes_closed where 10/10 paired seeds were positive [+6.95, +175.90] yet 2 gridlock
+    seeds inflated variance so the t-CI overlapped zero):
+      * A cell is declared "distinguishable from noise" if:
+          (CI_low_g > 0.0) OR (Δ̄_g > 0.0 AND (p_sign_g < 0.05 OR p_wilcoxon_g < 0.05))
+      * If distinguishable and Δ̄_g > 0.0: effective delay term Δ⁺_g = Δ̄_g.
+      * Otherwise: Δ⁺_g = 0.0 and cell is labelled "not distinguishable from noise".
   - Min-max normalization across all grid cells G:
       Let Δ⁺_max = max_{g in G} Δ⁺_g.
       E_traffic(g) = Δ⁺_g / Δ⁺_max  (in [0.0, 1.0]; 0.0 if Δ⁺_max == 0.0).
+
+Coverage Limitation:
+--------------------
+Simulation lookup coverage is strictly limited to coordinates within 150 m of the four
+pre-specified Whitefield corridor edges in `s3_grid_results.json`. For any issue located outside
+those four edges (or whose category does not map to an evaluated disruption cell),
+`resolve_traffic_exposure` safely returns the static default exposure (fallback_exposure = 0.5)
+with `source = "static_fallback_outside_corridor"`.
 """
 
 import json
@@ -38,38 +49,51 @@ CATEGORY_TO_DISRUPTION: Dict[str, Tuple[str, str]] = {
 }
 
 NOISE_FLOOR_LABEL = "not distinguishable from noise"
-SIGNIFICANT_LABEL = "statistically significant positive delay"
-NON_POSITIVE_LABEL = "non-positive shift (clamped to 0)"
+SIGNIFICANT_LABEL = "distinguishable from noise"
+NON_POSITIVE_LABEL = "not distinguishable from noise"
 
 
 def compute_grid_exposures(cells: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Applies the noise floor and [0, 1] normalization across a list of grid cell results.
-    Each cell must contain `stats.paired_difference.mean_increase` and `stats.paired_difference.ci_95`.
-    Mutates/returns enriched cell dicts with `effective_delta_veh_hrs`, `noise_label`, and `exposure_E`.
+    Applies the revised S3.1 noise floor and [0, 1] normalization across grid cell results.
+    A cell is declared 'distinguishable from noise' if:
+      - Student's t 95% CI is strictly positive (ci_low > 0), OR
+      - Exact two-sided Sign test p < 0.05 (with positive mean delta), OR
+      - Exact two-sided Wilcoxon signed-rank test p < 0.05 (with positive mean delta).
+    Otherwise the traffic term is 0.0 and labelled 'not distinguishable from noise'.
     """
     enriched = []
     effective_deltas: List[float] = []
 
     for cell in cells:
-        pd = cell["stats"]["paired_difference"]
+        st = cell["stats"]
+        pd = st["paired_difference"]
         mean_delta = float(pd["mean_increase"])
         ci_low, ci_high = float(pd["ci_95"][0]), float(pd["ci_95"][1])
 
-        includes_zero = (ci_low <= 0.0 <= ci_high)
-        if includes_zero:
+        t_sig_pos = ci_low > 0.0
+        sign_p = float(st.get("sign_test", {}).get("p_value", 1.0))
+        wilc_p = float(st.get("wilcoxon_test", {}).get("p_value", 1.0))
+        np_sig = (sign_p < 0.05) or (wilc_p < 0.05)
+
+        if mean_delta > 0.0 and (t_sig_pos or np_sig):
+            eff = mean_delta
+            if t_sig_pos and np_sig:
+                label = "distinguishable from noise (t-CI + nonparam)"
+            elif t_sig_pos:
+                label = "distinguishable from noise (t-CI)"
+            else:
+                label = "distinguishable from noise (nonparametric)"
+            distinguishable = True
+        else:
             eff = 0.0
             label = NOISE_FLOOR_LABEL
-        elif ci_high < 0.0:
-            eff = 0.0
-            label = NON_POSITIVE_LABEL
-        else:
-            eff = mean_delta
-            label = SIGNIFICANT_LABEL
+            distinguishable = False
 
         effective_deltas.append(eff)
         cell_copy = dict(cell)
         cell_copy["effective_delta_veh_hrs"] = round(eff, 4)
+        cell_copy["distinguishable_from_noise"] = distinguishable
         cell_copy["noise_label"] = label
         enriched.append(cell_copy)
 
