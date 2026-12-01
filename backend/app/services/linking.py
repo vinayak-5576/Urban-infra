@@ -3,10 +3,12 @@ from typing import Tuple, Optional
 from sqlalchemy.orm import Session
 from shapely.geometry import Point
 from geoalchemy2.shape import from_shape
+from backend.app.core.config import settings
 from backend.app.db.models import Issue, Category, Report
 from backend.app.services.geo import geo_service
 from backend.app.services.priority import compute_priority_score
 from backend.app.services.routing import determine_department_for_issue
+from backend.app.services.traffic_exposure import resolve_traffic_exposure
 
 def link_or_create_issue(
     db: Session,
@@ -49,15 +51,28 @@ def link_or_create_issue(
     if closest_issue:
         # Link to existing issue! Update corroboration and priority
         closest_issue.report_count += 1
-        
+
+        exposure_val = 0.5
+        exposure_meta = {"source": "static_default", "traffic_exposure_enabled": False}
+        if settings.ENABLE_TRAFFIC_EXPOSURE:
+            exposure_val, exposure_meta = resolve_traffic_exposure(
+                latitude=latitude,
+                longitude=longitude,
+                category_id=category.id,
+                fallback_exposure=0.5,
+                results_path=settings.TRAFFIC_EXPOSURE_RESULTS_PATH,
+            )
+            exposure_meta["traffic_exposure_enabled"] = True
+
         # Calculate updated priority
         breakdown = compute_priority_score(
             severity=closest_issue.severity_score,
-            exposure=0.5,
+            exposure=exposure_val,
             corroboration_count=closest_issue.report_count,
             recurrence_count=closest_issue.reopen_count,
             age_vs_sla=0.1
         )
+        breakdown["exposure_meta"] = exposure_meta
         closest_issue.priority_score = breakdown["total_score"]
         closest_issue.priority_breakdown = breakdown
         db.commit()
@@ -70,13 +85,26 @@ def link_or_create_issue(
     ack_due = now + timedelta(hours=category.sla_ack_hours)
     resolve_due = now + timedelta(hours=category.sla_resolve_hours)
 
+    exposure_val = 0.5
+    exposure_meta = {"source": "static_default", "traffic_exposure_enabled": False}
+    if settings.ENABLE_TRAFFIC_EXPOSURE:
+        exposure_val, exposure_meta = resolve_traffic_exposure(
+            latitude=latitude,
+            longitude=longitude,
+            category_id=category.id,
+            fallback_exposure=0.5,
+            results_path=settings.TRAFFIC_EXPOSURE_RESULTS_PATH,
+        )
+        exposure_meta["traffic_exposure_enabled"] = True
+
     initial_breakdown = compute_priority_score(
         severity=category.severity_weight,
-        exposure=0.5,
+        exposure=exposure_val,
         corroboration_count=1,
         recurrence_count=0,
         age_vs_sla=0.0
     )
+    initial_breakdown["exposure_meta"] = exposure_meta
 
     new_issue = Issue(
         category_id=category.id,

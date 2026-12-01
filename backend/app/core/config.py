@@ -21,6 +21,14 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
     ENABLE_IMAGE_MODEL: bool = False
     ENABLE_SYNTHETIC_DATA_BANNER: bool = True
+    ENABLE_TRAFFIC_EXPOSURE: bool = False
+    TRAFFIC_EXPOSURE_RESULTS_PATH: str = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "simulation",
+        "traffic",
+        "results",
+        "s3_grid_results.json"
+    )
 
     @property
     def cors_origin_list(self) -> List[str]:
