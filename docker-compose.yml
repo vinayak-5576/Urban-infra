@@ -38,6 +38,14 @@ services:
     volumes:
       - ./backend:/app/backend
       - ./backend/uploads:/app/backend/uploads
+      - ./validation/results:/app/validation/results:ro
+      - ./simulation/traffic/results:/app/simulation/traffic/results:ro
+      - ./simulation/governance/results:/app/simulation/governance/results:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/v1/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   web:
     build:

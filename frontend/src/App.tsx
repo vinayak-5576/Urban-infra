@@ -8,6 +8,7 @@ import { CitizenReports } from './features/CitizenReports';
 import { OfficerQueue } from './features/OfficerQueue';
 import { AnalyticsDashboard } from './features/AnalyticsDashboard';
 import { ZoneComparisonView } from './features/ZoneComparisonView';
+import { ScenarioResultsView } from './features/ScenarioResultsView';
 import { api, getStoredUser, clearAuth, setAuthToken } from './api';
 import { User, Zone, Category, Issue, Report, AnalyticsSummary, DemoPersona, ZonePerformance } from './types';
 
@@ -162,6 +163,13 @@ export const App: React.FC = () => {
 
         {activeTab === 'zone_comparison' && (
           <ZoneComparisonView />
+        )}
+
+        {activeTab === 'scenario_results' && (
+          <ScenarioResultsView
+            currentUser={currentUser}
+            onLoginClick={() => setIsAuthModalOpen(true)}
+          />
         )}
       </main>
 

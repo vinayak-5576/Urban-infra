@@ -88,9 +88,19 @@ $env:PYTHONPATH="."
 
 ---
 
-## Demo Accounts (1-Click Sign In)
+## Demo Accounts & Role Matrix (Seeded Logins)
 
-* **Citizen:** `citizen@demo.org` / `citizen123`
-* **Road Officer:** `officer@gba.civic.in` / `officer123`
-* **Zone Head:** `head@gba.civic.in` / `head123`
-* **System Admin:** `admin@gba.civic.in` / `admin123`
+All accounts below are seeded idempotently via `python -m seed.load` (`seed/load.py`):
+
+| Role | Seeded Email | Password | Access Scope (Including Scenario Results) |
+|---|---|---|---|
+| **Citizen** (`citizen`) | `citizen@demo.org` (also `citizen.<zone>@demo.org`) | `citizen123` | Report defects, track own reports, submit post-repair verification feedback. **Scenario Results**: HTTP `403` (restricted). |
+| **Municipal Officer** (`officer`) | `officer@gba.civic.in` (also `officer.<zone>@gba.civic.in`) | `officer123` | Inspect operations queue and transition assigned issues. **Scenario Results**: HTTP `403` (restricted). |
+| **Zone Head** (`zone_head`) | `head@gba.civic.in` (also `head.<zone>@gba.civic.in`) | `head123` | Zone oversight, relative performance, and **read-only Scenario Results dashboard** (`GET /api/v1/scenario-results/{validation,traffic,governance}`). |
+| **System Admin** (`admin`) | `admin@gba.civic.in` | `admin123` | Full platform administration and **read-only Scenario Results dashboard**. |
+
+> **Zone-scoped demo aliases:** `<zone>` may be `koramangala`, `indiranagar`, `hsr`, `whitefield`, `jayanagar`, or `malleshwaram` (e.g., `head.whitefield@gba.civic.in` / `head123`).
+
+### Scenario Results (Read-Only Evaluation Views)
+* `docker-compose.yml` mounts `validation/results`, `simulation/traffic/results`, and `simulation/governance/results` read-only (`:ro`) into the `api` container (and `Dockerfile.api` copies them for standalone builds).
+* `/api/v1/health` checks all three whitelisted JSON files and returns HTTP `503` if any required file is missing, empty, or malformed.

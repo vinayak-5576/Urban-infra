@@ -1,7 +1,7 @@
 import React from 'react';
 import { User } from '../types';
 import { api, setAuthToken } from '../api';
-import { MapPin, AlertTriangle, ClipboardList, Shield, BarChart3, UserCheck, LogOut, LogIn, Activity, Radio, Layers } from 'lucide-react';
+import { MapPin, AlertTriangle, ClipboardList, Shield, BarChart3, UserCheck, LogOut, LogIn, Layers, FlaskConical } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
@@ -129,6 +129,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setActiveTab('zone_comparison')}
           >
             <Layers size={15} /> Zone Comparison
+          </button>
+          <button
+            className={`btn btn-sm ${activeTab === 'scenario_results' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setActiveTab('scenario_results')}
+          >
+            <FlaskConical size={15} /> Scenario Results
           </button>
         </div>
 

@@ -193,3 +193,202 @@ export interface ZoneComparisonResponse {
   zones: ZoneComparisonItem[];
 }
 
+export interface ScenarioBadge {
+  kind: 'real_public_data' | 'simulated' | 'mixed';
+  label: string;
+  description: string;
+}
+
+export interface ScenarioProvenance {
+  source_key: 'validation' | 'traffic' | 'governance';
+  source_file: string;
+  git_commit?: string | null;
+  git_dirty?: boolean | null;
+  recompute_git_commit?: string | null;
+  recompute_git_dirty?: boolean | null;
+  run_date?: string | null;
+  recomputed_at?: string | null;
+  seed_count?: number | null;
+  seeds: number[];
+  extra: Record<string, any>;
+}
+
+export interface FunnelBandCounts {
+  above_band?: number | null;
+  within_band?: number | null;
+  below_band?: number | null;
+}
+
+export interface ValidationFunnelSection {
+  dataset_source?: string | null;
+  total_records_loaded?: number | null;
+  censored_records_last_60_days?: number | null;
+  evaluated_records?: number | null;
+  total_distinct_wards?: number | null;
+  citywide_closure_rate_pct?: number | null;
+  citywide_reopen_rate_pct?: number | null;
+  standard_binomial_closure?: FunnelBandCounts | null;
+  overdispersion_adjusted_closure?: FunnelBandCounts | null;
+  closure_phi_dispersion_factor?: number | null;
+  standard_binomial_reopen?: FunnelBandCounts | null;
+  overdispersion_adjusted_reopen?: FunnelBandCounts | null;
+  reopen_phi_dispersion_factor?: number | null;
+  counts_only_notice: string;
+}
+
+export interface DedupRadiusPoint {
+  radius_label: string;
+  radius_m?: number | null;
+  precision?: number | null;
+  recall?: number | null;
+  f1?: number | null;
+  tp?: number | null;
+  fp?: number | null;
+  tn?: number | null;
+  fn?: number | null;
+}
+
+export interface ValidationDedupSection {
+  badge: ScenarioBadge;
+  label?: string | null;
+  total_test_pairs?: number | null;
+  planted_positives?: number | null;
+  hard_negatives_diff_category?: number | null;
+  hard_negatives_time_expired?: number | null;
+  hard_negatives_outside_radius?: number | null;
+  radius_sweep: DedupRadiusPoint[];
+}
+
+export interface PriorityAblationRow {
+  key: string;
+  label: string;
+  description?: string | null;
+  spearman_rank_correlation?: number | null;
+  precision_at_top_10pct?: number | null;
+  harrells_c_index?: number | null;
+  top_score_value?: number | null;
+  tickets_sharing_top_score?: number | null;
+  cutoff_score_value?: number | null;
+  tickets_sharing_cutoff_score?: number | null;
+  is_degenerate_baseline: boolean;
+}
+
+export interface ValidationPrioritySection {
+  dataset_window?: string | null;
+  notice: string;
+  cohort_filtering: Record<string, any>;
+  ablations: PriorityAblationRow[];
+  honest_takeaway?: string | null;
+}
+
+export interface ValidationScenarioResults {
+  provenance: ScenarioProvenance;
+  badge: ScenarioBadge;
+  assumptions: string[];
+  funnel: ValidationFunnelSection;
+  dedup: ValidationDedupSection;
+  priority_ablation: ValidationPrioritySection;
+}
+
+export interface TrafficGridCell {
+  edge_id: string;
+  edge_role?: string | null;
+  lanes?: number | null;
+  length_m?: number | null;
+  base_speed_kmh?: number | null;
+  scenario_type: string;
+  severity: string;
+  multiplier?: number | null;
+  baseline_mean_veh_hrs?: number | null;
+  disrupted_mean_veh_hrs?: number | null;
+  paired_delta_mean_veh_hrs?: number | null;
+  paired_ci_95?: number[] | null;
+  sign_test_p?: number | null;
+  wilcoxon_p?: number | null;
+  bootstrap_ci_95?: number[] | null;
+  distinguishable_from_noise?: boolean | null;
+  noise_label?: string | null;
+  exposure_E?: number | null;
+}
+
+export interface ExperimentBIssueRow {
+  issue_id: string;
+  title?: string | null;
+  edge_id?: string | null;
+  scenario_type?: string | null;
+  severity_key?: string | null;
+  static_priority_score?: number | null;
+  traffic_priority_score?: number | null;
+  static_exposure?: number | null;
+  traffic_exposure_E?: number | null;
+  noise_label?: string | null;
+  paired_delta_veh_hrs?: number | null;
+  paired_ci_95?: number[] | null;
+  static_rank?: number | null;
+  traffic_rank?: number | null;
+  rank_shift?: number | null;
+}
+
+export interface ExperimentBDemandView {
+  multiplier: number;
+  hourly_demand_rate_veh_hr?: number | null;
+  n_issues?: number | null;
+  spearman_rho?: number | null;
+  static_ordering_ids: string[];
+  traffic_ordering_ids: string[];
+  issues_ranked_by_traffic: ExperimentBIssueRow[];
+}
+
+export interface TrafficScenarioResults {
+  provenance: ScenarioProvenance;
+  badge: ScenarioBadge;
+  assumptions: string[];
+  grid_cells: TrafficGridCell[];
+  experiment_b_by_demand: Record<string, ExperimentBDemandView>;
+  methodological_notes: string[];
+}
+
+export interface MetricEstimate {
+  mean?: number | null;
+  ci_95?: number[] | null;
+}
+
+export interface PairedDiffEstimate {
+  mean?: number | null;
+  ci_95?: number[] | null;
+  ci_excludes_zero?: boolean | null;
+}
+
+export interface GovernancePolicyK5Row {
+  policy: string;
+  is_fifo_ref: boolean;
+  crew_utilisation_pct?: MetricEstimate | null;
+  sla_breach_rate_pct?: MetricEstimate | null;
+  mean_ttr_h?: MetricEstimate | null;
+  median_ttr_h?: MetricEstimate | null;
+  p90_ttr_h?: MetricEstimate | null;
+  max_age_h?: MetricEstimate | null;
+  diff_vs_fifo_sla_breach_pp?: PairedDiffEstimate | null;
+  diff_vs_fifo_mean_ttr_h?: PairedDiffEstimate | null;
+  diff_vs_fifo_p90_ttr_h?: PairedDiffEstimate | null;
+  diff_vs_fifo_max_age_h?: PairedDiffEstimate | null;
+}
+
+export interface DisputeSweepCell {
+  cell_key: string;
+  false_closure_share?: number | null;
+  dispute_probability?: number | null;
+  policies: Record<string, Record<string, any>>;
+}
+
+export interface GovernanceScenarioResults {
+  provenance: ScenarioProvenance;
+  badge: ScenarioBadge;
+  assumptions: string[];
+  k5_policies: GovernancePolicyK5Row[];
+  dispute_loop_sweep: DisputeSweepCell[];
+  traffic_coverage_note: string;
+  dispute_loop_note: string;
+}
+
+

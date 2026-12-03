@@ -2,6 +2,8 @@ import os
 from typing import List
 from pydantic_settings import BaseSettings
 
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
 class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
@@ -14,7 +16,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_MINUTES: int = 120
     REFRESH_TOKEN_DAYS: int = 7
 
-    UPLOAD_DIR: str = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "uploads")
+    UPLOAD_DIR: str = os.path.join(_REPO_ROOT, "backend", "uploads")
     MAX_UPLOAD_MB: int = 10
 
     STUDY_AREA_NAME: str = "Bengaluru Pilot Zones (Koramangala, Indiranagar, HSR Layout)"
@@ -23,12 +25,16 @@ class Settings(BaseSettings):
     ENABLE_SYNTHETIC_DATA_BANNER: bool = True
     ENABLE_TRAFFIC_EXPOSURE: bool = False
     TRAFFIC_EXPOSURE_RESULTS_PATH: str = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        _REPO_ROOT,
         "simulation",
         "traffic",
         "results",
         "s3_grid_results.json"
     )
+    SCENARIO_RESULTS_ROOT: str = _REPO_ROOT
+    VALIDATION_RESULTS_PATH: str = os.path.join(_REPO_ROOT, "validation", "results", "metrics_summary.json")
+    TRAFFIC_GRID_RESULTS_PATH: str = os.path.join(_REPO_ROOT, "simulation", "traffic", "results", "s3_grid_results.json")
+    GOVERNANCE_RESULTS_PATH: str = os.path.join(_REPO_ROOT, "simulation", "governance", "results", "s4_governance_results.json")
 
     @property
     def cors_origin_list(self) -> List[str]:

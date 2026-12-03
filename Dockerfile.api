@@ -17,6 +17,9 @@ COPY backend ./backend
 COPY seed ./seed
 COPY alembic ./alembic
 COPY alembic.ini ./alembic.ini
+COPY validation/results ./validation/results
+COPY simulation/traffic/results ./simulation/traffic/results
+COPY simulation/governance/results ./simulation/governance/results
 
 EXPOSE 8000
 

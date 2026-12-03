@@ -1,21 +1,42 @@
+import logging
 import os
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from backend.app.core.config import settings
 from backend.app.db.session import engine, Base
-from backend.app.api.v1 import auth, zones, reports, issues, analytics
+from backend.app.api.v1 import auth, zones, reports, issues, analytics, scenario_results
 from backend.app.ml.text_classifier import classifier
+from backend.app.services.scenario_results import check_scenario_results_health
+
+logger = logging.getLogger(__name__)
 
 # Initialize database tables
 Base.metadata.create_all(bind=engine)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    results_health = check_scenario_results_health()
+    if not results_health["all_available"]:
+        missing_keys = [
+            f"{k}:{v['error']}"
+            for k, v in results_health["files"].items()
+            if not v["available"]
+        ]
+        logger.error("Scenario results check failed on startup: %s", ", ".join(missing_keys))
+    yield
+
 
 app = FastAPI(
     title="Urban Infrastructure Intelligence API",
     description="Issue-Centric Urban Infrastructure Intelligence for Bengaluru: Report Linking, Explainable Prioritisation, and Accountability Analytics.",
     version="1.0.0",
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    lifespan=lifespan,
 )
 
 # CORS setup
@@ -37,11 +58,13 @@ app.include_router(zones.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
 app.include_router(issues.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
+app.include_router(scenario_results.router, prefix="/api/v1")
 
 @app.get("/api/v1/health", tags=["System"])
 def health_check():
-    return {
-        "status": "healthy",
+    scenario_health = check_scenario_results_health()
+    payload = {
+        "status": "healthy" if scenario_health["all_available"] else "unhealthy",
         "service": "Urban Infrastructure Intelligence Engine",
         "study_area": settings.STUDY_AREA_NAME,
         "database": "connected",
@@ -49,8 +72,12 @@ def health_check():
             "status": "ready",
             "version": classifier.model_version
         },
-        "synthetic_banner_enabled": settings.ENABLE_SYNTHETIC_DATA_BANNER
+        "synthetic_banner_enabled": settings.ENABLE_SYNTHETIC_DATA_BANNER,
+        "scenario_results": scenario_health,
     }
+    if not scenario_health["all_available"]:
+        return JSONResponse(status_code=503, content=payload)
+    return payload
 
 if __name__ == "__main__":
     import uvicorn

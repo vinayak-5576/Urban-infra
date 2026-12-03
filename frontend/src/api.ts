@@ -1,4 +1,23 @@
-import { User, Zone, Category, Issue, Report, AnalyticsSummary, ZoneComparisonResponse } from './types';
+import {
+  User,
+  Zone,
+  Category,
+  Issue,
+  Report,
+  AnalyticsSummary,
+  ZoneComparisonResponse,
+  ValidationScenarioResults,
+  TrafficScenarioResults,
+  GovernanceScenarioResults
+} from './types';
+
+export class ApiHttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
 
 const API_BASE = 'http://127.0.0.1:8000/api/v1';
 
@@ -222,6 +241,40 @@ export const api = {
   async getZoneComparison(): Promise<ZoneComparisonResponse> {
     const res = await fetch(`${API_BASE}/analytics/zone-comparison`);
     if (!res.ok) throw new Error('Failed to load zone comparison');
+    return res.json();
+  },
+
+  // Scenario Results (Stage S6 read-only, zone_head/admin only)
+  async getValidationResults(): Promise<ValidationScenarioResults> {
+    const res = await fetch(`${API_BASE}/scenario-results/validation`, {
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load validation scenario results'));
+    }
+    return res.json();
+  },
+
+  async getTrafficScenarioResults(): Promise<TrafficScenarioResults> {
+    const res = await fetch(`${API_BASE}/scenario-results/traffic`, {
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load traffic scenario results'));
+    }
+    return res.json();
+  },
+
+  async getGovernanceScenarioResults(): Promise<GovernanceScenarioResults> {
+    const res = await fetch(`${API_BASE}/scenario-results/governance`, {
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load governance scenario results'));
+    }
     return res.json();
   }
 };
