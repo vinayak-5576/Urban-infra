@@ -1,0 +1,70 @@
+# CivicIntel Stage S5: Simulated Tech-Park Staggered Evening Departure Config
+version: "1.0"
+label: "simulated"
+
+network:
+  net_file: "simulation/traffic/networks/whitefield_corridor.net.xml"
+  net_file_sha256: "1502ad538acec7c11c57f1bfde28002bcbbdf43a806aa6fd92c72f35fbf3a75f"
+  lateral_resolution: 0.8
+
+simulation:
+  warmup_seconds: 900
+  measurement_seconds: 3600
+  drain_seconds: 900
+  total_seconds: 5400
+  step_length: 1.0
+  viz_edgedata_bin_seconds: 30
+
+evening_demand_assumptions:
+  note: "SIMULATED evening OD; zero inbound-to-ITPL trips; shares and gate splits are explicit ASSUMPTIONS."
+  reference_background_hourly: 1200
+  reference_itpl_pulse_hourly: 600
+  demand_sweep_multipliers: [0.6, 0.7, 0.8, 0.9, 1.0]
+  demand_sweep_seeds: [42, 43, 44, 45, 46]
+  # Updated from evening demand sweep before full S5a policy sweep:
+  chosen_stable_total_cap_veh_h: 1440
+  fixed_background_veh_h: 840
+  itpl_gate_split:
+    ITPL_MAIN: 0.65   # 705882202#0
+    ITPL_BACK: 0.35   # 124141061#0
+  itpl_gateway_split:
+    GW_WEST: 0.50     # 1089723789#1
+    GW_EAST: 0.35     # 1196267096
+    GW_SOUTH: 0.15    # 628341400#0
+
+s5a_experiment:
+  pulse_sizes_veh_h: [600, 450, 300]
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  max_individual_wait_minutes: 40.0
+  # Explicit flexibility naming: share vs wave design
+  policies:
+    simultaneous:
+      flexible_share: 0.0
+      wave_design: "1 wave (100% at +0 min over 5-min gate flush)"
+      wave_weights_min: {0: 1.0, 20: 0.0, 40: 0.0}
+      profile: "wave"
+    spread_30m_peaked:
+      flexible_share: 0.0
+      wave_design: "organic peaked spread over 30 min (+0 to +30 min, peak +10 min; zero employer hold wait)"
+      wave_weights_min: {0: 1.0, 20: 0.0, 40: 0.0}
+      profile: "spread_peaked_30m"
+    fixed_3wave_even:
+      flexible_share: 1.0
+      wave_design: "3 equal waves at 0 / +20 / +40 min (33.3% / 33.3% / 33.3%)"
+      wave_weights_min: {0: 0.333333, 20: 0.333333, 40: 0.333334}
+      profile: "wave"
+    flex_30_2wave_shift:
+      flexible_share: 0.30
+      wave_design: "70% unshifted at +0 min; 30% flexible split evenly 15% at +20 min / 15% at +40 min"
+      wave_weights_min: {0: 0.70, 20: 0.15, 40: 0.15}
+      profile: "wave"
+    flex_60_2wave_shift:
+      flexible_share: 0.60
+      wave_design: "40% unshifted at +0 min; 60% flexible split evenly 30% at +20 min / 30% at +40 min"
+      wave_weights_min: {0: 0.40, 20: 0.30, 40: 0.30}
+      profile: "wave"
+    flex_100_2wave_shift:
+      flexible_share: 1.00
+      wave_design: "0% at +0 min; 100% flexible split evenly 50% at +20 min / 50% at +40 min"
+      wave_weights_min: {0: 0.0, 20: 0.50, 40: 0.50}
+      profile: "wave"

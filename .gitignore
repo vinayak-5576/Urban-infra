@@ -72,6 +72,11 @@ simulation/traffic/results/*.xml
 simulation/traffic/scenarios/*.rou.xml
 simulation/traffic/scenarios/*.rou.alt.xml
 simulation/traffic/scenarios/*.trips.xml
+simulation/stagger/results/*.xml
+simulation/stagger/viz_artifacts/
+simulation/stagger/scenarios/*.rou.xml
+simulation/stagger/scenarios/*.rou.alt.xml
+simulation/stagger/scenarios/*.trips.xml
 *.osm.xml
 *.osm
 *.net.xml
