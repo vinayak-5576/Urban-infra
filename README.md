@@ -103,4 +103,4 @@ All accounts below are seeded idempotently via `python -m seed.load` (`seed/load
 
 ### Scenario Results (Read-Only Evaluation Views)
 * `docker-compose.yml` mounts `validation/results`, `simulation/traffic/results`, and `simulation/governance/results` read-only (`:ro`) into the `api` container (and `Dockerfile.api` copies them for standalone builds).
-* `/api/v1/health` checks all three whitelisted JSON files and returns HTTP `503` if any required file is missing, empty, or malformed.
+* `/api/v1/health` returns `200` whenever the API itself is healthy and reports `scenario_results` availability in the response body (logging a startup warning if any file is missing); the `/api/v1/scenario-results/*` endpoints return HTTP `503` if a file is missing, empty, or malformed.

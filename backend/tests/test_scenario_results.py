@@ -1,8 +1,10 @@
+import asyncio
 import json
 from fastapi.testclient import TestClient
 import pytest
 from fastapi import HTTPException
-from backend.app.main import app
+import backend.app.main as main_module
+from backend.app.main import app, lifespan
 from backend.app.core.config import settings
 from backend.app.schemas.scenario_results import (
     GovernanceScenarioResultsOut,
@@ -161,19 +163,35 @@ def test_no_ward_names_or_ranking_keys_in_responses():
 
 
 def test_missing_empty_and_truncated_file_handling(monkeypatch, tmp_path):
-    """Missing, empty, or corrupt result files must fail cleanly (503) without tracebacks."""
+    """Missing, empty, or corrupt result files fail endpoints (503) while /health stays 200 and reports availability."""
     admin_tok = _login("admin@gba.civic.in", "admin123")
     headers = {"Authorization": f"Bearer {admin_tok}"}
 
-    # 1. Missing file fails endpoint and /health cleanly
+    # 1. Missing file returns 503 on scenario endpoint, logs startup warning, and keeps /health at 200
     missing_path = tmp_path / "does_not_exist.json"
     monkeypatch.setattr(settings, "VALIDATION_RESULTS_PATH", str(missing_path))
+
+    warnings_logged = []
+    monkeypatch.setattr(
+        main_module.logger,
+        "warning",
+        lambda msg, *args: warnings_logged.append(msg % args if args else str(msg)),
+    )
+
+    async def _run_lifespan():
+        async with lifespan(app):
+            pass
+
+    asyncio.run(_run_lifespan())
+    assert any("Scenario results unavailable on startup" in msg for msg in warnings_logged)
+
     r_missing = client.get("/api/v1/scenario-results/validation", headers=headers)
     assert r_missing.status_code == 503
     assert "missing" in r_missing.json()["detail"].lower()
 
     h_missing = client.get("/api/v1/health")
-    assert h_missing.status_code == 503
+    assert h_missing.status_code == 200
+    assert h_missing.json()["status"] == "healthy"
     assert h_missing.json()["scenario_results"]["all_available"] is False
     assert h_missing.json()["scenario_results"]["files"]["validation"]["error"] == "missing"
 
