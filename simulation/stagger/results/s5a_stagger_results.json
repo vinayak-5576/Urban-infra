@@ -1,0 +1,2824 @@
+{
+  "metadata": {
+    "git_commit": "75a661f34630c84912b34d71a19b83441858e764",
+    "git_dirty": false,
+    "timestamp": "2026-12-03T14:14:34+0530",
+    "label": "simulated",
+    "net_file_sha256": "1502ad538acec7c11c57f1bfde28002bcbbdf43a806aa6fd92c72f35fbf3a75f",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "n_seeds": 10,
+    "chosen_stable_total_cap_veh_h": 1440,
+    "fixed_background_veh_h": 840,
+    "pulse_sizes_veh_h": [
+      600,
+      450,
+      300
+    ],
+    "policy_definitions": {
+      "simultaneous": {
+        "flexible_share": 0.0,
+        "wave_design": "1 wave (100% at +0 min over 5-min gate flush)",
+        "wave_weights_min": {
+          "0": 1.0,
+          "20": 0.0,
+          "40": 0.0
+        },
+        "profile": "wave"
+      },
+      "spread_30m_peaked": {
+        "flexible_share": 0.0,
+        "wave_design": "organic peaked spread over 30 min (+0 to +30 min, peak +10 min; zero employer hold wait)",
+        "wave_weights_min": {
+          "0": 1.0,
+          "20": 0.0,
+          "40": 0.0
+        },
+        "profile": "spread_peaked_30m"
+      },
+      "fixed_3wave_even": {
+        "flexible_share": 1.0,
+        "wave_design": "3 equal waves at 0 / +20 / +40 min (33.3% / 33.3% / 33.3%)",
+        "wave_weights_min": {
+          "0": 0.333333,
+          "20": 0.333333,
+          "40": 0.333334
+        },
+        "profile": "wave"
+      },
+      "flex_30_2wave_shift": {
+        "flexible_share": 0.3,
+        "wave_design": "70% unshifted at +0 min; 30% flexible split evenly 15% at +20 min / 15% at +40 min",
+        "wave_weights_min": {
+          "0": 0.7,
+          "20": 0.15,
+          "40": 0.15
+        },
+        "profile": "wave"
+      },
+      "flex_60_2wave_shift": {
+        "flexible_share": 0.6,
+        "wave_design": "40% unshifted at +0 min; 60% flexible split evenly 30% at +20 min / 30% at +40 min",
+        "wave_weights_min": {
+          "0": 0.4,
+          "20": 0.3,
+          "40": 0.3
+        },
+        "profile": "wave"
+      },
+      "flex_100_2wave_shift": {
+        "flexible_share": 1.0,
+        "wave_design": "0% at +0 min; 100% flexible split evenly 50% at +20 min / 50% at +40 min",
+        "wave_weights_min": {
+          "0": 0.0,
+          "20": 0.5,
+          "40": 0.5
+        },
+        "profile": "wave"
+      }
+    },
+    "wall_clock_seconds": 929.07,
+    "viz_seed_rule": "upper_median_by_(corridor_delay_veh_hrs, seed)"
+  },
+  "evening_demand_sweep": {
+    "0.6": {
+      "multiplier": 0.6,
+      "total_hourly_demand_veh_h": 1080,
+      "background_veh_h": 720,
+      "itpl_outbound_veh": 360,
+      "total_system_time_veh_hrs": {
+        "mean": 51.0643,
+        "std": 0.2969,
+        "moe": 0.3686,
+        "ci_95": [
+          50.6957,
+          51.4329
+        ],
+        "ci_pct_of_mean": 0.72
+      },
+      "corridor_delay_veh_hrs": {
+        "mean": 8.4311,
+        "std": 0.3494,
+        "moe": 0.4339,
+        "ci_95": [
+          7.9973,
+          8.865
+        ],
+        "ci_pct_of_mean": 5.15
+      },
+      "mean_completion_pct": 100.0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 720,
+          "itpl_pulse_veh": 360,
+          "total_system_time_veh_hrs": 50.6832,
+          "background_delay_veh_hrs": 10.9064,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 39.7768,
+          "corridor_delay_veh_hrs": 8.2923,
+          "longest_queue_m": 52.77,
+          "longest_queue_veh_est": 9.59,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 720,
+          "bg_unfinished": 0,
+          "itpl_completed": 360,
+          "itpl_unfinished": 0,
+          "multiplier": 0.6
+        },
+        {
+          "seed": 43,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 720,
+          "itpl_pulse_veh": 360,
+          "total_system_time_veh_hrs": 51.2123,
+          "background_delay_veh_hrs": 10.6053,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 40.6069,
+          "corridor_delay_veh_hrs": 8.4619,
+          "longest_queue_m": 54.36,
+          "longest_queue_veh_est": 9.88,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 720,
+          "bg_unfinished": 0,
+          "itpl_completed": 360,
+          "itpl_unfinished": 0,
+          "multiplier": 0.6
+        },
+        {
+          "seed": 44,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 720,
+          "itpl_pulse_veh": 360,
+          "total_system_time_veh_hrs": 50.8481,
+          "background_delay_veh_hrs": 10.6758,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 40.1724,
+          "corridor_delay_veh_hrs": 8.6363,
+          "longest_queue_m": 54.68,
+          "longest_queue_veh_est": 9.94,
+          "longest_queue_edge": "580921886#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 720,
+          "bg_unfinished": 0,
+          "itpl_completed": 360,
+          "itpl_unfinished": 0,
+          "multiplier": 0.6
+        },
+        {
+          "seed": 45,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 720,
+          "itpl_pulse_veh": 360,
+          "total_system_time_veh_hrs": 51.1517,
+          "background_delay_veh_hrs": 10.732,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 40.4198,
+          "corridor_delay_veh_hrs": 7.9236,
+          "longest_queue_m": 46.81,
+          "longest_queue_veh_est": 8.51,
+          "longest_queue_edge": "580921886#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 720,
+          "bg_unfinished": 0,
+          "itpl_completed": 360,
+          "itpl_unfinished": 0,
+          "multiplier": 0.6
+        },
+        {
+          "seed": 46,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 720,
+          "itpl_pulse_veh": 360,
+          "total_system_time_veh_hrs": 51.4262,
+          "background_delay_veh_hrs": 10.8759,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 40.5503,
+          "corridor_delay_veh_hrs": 8.8416,
+          "longest_queue_m": 53.41,
+          "longest_queue_veh_est": 9.71,
+          "longest_queue_edge": "580921886#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 720,
+          "bg_unfinished": 0,
+          "itpl_completed": 360,
+          "itpl_unfinished": 0,
+          "multiplier": 0.6
+        }
+      ]
+    },
+    "0.7": {
+      "multiplier": 0.7,
+      "total_hourly_demand_veh_h": 1260,
+      "background_veh_h": 840,
+      "itpl_outbound_veh": 420,
+      "total_system_time_veh_hrs": {
+        "mean": 65.0211,
+        "std": 1.9102,
+        "moe": 2.3718,
+        "ci_95": [
+          62.6493,
+          67.393
+        ],
+        "ci_pct_of_mean": 3.65
+      },
+      "corridor_delay_veh_hrs": {
+        "mean": 11.8047,
+        "std": 0.345,
+        "moe": 0.4284,
+        "ci_95": [
+          11.3763,
+          12.2331
+        ],
+        "ci_pct_of_mean": 3.63
+      },
+      "mean_completion_pct": 100.0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 840,
+          "itpl_pulse_veh": 420,
+          "total_system_time_veh_hrs": 62.3934,
+          "background_delay_veh_hrs": 14.0558,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 48.3376,
+          "corridor_delay_veh_hrs": 11.7366,
+          "longest_queue_m": 55.87,
+          "longest_queue_veh_est": 10.16,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 839,
+          "bg_unfinished": 0,
+          "itpl_completed": 420,
+          "itpl_unfinished": 0,
+          "multiplier": 0.7
+        },
+        {
+          "seed": 43,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 840,
+          "itpl_pulse_veh": 420,
+          "total_system_time_veh_hrs": 66.7261,
+          "background_delay_veh_hrs": 13.4653,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 53.2608,
+          "corridor_delay_veh_hrs": 12.2027,
+          "longest_queue_m": 50.45,
+          "longest_queue_veh_est": 9.17,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 839,
+          "bg_unfinished": 0,
+          "itpl_completed": 420,
+          "itpl_unfinished": 0,
+          "multiplier": 0.7
+        },
+        {
+          "seed": 44,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 840,
+          "itpl_pulse_veh": 420,
+          "total_system_time_veh_hrs": 65.928,
+          "background_delay_veh_hrs": 13.9893,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 51.9387,
+          "corridor_delay_veh_hrs": 11.3715,
+          "longest_queue_m": 52.58,
+          "longest_queue_veh_est": 9.56,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 839,
+          "bg_unfinished": 0,
+          "itpl_completed": 420,
+          "itpl_unfinished": 0,
+          "multiplier": 0.7
+        },
+        {
+          "seed": 45,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 840,
+          "itpl_pulse_veh": 420,
+          "total_system_time_veh_hrs": 63.6217,
+          "background_delay_veh_hrs": 13.9041,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 49.7176,
+          "corridor_delay_veh_hrs": 11.6113,
+          "longest_queue_m": 53.17,
+          "longest_queue_veh_est": 9.67,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 839,
+          "bg_unfinished": 0,
+          "itpl_completed": 420,
+          "itpl_unfinished": 0,
+          "multiplier": 0.7
+        },
+        {
+          "seed": 46,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 840,
+          "itpl_pulse_veh": 420,
+          "total_system_time_veh_hrs": 66.4364,
+          "background_delay_veh_hrs": 13.9235,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 52.5129,
+          "corridor_delay_veh_hrs": 12.1015,
+          "longest_queue_m": 53.37,
+          "longest_queue_veh_est": 9.7,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 839,
+          "bg_unfinished": 0,
+          "itpl_completed": 420,
+          "itpl_unfinished": 0,
+          "multiplier": 0.7
+        }
+      ]
+    },
+    "0.8": {
+      "multiplier": 0.8,
+      "total_hourly_demand_veh_h": 1440,
+      "background_veh_h": 960,
+      "itpl_outbound_veh": 480,
+      "total_system_time_veh_hrs": {
+        "mean": 91.025,
+        "std": 4.9492,
+        "moe": 6.1453,
+        "ci_95": [
+          84.8797,
+          97.1703
+        ],
+        "ci_pct_of_mean": 6.75
+      },
+      "corridor_delay_veh_hrs": {
+        "mean": 18.172,
+        "std": 1.9144,
+        "moe": 2.377,
+        "ci_95": [
+          15.7951,
+          20.549
+        ],
+        "ci_pct_of_mean": 13.08
+      },
+      "mean_completion_pct": 100.0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 960,
+          "itpl_pulse_veh": 480,
+          "total_system_time_veh_hrs": 88.5926,
+          "background_delay_veh_hrs": 18.8202,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 69.7723,
+          "corridor_delay_veh_hrs": 17.5379,
+          "longest_queue_m": 59.49,
+          "longest_queue_veh_est": 10.82,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 960,
+          "bg_unfinished": 0,
+          "itpl_completed": 480,
+          "itpl_unfinished": 0,
+          "multiplier": 0.8
+        },
+        {
+          "seed": 43,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 960,
+          "itpl_pulse_veh": 480,
+          "total_system_time_veh_hrs": 97.0932,
+          "background_delay_veh_hrs": 20.1981,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 76.8951,
+          "corridor_delay_veh_hrs": 21.2436,
+          "longest_queue_m": 120.94,
+          "longest_queue_veh_est": 21.99,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 960,
+          "bg_unfinished": 0,
+          "itpl_completed": 480,
+          "itpl_unfinished": 0,
+          "multiplier": 0.8
+        },
+        {
+          "seed": 44,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 960,
+          "itpl_pulse_veh": 480,
+          "total_system_time_veh_hrs": 94.3109,
+          "background_delay_veh_hrs": 18.6614,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 75.6496,
+          "corridor_delay_veh_hrs": 17.4149,
+          "longest_queue_m": 57.07,
+          "longest_queue_veh_est": 10.38,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 960,
+          "bg_unfinished": 0,
+          "itpl_completed": 480,
+          "itpl_unfinished": 0,
+          "multiplier": 0.8
+        },
+        {
+          "seed": 45,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 960,
+          "itpl_pulse_veh": 480,
+          "total_system_time_veh_hrs": 84.3635,
+          "background_delay_veh_hrs": 17.4874,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 66.8761,
+          "corridor_delay_veh_hrs": 16.1408,
+          "longest_queue_m": 55.07,
+          "longest_queue_veh_est": 10.01,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 960,
+          "bg_unfinished": 0,
+          "itpl_completed": 480,
+          "itpl_unfinished": 0,
+          "multiplier": 0.8
+        },
+        {
+          "seed": 46,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 960,
+          "itpl_pulse_veh": 480,
+          "total_system_time_veh_hrs": 90.7648,
+          "background_delay_veh_hrs": 18.631,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 72.1338,
+          "corridor_delay_veh_hrs": 18.523,
+          "longest_queue_m": 62.47,
+          "longest_queue_veh_est": 11.36,
+          "longest_queue_edge": "1259767464#1",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 960,
+          "bg_unfinished": 0,
+          "itpl_completed": 480,
+          "itpl_unfinished": 0,
+          "multiplier": 0.8
+        }
+      ]
+    },
+    "0.9": {
+      "multiplier": 0.9,
+      "total_hourly_demand_veh_h": 1620,
+      "background_veh_h": 1080,
+      "itpl_outbound_veh": 540,
+      "total_system_time_veh_hrs": {
+        "mean": 124.7737,
+        "std": 9.8804,
+        "moe": 12.2681,
+        "ci_95": [
+          112.5056,
+          137.0418
+        ],
+        "ci_pct_of_mean": 9.83
+      },
+      "corridor_delay_veh_hrs": {
+        "mean": 27.9291,
+        "std": 6.6775,
+        "moe": 8.2913,
+        "ci_95": [
+          19.6379,
+          36.2204
+        ],
+        "ci_pct_of_mean": 29.69
+      },
+      "mean_completion_pct": 100.0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1080,
+          "itpl_pulse_veh": 540,
+          "total_system_time_veh_hrs": 120.7988,
+          "background_delay_veh_hrs": 24.1973,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 96.6016,
+          "corridor_delay_veh_hrs": 23.0705,
+          "longest_queue_m": 107.73,
+          "longest_queue_veh_est": 19.59,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1078,
+          "bg_unfinished": 0,
+          "itpl_completed": 540,
+          "itpl_unfinished": 0,
+          "multiplier": 0.9
+        },
+        {
+          "seed": 43,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1080,
+          "itpl_pulse_veh": 540,
+          "total_system_time_veh_hrs": 138.6318,
+          "background_delay_veh_hrs": 31.8305,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 106.8013,
+          "corridor_delay_veh_hrs": 38.1595,
+          "longest_queue_m": 274.65,
+          "longest_queue_veh_est": 49.94,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1078,
+          "bg_unfinished": 0,
+          "itpl_completed": 540,
+          "itpl_unfinished": 0,
+          "multiplier": 0.9
+        },
+        {
+          "seed": 44,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1080,
+          "itpl_pulse_veh": 540,
+          "total_system_time_veh_hrs": 125.718,
+          "background_delay_veh_hrs": 26.6539,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 99.0641,
+          "corridor_delay_veh_hrs": 26.1632,
+          "longest_queue_m": 197.51,
+          "longest_queue_veh_est": 35.91,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1078,
+          "bg_unfinished": 0,
+          "itpl_completed": 540,
+          "itpl_unfinished": 0,
+          "multiplier": 0.9
+        },
+        {
+          "seed": 45,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1080,
+          "itpl_pulse_veh": 540,
+          "total_system_time_veh_hrs": 111.5136,
+          "background_delay_veh_hrs": 22.8798,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 88.6338,
+          "corridor_delay_veh_hrs": 21.6278,
+          "longest_queue_m": 80.53,
+          "longest_queue_veh_est": 14.64,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1078,
+          "bg_unfinished": 0,
+          "itpl_completed": 540,
+          "itpl_unfinished": 0,
+          "multiplier": 0.9
+        },
+        {
+          "seed": 46,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1080,
+          "itpl_pulse_veh": 540,
+          "total_system_time_veh_hrs": 127.2065,
+          "background_delay_veh_hrs": 29.4971,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 97.7094,
+          "corridor_delay_veh_hrs": 30.6247,
+          "longest_queue_m": 165.94,
+          "longest_queue_veh_est": 30.17,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1078,
+          "bg_unfinished": 0,
+          "itpl_completed": 540,
+          "itpl_unfinished": 0,
+          "multiplier": 0.9
+        }
+      ]
+    },
+    "1.0": {
+      "multiplier": 1.0,
+      "total_hourly_demand_veh_h": 1800,
+      "background_veh_h": 1200,
+      "itpl_outbound_veh": 600,
+      "total_system_time_veh_hrs": {
+        "mean": 180.0944,
+        "std": 10.9361,
+        "moe": 13.5789,
+        "ci_95": [
+          166.5154,
+          193.6733
+        ],
+        "ci_pct_of_mean": 7.54
+      },
+      "corridor_delay_veh_hrs": {
+        "mean": 47.5525,
+        "std": 7.5187,
+        "moe": 9.3357,
+        "ci_95": [
+          38.2168,
+          56.8882
+        ],
+        "ci_pct_of_mean": 19.63
+      },
+      "mean_completion_pct": 100.0,
+      "per_seed": [
+        {
+          "seed": 42,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1200,
+          "itpl_pulse_veh": 600,
+          "total_system_time_veh_hrs": 177.43,
+          "background_delay_veh_hrs": 43.3002,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 134.1298,
+          "corridor_delay_veh_hrs": 45.5066,
+          "longest_queue_m": 352.56,
+          "longest_queue_veh_est": 64.1,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1200,
+          "bg_unfinished": 0,
+          "itpl_completed": 600,
+          "itpl_unfinished": 0,
+          "multiplier": 1.0
+        },
+        {
+          "seed": 43,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1200,
+          "itpl_pulse_veh": 600,
+          "total_system_time_veh_hrs": 198.9559,
+          "background_delay_veh_hrs": 50.3063,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 148.6496,
+          "corridor_delay_veh_hrs": 60.0828,
+          "longest_queue_m": 364.12,
+          "longest_queue_veh_est": 66.2,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1200,
+          "bg_unfinished": 0,
+          "itpl_completed": 600,
+          "itpl_unfinished": 0,
+          "multiplier": 1.0
+        },
+        {
+          "seed": 44,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1200,
+          "itpl_pulse_veh": 600,
+          "total_system_time_veh_hrs": 177.6051,
+          "background_delay_veh_hrs": 39.926,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 137.6792,
+          "corridor_delay_veh_hrs": 43.2305,
+          "longest_queue_m": 310.05,
+          "longest_queue_veh_est": 56.37,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1200,
+          "bg_unfinished": 0,
+          "itpl_completed": 600,
+          "itpl_unfinished": 0,
+          "multiplier": 1.0
+        },
+        {
+          "seed": 45,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1200,
+          "itpl_pulse_veh": 600,
+          "total_system_time_veh_hrs": 170.4668,
+          "background_delay_veh_hrs": 38.4293,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 132.0375,
+          "corridor_delay_veh_hrs": 40.7794,
+          "longest_queue_m": 296.45,
+          "longest_queue_veh_est": 53.9,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1200,
+          "bg_unfinished": 0,
+          "itpl_completed": 600,
+          "itpl_unfinished": 0,
+          "multiplier": 1.0
+        },
+        {
+          "seed": 46,
+          "policy": "spread_30m_peaked",
+          "background_veh_h": 1200,
+          "itpl_pulse_veh": 600,
+          "total_system_time_veh_hrs": 176.0141,
+          "background_delay_veh_hrs": 43.4898,
+          "itpl_pre_departure_wait_veh_hrs": 0.0,
+          "itpl_travel_time_veh_hrs": 132.5244,
+          "corridor_delay_veh_hrs": 48.1632,
+          "longest_queue_m": 310.27,
+          "longest_queue_veh_est": 56.41,
+          "longest_queue_edge": "1100566688#0",
+          "employee_wait_mean_min": 0.0,
+          "employee_wait_p90_min": 0.0,
+          "employee_wait_max_min": 0.0,
+          "bg_completed": 1200,
+          "bg_unfinished": 0,
+          "itpl_completed": 600,
+          "itpl_unfinished": 0,
+          "multiplier": 1.0
+        }
+      ]
+    }
+  },
+  "cells": {
+    "pulse_600": {
+      "simultaneous": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 200.1206,
+          "std": 8.8319,
+          "moe": 6.318,
+          "ci_95": [
+            193.8026,
+            206.4385
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 18.0707,
+          "std": 2.8114,
+          "moe": 2.0111,
+          "ci_95": [
+            16.0596,
+            20.0819
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 0.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 182.0499,
+          "std": 6.2442,
+          "moe": 4.4668,
+          "ci_95": [
+            177.583,
+            186.5167
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 21.8324,
+          "std": 6.5565,
+          "moe": 4.6902,
+          "ci_95": [
+            17.1422,
+            26.5226
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 92.354,
+          "std": 69.1887,
+          "moe": 49.4946,
+          "ci_95": [
+            42.8594,
+            141.8486
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 16.791,
+          "std": 12.5788,
+          "moe": 8.9983,
+          "ci_95": [
+            7.7927,
+            25.7893
+          ]
+        },
+        "employee_wait_mean_min": 0.0,
+        "employee_wait_p90_min": 0.0,
+        "employee_wait_max_min": 0.0
+      },
+      "spread_30m_peaked": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 125.9815,
+          "std": 3.4931,
+          "moe": 2.4988,
+          "ci_95": [
+            123.4827,
+            128.4804
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 17.2938,
+          "std": 1.1675,
+          "moe": 0.8352,
+          "ci_95": [
+            16.4587,
+            18.129
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 0.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 108.6877,
+          "std": 4.2049,
+          "moe": 3.008,
+          "ci_95": [
+            105.6797,
+            111.6957
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 19.6872,
+          "std": 2.6751,
+          "moe": 1.9137,
+          "ci_95": [
+            17.7736,
+            21.6009
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 92.234,
+          "std": 68.6168,
+          "moe": 49.0855,
+          "ci_95": [
+            43.1485,
+            141.3195
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 16.77,
+          "std": 12.4751,
+          "moe": 8.9242,
+          "ci_95": [
+            7.8458,
+            25.6942
+          ]
+        },
+        "employee_wait_mean_min": 0.0,
+        "employee_wait_p90_min": 0.0,
+        "employee_wait_max_min": 0.0
+      },
+      "fixed_3wave_even": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 302.858,
+          "std": 1.4162,
+          "moe": 1.0131,
+          "ci_95": [
+            301.845,
+            303.8711
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 16.1815,
+          "std": 0.7833,
+          "moe": 0.5603,
+          "ci_95": [
+            15.6212,
+            16.7418
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 200.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            200.0,
+            200.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 86.6765,
+          "std": 1.0612,
+          "moe": 0.7592,
+          "ci_95": [
+            85.9173,
+            87.4357
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 17.2527,
+          "std": 1.0812,
+          "moe": 0.7735,
+          "ci_95": [
+            16.4793,
+            18.0262
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 59.923,
+          "std": 10.0213,
+          "moe": 7.1688,
+          "ci_95": [
+            52.7542,
+            67.0918
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 10.896,
+          "std": 1.8221,
+          "moe": 1.3035,
+          "ci_95": [
+            9.5925,
+            12.1995
+          ]
+        },
+        "employee_wait_mean_min": 20.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_30_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 222.5725,
+          "std": 3.6896,
+          "moe": 2.6394,
+          "ci_95": [
+            219.9331,
+            225.2118
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 16.3657,
+          "std": 0.9607,
+          "moe": 0.6872,
+          "ci_95": [
+            15.6785,
+            17.053
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 90.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            90.0,
+            90.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 116.2067,
+          "std": 3.222,
+          "moe": 2.3049,
+          "ci_95": [
+            113.9019,
+            118.5116
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 17.6922,
+          "std": 2.0512,
+          "moe": 1.4674,
+          "ci_95": [
+            16.2248,
+            19.1595
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 91.511,
+          "std": 79.3197,
+          "moe": 56.7419,
+          "ci_95": [
+            34.7691,
+            148.2529
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 16.639,
+          "std": 14.4224,
+          "moe": 10.3172,
+          "ci_95": [
+            6.3218,
+            26.9562
+          ]
+        },
+        "employee_wait_mean_min": 9.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_60_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 283.0749,
+          "std": 1.6448,
+          "moe": 1.1766,
+          "ci_95": [
+            281.8983,
+            284.2515
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 16.0426,
+          "std": 0.5647,
+          "moe": 0.4039,
+          "ci_95": [
+            15.6387,
+            16.4465
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 180.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            180.0,
+            180.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 87.0323,
+          "std": 1.3678,
+          "moe": 0.9784,
+          "ci_95": [
+            86.0539,
+            88.0108
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 16.8221,
+          "std": 1.0527,
+          "moe": 0.753,
+          "ci_95": [
+            16.0691,
+            17.5751
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 60.438,
+          "std": 4.9273,
+          "moe": 3.5248,
+          "ci_95": [
+            56.9132,
+            63.9628
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 10.988,
+          "std": 0.8952,
+          "moe": 0.6404,
+          "ci_95": [
+            10.3476,
+            11.6284
+          ]
+        },
+        "employee_wait_mean_min": 18.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_100_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 426.6644,
+          "std": 2.3478,
+          "moe": 1.6795,
+          "ci_95": [
+            424.9849,
+            428.344
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 17.1533,
+          "std": 0.6865,
+          "moe": 0.4911,
+          "ci_95": [
+            16.6622,
+            17.6444
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 300.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            300.0,
+            300.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 109.5112,
+          "std": 1.8317,
+          "moe": 1.3103,
+          "ci_95": [
+            108.2008,
+            110.8215
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 18.9532,
+          "std": 1.126,
+          "moe": 0.8055,
+          "ci_95": [
+            18.1477,
+            19.7587
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 61.265,
+          "std": 5.6325,
+          "moe": 4.0292,
+          "ci_95": [
+            57.2358,
+            65.2942
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 11.137,
+          "std": 1.024,
+          "moe": 0.7325,
+          "ci_95": [
+            10.4045,
+            11.8695
+          ]
+        },
+        "employee_wait_mean_min": 30.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      }
+    },
+    "pulse_450": {
+      "simultaneous": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 124.2209,
+          "std": 5.0689,
+          "moe": 3.6261,
+          "ci_95": [
+            120.5948,
+            127.847
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 15.8242,
+          "std": 2.3128,
+          "moe": 1.6545,
+          "ci_95": [
+            14.1697,
+            17.4787
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 0.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 108.3967,
+          "std": 3.3055,
+          "moe": 2.3646,
+          "ci_95": [
+            106.032,
+            110.7613
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 16.3018,
+          "std": 4.4596,
+          "moe": 3.1902,
+          "ci_95": [
+            13.1117,
+            19.492
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 89.287,
+          "std": 95.0716,
+          "moe": 68.0101,
+          "ci_95": [
+            21.2769,
+            157.2971
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 16.235,
+          "std": 17.2843,
+          "moe": 12.3644,
+          "ci_95": [
+            3.8706,
+            28.5994
+          ]
+        },
+        "employee_wait_mean_min": 0.0,
+        "employee_wait_p90_min": 0.0,
+        "employee_wait_max_min": 0.0
+      },
+      "spread_30m_peaked": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 74.7721,
+          "std": 2.3443,
+          "moe": 1.677,
+          "ci_95": [
+            73.095,
+            76.4491
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 14.8727,
+          "std": 0.7461,
+          "moe": 0.5337,
+          "ci_95": [
+            14.339,
+            15.4065
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 0.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 59.8993,
+          "std": 2.3908,
+          "moe": 1.7103,
+          "ci_95": [
+            58.189,
+            61.6096
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 13.8839,
+          "std": 1.2546,
+          "moe": 0.8975,
+          "ci_95": [
+            12.9864,
+            14.7814
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 59.391,
+          "std": 7.802,
+          "moe": 5.5812,
+          "ci_95": [
+            53.8098,
+            64.9722
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 10.799,
+          "std": 1.4184,
+          "moe": 1.0147,
+          "ci_95": [
+            9.7843,
+            11.8137
+          ]
+        },
+        "employee_wait_mean_min": 0.0,
+        "employee_wait_p90_min": 0.0,
+        "employee_wait_max_min": 0.0
+      },
+      "fixed_3wave_even": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 221.5071,
+          "std": 0.8567,
+          "moe": 0.6128,
+          "ci_95": [
+            220.8942,
+            222.1199
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 14.7923,
+          "std": 0.512,
+          "moe": 0.3663,
+          "ci_95": [
+            14.426,
+            15.1585
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 150.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            150.0,
+            150.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 56.7148,
+          "std": 0.6876,
+          "moe": 0.4919,
+          "ci_95": [
+            56.2229,
+            57.2067
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 13.4314,
+          "std": 0.7275,
+          "moe": 0.5204,
+          "ci_95": [
+            12.911,
+            13.9518
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 110.445,
+          "std": 115.684,
+          "moe": 82.7553,
+          "ci_95": [
+            27.6897,
+            193.2003
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 20.081,
+          "std": 21.0322,
+          "moe": 15.0455,
+          "ci_95": [
+            5.0355,
+            35.1265
+          ]
+        },
+        "employee_wait_mean_min": 20.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_30_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 154.5663,
+          "std": 2.0126,
+          "moe": 1.4397,
+          "ci_95": [
+            153.1266,
+            156.0061
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 14.3613,
+          "std": 0.5864,
+          "moe": 0.4195,
+          "ci_95": [
+            13.9418,
+            14.7808
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 67.3333,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            67.3333,
+            67.3333
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 72.8717,
+          "std": 1.7357,
+          "moe": 1.2417,
+          "ci_95": [
+            71.63,
+            74.1133
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 13.0309,
+          "std": 1.0243,
+          "moe": 0.7327,
+          "ci_95": [
+            12.2982,
+            13.7636
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 54.767,
+          "std": 3.7763,
+          "moe": 2.7014,
+          "ci_95": [
+            52.0656,
+            57.4684
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 9.956,
+          "std": 0.6861,
+          "moe": 0.4908,
+          "ci_95": [
+            9.4652,
+            10.4468
+          ]
+        },
+        "employee_wait_mean_min": 8.98,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_60_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 207.0346,
+          "std": 1.3457,
+          "moe": 0.9627,
+          "ci_95": [
+            206.0719,
+            207.9973
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 14.6965,
+          "std": 0.7032,
+          "moe": 0.5031,
+          "ci_95": [
+            14.1934,
+            15.1996
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 135.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            135.0,
+            135.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 57.3381,
+          "std": 1.0859,
+          "moe": 0.7768,
+          "ci_95": [
+            56.5613,
+            58.1149
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 13.223,
+          "std": 0.9074,
+          "moe": 0.6491,
+          "ci_95": [
+            12.5739,
+            13.8721
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 113.31,
+          "std": 115.3869,
+          "moe": 82.5428,
+          "ci_95": [
+            30.7672,
+            195.8528
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 20.604,
+          "std": 20.9785,
+          "moe": 15.0071,
+          "ci_95": [
+            5.5969,
+            35.6111
+          ]
+        },
+        "employee_wait_mean_min": 18.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_100_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 309.4255,
+          "std": 1.8866,
+          "moe": 1.3496,
+          "ci_95": [
+            308.0759,
+            310.7751
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 15.1259,
+          "std": 0.5815,
+          "moe": 0.416,
+          "ci_95": [
+            14.7099,
+            15.5418
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 225.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            225.0,
+            225.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 69.2996,
+          "std": 1.4547,
+          "moe": 1.0406,
+          "ci_95": [
+            68.259,
+            70.3403
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 14.4284,
+          "std": 0.8357,
+          "moe": 0.5979,
+          "ci_95": [
+            13.8305,
+            15.0262
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 80.7,
+          "std": 77.3872,
+          "moe": 55.3595,
+          "ci_95": [
+            25.3405,
+            136.0595
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 14.673,
+          "std": 14.07,
+          "moe": 10.0651,
+          "ci_95": [
+            4.6079,
+            24.7381
+          ]
+        },
+        "employee_wait_mean_min": 30.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      }
+    },
+    "pulse_300": {
+      "simultaneous": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 67.9926,
+          "std": 2.2883,
+          "moe": 1.6369,
+          "ci_95": [
+            66.3557,
+            69.6296
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 13.7646,
+          "std": 0.6605,
+          "moe": 0.4725,
+          "ci_95": [
+            13.2921,
+            14.2371
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 0.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 54.228,
+          "std": 1.9602,
+          "moe": 1.4023,
+          "ci_95": [
+            52.8257,
+            55.6303
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 11.7559,
+          "std": 1.2923,
+          "moe": 0.9245,
+          "ci_95": [
+            10.8315,
+            12.6804
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 89.945,
+          "std": 95.2115,
+          "moe": 68.1102,
+          "ci_95": [
+            21.8348,
+            158.0552
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 16.355,
+          "std": 17.3117,
+          "moe": 12.3841,
+          "ci_95": [
+            3.9709,
+            28.7391
+          ]
+        },
+        "employee_wait_mean_min": 0.0,
+        "employee_wait_p90_min": 0.0,
+        "employee_wait_max_min": 0.0
+      },
+      "spread_30m_peaked": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 45.9225,
+          "std": 1.1875,
+          "moe": 0.8495,
+          "ci_95": [
+            45.073,
+            46.772
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 12.775,
+          "std": 0.4878,
+          "moe": 0.3489,
+          "ci_95": [
+            12.4261,
+            13.124
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 0.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 33.1475,
+          "std": 0.7656,
+          "moe": 0.5477,
+          "ci_95": [
+            32.5998,
+            33.6952
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 8.3084,
+          "std": 0.9443,
+          "moe": 0.6755,
+          "ci_95": [
+            7.6329,
+            8.9839
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 50.892,
+          "std": 4.7391,
+          "moe": 3.3902,
+          "ci_95": [
+            47.5018,
+            54.2822
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 9.254,
+          "std": 0.8608,
+          "moe": 0.6157,
+          "ci_95": [
+            8.6383,
+            9.8697
+          ]
+        },
+        "employee_wait_mean_min": 0.0,
+        "employee_wait_p90_min": 0.0,
+        "employee_wait_max_min": 0.0
+      },
+      "fixed_3wave_even": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 146.8877,
+          "std": 0.7382,
+          "moe": 0.5281,
+          "ci_95": [
+            146.3597,
+            147.4158
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 13.051,
+          "std": 0.488,
+          "moe": 0.3491,
+          "ci_95": [
+            12.7019,
+            13.4
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 100.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            100.0,
+            100.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 33.8368,
+          "std": 0.3176,
+          "moe": 0.2272,
+          "ci_95": [
+            33.6096,
+            34.064
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 8.9123,
+          "std": 0.3439,
+          "moe": 0.246,
+          "ci_95": [
+            8.6663,
+            9.1583
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 107.47,
+          "std": 110.9625,
+          "moe": 79.3778,
+          "ci_95": [
+            28.0922,
+            186.8478
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 19.54,
+          "std": 20.1763,
+          "moe": 14.4332,
+          "ci_95": [
+            5.1068,
+            33.9732
+          ]
+        },
+        "employee_wait_mean_min": 20.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_30_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 98.2364,
+          "std": 0.8434,
+          "moe": 0.6033,
+          "ci_95": [
+            97.6331,
+            98.8398
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 13.2153,
+          "std": 0.383,
+          "moe": 0.274,
+          "ci_95": [
+            12.9414,
+            13.4893
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 45.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            45.0,
+            45.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 40.0211,
+          "std": 0.7239,
+          "moe": 0.5178,
+          "ci_95": [
+            39.5033,
+            40.539
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 9.9363,
+          "std": 0.6508,
+          "moe": 0.4655,
+          "ci_95": [
+            9.4708,
+            10.4019
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 76.426,
+          "std": 66.1515,
+          "moe": 47.322,
+          "ci_95": [
+            29.104,
+            123.748
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 13.896,
+          "std": 12.0271,
+          "moe": 8.6037,
+          "ci_95": [
+            5.2923,
+            22.4997
+          ]
+        },
+        "employee_wait_mean_min": 9.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_60_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 136.7603,
+          "std": 0.6468,
+          "moe": 0.4627,
+          "ci_95": [
+            136.2977,
+            137.223
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 12.9032,
+          "std": 0.3921,
+          "moe": 0.2805,
+          "ci_95": [
+            12.6227,
+            13.1837
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 90.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            90.0,
+            90.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 33.8572,
+          "std": 0.3767,
+          "moe": 0.2695,
+          "ci_95": [
+            33.5877,
+            34.1266
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 8.8021,
+          "std": 0.5174,
+          "moe": 0.3701,
+          "ci_95": [
+            8.4319,
+            9.1722
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 66.878,
+          "std": 44.4637,
+          "moe": 31.8074,
+          "ci_95": [
+            35.0706,
+            98.6854
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 12.158,
+          "std": 8.0864,
+          "moe": 5.7846,
+          "ci_95": [
+            6.3734,
+            17.9426
+          ]
+        },
+        "employee_wait_mean_min": 18.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      },
+      "flex_100_2wave_shift": {
+        "n_seeds": 10,
+        "total_system_time_veh_hrs": {
+          "mean": 201.6252,
+          "std": 1.6865,
+          "moe": 1.2065,
+          "ci_95": [
+            200.4187,
+            202.8317
+          ]
+        },
+        "background_delay_veh_hrs": {
+          "mean": 13.5508,
+          "std": 0.6447,
+          "moe": 0.4612,
+          "ci_95": [
+            13.0896,
+            14.012
+          ]
+        },
+        "itpl_pre_departure_wait_veh_hrs": {
+          "mean": 150.0,
+          "std": 0.0,
+          "moe": 0.0,
+          "ci_95": [
+            150.0,
+            150.0
+          ]
+        },
+        "itpl_travel_time_veh_hrs": {
+          "mean": 38.0744,
+          "std": 1.1161,
+          "moe": 0.7984,
+          "ci_95": [
+            37.276,
+            38.8728
+          ]
+        },
+        "corridor_delay_veh_hrs": {
+          "mean": 10.6435,
+          "std": 1.0673,
+          "moe": 0.7635,
+          "ci_95": [
+            9.88,
+            11.407
+          ]
+        },
+        "longest_queue_m": {
+          "mean": 56.8,
+          "std": 9.4267,
+          "moe": 6.7435,
+          "ci_95": [
+            50.0565,
+            63.5435
+          ]
+        },
+        "longest_queue_veh_est": {
+          "mean": 10.327,
+          "std": 1.7135,
+          "moe": 1.2258,
+          "ci_95": [
+            9.1012,
+            11.5528
+          ]
+        },
+        "employee_wait_mean_min": 30.0,
+        "employee_wait_p90_min": 40.0,
+        "employee_wait_max_min": 40.0
+      }
+    }
+  },
+  "paired_comparisons": {
+    "pulse_600": {
+      "fixed_3wave_even": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 102.7375,
+            "std": 9.252,
+            "moe": 6.6185,
+            "ci_95": [
+              96.119,
+              109.3559
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -4.5797,
+            "std": 7.2302,
+            "moe": 5.1722,
+            "ci_95": [
+              -9.7518,
+              0.5925
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.048828,
+            "n_negative": 7,
+            "n_positive": 3
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 176.8765,
+            "std": 3.5358,
+            "moe": 2.5294,
+            "ci_95": [
+              174.3471,
+              179.4059
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -2.4345,
+            "std": 2.7708,
+            "moe": 1.9821,
+            "ci_95": [
+              -4.4166,
+              -0.4524
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.021484,
+            "wilcoxon_p": 0.003906,
+            "n_negative": 9,
+            "n_positive": 1
+          }
+        }
+      },
+      "flex_30_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 22.4519,
+            "std": 6.4584,
+            "moe": 4.6201,
+            "ci_95": [
+              17.8318,
+              27.072
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -4.1402,
+            "std": 5.8156,
+            "moe": 4.1602,
+            "ci_95": [
+              -8.3005,
+              0.02
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.109375,
+            "wilcoxon_p": 0.009766,
+            "n_negative": 8,
+            "n_positive": 2
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 96.5909,
+            "std": 5.9546,
+            "moe": 4.2597,
+            "ci_95": [
+              92.3313,
+              100.8506
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -1.9951,
+            "std": 2.1652,
+            "moe": 1.5489,
+            "ci_95": [
+              -3.5439,
+              -0.4462
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.109375,
+            "wilcoxon_p": 0.009766,
+            "n_negative": 8,
+            "n_positive": 2
+          }
+        }
+      },
+      "flex_60_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 82.9544,
+            "std": 8.7946,
+            "moe": 6.2912,
+            "ci_95": [
+              76.6631,
+              89.2456
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -5.0103,
+            "std": 6.9119,
+            "moe": 4.9445,
+            "ci_95": [
+              -9.9548,
+              -0.0658
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.021484,
+            "wilcoxon_p": 0.009766,
+            "n_negative": 9,
+            "n_positive": 1
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 157.0934,
+            "std": 3.9887,
+            "moe": 2.8533,
+            "ci_95": [
+              154.2401,
+              159.9467
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -2.8651,
+            "std": 2.2934,
+            "moe": 1.6406,
+            "ci_95": [
+              -4.5057,
+              -1.2245
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        }
+      },
+      "flex_100_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 226.5438,
+            "std": 9.7226,
+            "moe": 6.9551,
+            "ci_95": [
+              219.5887,
+              233.4989
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -2.8792,
+            "std": 7.006,
+            "moe": 5.0118,
+            "ci_95": [
+              -7.891,
+              2.1326
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.322266,
+            "n_negative": 7,
+            "n_positive": 3
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 300.6829,
+            "std": 4.4709,
+            "moe": 3.1983,
+            "ci_95": [
+              297.4846,
+              303.8812
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -0.734,
+            "std": 1.9367,
+            "moe": 1.3855,
+            "ci_95": [
+              -2.1195,
+              0.6514
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.232422,
+            "n_negative": 7,
+            "n_positive": 3
+          }
+        }
+      }
+    },
+    "pulse_450": {
+      "fixed_3wave_even": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 97.2862,
+            "std": 4.5732,
+            "moe": 3.2715,
+            "ci_95": [
+              94.0147,
+              100.5577
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -2.8704,
+            "std": 4.0171,
+            "moe": 2.8736,
+            "ci_95": [
+              -5.744,
+              0.0032
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 146.735,
+            "std": 2.4949,
+            "moe": 1.7847,
+            "ci_95": [
+              144.9503,
+              148.5197
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -0.4525,
+            "std": 1.3419,
+            "moe": 0.9599,
+            "ci_95": [
+              -1.4124,
+              0.5074
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.753906,
+            "wilcoxon_p": 0.431641,
+            "n_negative": 6,
+            "n_positive": 4
+          }
+        }
+      },
+      "flex_30_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 30.3455,
+            "std": 3.9977,
+            "moe": 2.8598,
+            "ci_95": [
+              27.4857,
+              33.2052
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -3.2709,
+            "std": 4.0011,
+            "moe": 2.8622,
+            "ci_95": [
+              -6.1331,
+              -0.4087
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 79.7943,
+            "std": 2.1086,
+            "moe": 1.5084,
+            "ci_95": [
+              78.2859,
+              81.3027
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -0.853,
+            "std": 1.0732,
+            "moe": 0.7677,
+            "ci_95": [
+              -1.6207,
+              -0.0853
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.021484,
+            "wilcoxon_p": 0.027344,
+            "n_negative": 9,
+            "n_positive": 1
+          }
+        }
+      },
+      "flex_60_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 82.8137,
+            "std": 4.8097,
+            "moe": 3.4406,
+            "ci_95": [
+              79.3731,
+              86.2544
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -3.0789,
+            "std": 4.2838,
+            "moe": 3.0645,
+            "ci_95": [
+              -6.1433,
+              -0.0144
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 132.2626,
+            "std": 2.6189,
+            "moe": 1.8734,
+            "ci_95": [
+              130.3891,
+              134.136
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -0.661,
+            "std": 1.4145,
+            "moe": 1.0119,
+            "ci_95": [
+              -1.6728,
+              0.3509
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.130859,
+            "n_negative": 7,
+            "n_positive": 3
+          }
+        }
+      },
+      "flex_100_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 185.2046,
+            "std": 5.506,
+            "moe": 3.9388,
+            "ci_95": [
+              181.2658,
+              189.1434
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -1.8735,
+            "std": 4.3666,
+            "moe": 3.1237,
+            "ci_95": [
+              -4.9972,
+              1.2502
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.232422,
+            "n_negative": 7,
+            "n_positive": 3
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 234.6534,
+            "std": 3.2956,
+            "moe": 2.3575,
+            "ci_95": [
+              232.2959,
+              237.0109
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": 0.5444,
+            "std": 1.366,
+            "moe": 0.9772,
+            "ci_95": [
+              -0.4328,
+              1.5216
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.160156,
+            "n_negative": 3,
+            "n_positive": 7
+          }
+        }
+      }
+    },
+    "pulse_300": {
+      "fixed_3wave_even": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 78.8951,
+            "std": 2.7495,
+            "moe": 1.9669,
+            "ci_95": [
+              76.9283,
+              80.862
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -2.8436,
+            "std": 1.2743,
+            "moe": 0.9116,
+            "ci_95": [
+              -3.7552,
+              -1.932
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 100.9652,
+            "std": 1.2726,
+            "moe": 0.9104,
+            "ci_95": [
+              100.0549,
+              101.8756
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": 0.6039,
+            "std": 0.9299,
+            "moe": 0.6652,
+            "ci_95": [
+              -0.0614,
+              1.2691
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.109375,
+            "wilcoxon_p": 0.083984,
+            "n_negative": 2,
+            "n_positive": 8
+          }
+        }
+      },
+      "flex_30_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 30.2438,
+            "std": 1.8792,
+            "moe": 1.3443,
+            "ci_95": [
+              28.8995,
+              31.5881
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -1.8196,
+            "std": 1.012,
+            "moe": 0.7239,
+            "ci_95": [
+              -2.5435,
+              -1.0957
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 52.3139,
+            "std": 1.323,
+            "moe": 0.9464,
+            "ci_95": [
+              51.3675,
+              53.2604
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": 1.6279,
+            "std": 0.6564,
+            "moe": 0.4696,
+            "ci_95": [
+              1.1584,
+              2.0975
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          }
+        }
+      },
+      "flex_60_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 68.7677,
+            "std": 2.2349,
+            "moe": 1.5987,
+            "ci_95": [
+              67.169,
+              70.3665
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -2.9539,
+            "std": 1.2421,
+            "moe": 0.8885,
+            "ci_95": [
+              -3.8424,
+              -2.0653
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 10,
+            "n_positive": 0
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 90.8379,
+            "std": 1.3595,
+            "moe": 0.9725,
+            "ci_95": [
+              89.8653,
+              91.8104
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": 0.4937,
+            "std": 1.0904,
+            "moe": 0.78,
+            "ci_95": [
+              -0.2864,
+              1.2737
+            ],
+            "ci_excludes_zero": false,
+            "sign_test_p": 0.109375,
+            "wilcoxon_p": 0.105469,
+            "n_negative": 2,
+            "n_positive": 8
+          }
+        }
+      },
+      "flex_100_2wave_shift": {
+        "vs_simultaneous": {
+          "total_system_time_veh_hrs": {
+            "mean": 133.6326,
+            "std": 2.8173,
+            "moe": 2.0154,
+            "ci_95": [
+              131.6172,
+              135.648
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": -1.1124,
+            "std": 1.4653,
+            "moe": 1.0482,
+            "ci_95": [
+              -2.1607,
+              -0.0642
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.34375,
+            "wilcoxon_p": 0.064453,
+            "n_negative": 7,
+            "n_positive": 3
+          }
+        },
+        "vs_spread_30m_peaked": {
+          "total_system_time_veh_hrs": {
+            "mean": 155.7027,
+            "std": 1.9644,
+            "moe": 1.4053,
+            "ci_95": [
+              154.2974,
+              157.108
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          },
+          "corridor_delay_veh_hrs": {
+            "mean": 2.3351,
+            "std": 1.2871,
+            "moe": 0.9207,
+            "ci_95": [
+              1.4143,
+              3.2558
+            ],
+            "ci_excludes_zero": true,
+            "sign_test_p": 0.001953,
+            "wilcoxon_p": 0.001953,
+            "n_negative": 0,
+            "n_positive": 10
+          }
+        }
+      }
+    }
+  },
+  "viz_artifacts": {
+    "pulse_600": {
+      "spread_30m_peaked": {
+        "median_seed": 42,
+        "edgedata_30s_path": "simulation/stagger/viz_artifacts/pulse_600_spread_30m_peaked_seed42_30s_edgedata.xml"
+      },
+      "fixed_3wave_even": {
+        "median_seed": 43,
+        "edgedata_30s_path": "simulation/stagger/viz_artifacts/pulse_600_fixed_3wave_even_seed43_30s_edgedata.xml"
+      }
+    },
+    "pulse_450": {
+      "spread_30m_peaked": {
+        "median_seed": 43,
+        "edgedata_30s_path": "simulation/stagger/viz_artifacts/pulse_450_spread_30m_peaked_seed43_30s_edgedata.xml"
+      },
+      "fixed_3wave_even": {
+        "median_seed": 45,
+        "edgedata_30s_path": "simulation/stagger/viz_artifacts/pulse_450_fixed_3wave_even_seed45_30s_edgedata.xml"
+      }
+    },
+    "pulse_300": {
+      "spread_30m_peaked": {
+        "median_seed": 42,
+        "edgedata_30s_path": "simulation/stagger/viz_artifacts/pulse_300_spread_30m_peaked_seed42_30s_edgedata.xml"
+      },
+      "fixed_3wave_even": {
+        "median_seed": 45,
+        "edgedata_30s_path": "simulation/stagger/viz_artifacts/pulse_300_fixed_3wave_even_seed45_30s_edgedata.xml"
+      }
+    }
+  }
+}
