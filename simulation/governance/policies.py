@@ -18,6 +18,7 @@ from dataclasses import dataclass
 import math
 import os
 import sys
+import time
 from typing import Any, Dict, List, Optional, Tuple
 from ortools.sat.python import cp_model
 
@@ -117,6 +118,7 @@ def assign_idle_crews(
     ortools_max_batch: int = 24,
     ortools_time_limit_s: float = 0.25,
     ortools_epoch_hours: float = 2.0,
+    solver_stats: Optional[Dict[str, Any]] = None,
 ) -> List[Tuple[CrewState, IssueRecord, float]]:
     """
     Determines deterministic (crew, issue, travel_hours) assignments among currently idle crews
@@ -146,6 +148,7 @@ def assign_idle_crews(
             max_batch=ortools_max_batch,
             time_limit_s=ortools_time_limit_s,
             epoch_hours=ortools_epoch_hours,
+            solver_stats=solver_stats,
         )
 
     assignments: List[Tuple[CrewState, IssueRecord, float]] = []
@@ -221,6 +224,7 @@ def _assign_ortools_cpsat(
     max_batch: int,
     time_limit_s: float,
     epoch_hours: float,
+    solver_stats: Optional[Dict[str, Any]] = None,
 ) -> List[Tuple[CrewState, IssueRecord, float]]:
     """
     Rolling-horizon OR-Tools CP-SAT assignment/routing solver.
@@ -309,7 +313,21 @@ def _assign_ortools_cpsat(
     solver.parameters.random_seed = int(seed)
     solver.parameters.max_time_in_seconds = float(time_limit_s)
 
+    t_solve_0 = time.time()
     status = solver.solve(model)
+    solve_wall = time.time() - t_solve_0
+    if solver_stats is not None:
+        solver_stats["solves"] = solver_stats.get("solves", 0) + 1
+        if status == cp_model.OPTIMAL:
+            solver_stats["solved_to_global_bound"] = solver_stats.get("solved_to_global_bound", 0) + 1
+        elif status == cp_model.FEASIBLE:
+            solver_stats["feasible_only"] = solver_stats.get("feasible_only", 0) + 1
+        else:
+            solver_stats["other_status"] = solver_stats.get("other_status", 0) + 1
+        if solver.wall_time >= float(time_limit_s) - 0.01:
+            solver_stats["time_limit_hits"] = solver_stats.get("time_limit_hits", 0) + 1
+        solver_stats["max_solve_wall_s"] = max(solver_stats.get("max_solve_wall_s", 0.0), round(solve_wall, 4))
+
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         # Deterministic fallback to priority order if solver hits unexpected status
         return assign_idle_crews(

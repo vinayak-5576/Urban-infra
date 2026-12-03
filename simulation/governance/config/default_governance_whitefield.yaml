@@ -46,6 +46,7 @@ service_times_hours_assumption:
 travel_assumption:
   crew_speed_kmh: 20.0
   speed_sensitivity_kmh: [15.0, 25.0]
+  ward_radius_scale_sensitivity: [0.5, 2.0]
   service_time_scale_sensitivity: [0.5, 2.0]
 
 # Corroboration distribution - ASSUMPTION

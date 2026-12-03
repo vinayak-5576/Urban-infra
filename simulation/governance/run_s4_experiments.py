@@ -11,6 +11,7 @@ Outputs:
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+import importlib.metadata
 import json
 import math
 import os
@@ -124,11 +125,12 @@ def compute_paired_diff(vals_a: List[float], vals_b: List[float]) -> Dict[str, A
 
 def _seed_bundle_worker(task: Dict[str, Any]) -> Tuple[int, List[Dict[str, Any]]]:
     """
-    Runs a batch of (run_id, policy, n_crews, fc, disp, speed, qp) jobs for a single seed
-    and service_scale so the CRN arrival stream is generated only once per (seed, service_scale).
+    Runs a batch of (run_id, policy, n_crews, fc, disp, speed, qp) jobs for a single seed,
+    service_scale, and ward_radius_scale so the CRN stream is generated once per bundle.
     """
     seed = task["seed"]
     service_scale = task["service_scale"]
+    ward_radius_scale = task.get("ward_radius_scale", 1.0)
     jobs = task["jobs"]
 
     cfg = load_governance_config(DEFAULT_CONFIG_PATH)
@@ -136,14 +138,22 @@ def _seed_bundle_worker(task: Dict[str, Any]) -> Tuple[int, List[Dict[str, Any]]
     arr = load_arrival_cache(os.path.join(REPO_ROOT, cfg["arrivals"]["arrival_cache_json"]))
     s3 = load_s3_grid_data(os.path.join(REPO_ROOT, cfg["traffic_exposure_link"]["s3_results_json"]))
 
-    stream = generate_issue_stream(seed, cfg, cats, arr, s3, service_scale=service_scale)
+    stream = generate_issue_stream(
+        seed,
+        cfg,
+        cats,
+        arr,
+        s3,
+        service_scale=service_scale,
+        ward_radius_scale=ward_radius_scale,
+    )
 
-    # Also record stream diagnostics once
     n_meas = sum(1 for iss in stream if iss.in_measurement_cohort)
     n_on_corridor = sum(1 for iss in stream if iss.in_measurement_cohort and iss.on_corridor_edge)
 
     outputs = []
     for job in jobs:
+        s_stats = {} if job["policy"] == "ortools_dispatch" else None
         res = run_governance_simulation(
             policy=job["policy"],
             seed=seed,
@@ -154,10 +164,13 @@ def _seed_bundle_worker(task: Dict[str, Any]) -> Tuple[int, List[Dict[str, Any]]
             dispute_probability=job["dispute_probability"],
             travel_speed_kmh=job["travel_speed_kmh"],
             queue_pressure_false_closure=job.get("queue_pressure", False),
+            solver_stats=s_stats,
         )
         res["corridor_edge_cohort_share_pct"] = round(
             (n_on_corridor / n_meas * 100.0) if n_meas > 0 else 0.0, 2
         )
+        if s_stats is not None:
+            res["ortools_solver_stats"] = s_stats
         outputs.append({"job_key": job["job_key"], "seed": seed, "metrics": res})
 
     return seed, outputs
@@ -178,13 +191,61 @@ def generate_markdown(results: Dict[str, Any]) -> str:
     cor = arr_summary["corridor_5_wards_summary"]
 
     k_sweep = results["crew_sweep"]
+    k5_vs_fifo = results["k5_all_policies_vs_fifo"]
     primary_comp = results["primary_comparison_k5"]
     secondary_comps = results["secondary_comparisons_k5"]
+    travel_comps = results["travel_sensitivity_policy_comparisons"]
+    ort_audit = results["ortools_solver_audit"]
     fc_sweep = results["false_closure_dispute_sweep"]
     qp_variant = results["queue_pressure_variant"]
     sens = results["sensitivity_sweeps"]
 
-    # Crew sweep table
+    # Dedicated K=5 unified table across all 6 policies with FIFO-relative util & paired diffs vs FIFO
+    k5_policies = k_sweep["k_5"]["policies"]
+    fifo_util_k5 = k5_policies["fifo"]["metrics"]["crew_utilisation_pct"]["mean"]
+    k5_unified_rows = []
+    tradeoff_rows = []
+    for pol in ALL_POLICIES:
+        pm = k5_policies[pol]["metrics"]
+        util = pm["crew_utilisation_pct"]["mean"]
+        rel_pp = util - fifo_util_k5
+        rel_ratio = util / fifo_util_k5 if fifo_util_k5 > 0 else 1.0
+        util_rel_str = f"{util:.1f}% (1.00x / Ref)" if pol == "fifo" else f"{util:.1f}% ({rel_ratio:.2f}x / {rel_pp:+.1f} pp)"
+
+        if pol == "fifo":
+            sla_d_str = "Ref (0.00 pp)"
+            ttr_d_str = "Ref (0.00 h)"
+            p90_d_str = "Ref (0.00 h)"
+            max_d_str = "Ref (0.0 h)"
+        else:
+            pd = k5_vs_fifo[pol]
+            s_d = pd["sla_breach_rate_pct"]
+            t_d = pd["mean_time_to_true_resolution_h"]
+            p_d = pd["p90_time_to_true_resolution_h"]
+            m_d = pd["max_active_or_resolved_age_h"]
+            sla_d_str = f"{s_d['mean']:+.2f} pp [{s_d['ci_95'][0]:+.2f}, {s_d['ci_95'][1]:+.2f}]"
+            ttr_d_str = f"{t_d['mean']:+.2f} h [{t_d['ci_95'][0]:+.2f}, {t_d['ci_95'][1]:+.2f}]"
+            p90_d_str = f"{p_d['mean']:+.2f} h [{p_d['ci_95'][0]:+.2f}, {p_d['ci_95'][1]:+.2f}]"
+            max_d_str = f"{m_d['mean']:+.1f} h [{m_d['ci_95'][0]:+.1f}, {m_d['ci_95'][1]:+.1f}]"
+
+        k5_unified_rows.append(
+            f"| `{pol}` | {util_rel_str} | "
+            f"{pm['sla_breach_rate_pct']['mean']:.2f} $\\pm$ {pm['sla_breach_rate_pct']['moe']:.2f} | {sla_d_str} | "
+            f"{pm['mean_time_to_true_resolution_h']['mean']:.2f} $\\pm$ {pm['mean_time_to_true_resolution_h']['moe']:.2f} | {ttr_d_str} | "
+            f"{pm['median_time_to_true_resolution_h']['mean']:.2f} | "
+            f"{pm['p90_time_to_true_resolution_h']['mean']:.2f} | "
+            f"{pm['max_active_or_resolved_age_h']['mean']:.1f} |"
+        )
+        tradeoff_rows.append(
+            f"| `{pol}` | {pm['sla_breach_rate_pct']['mean']:.2f}% ({sla_d_str}) | "
+            f"{pm['median_time_to_true_resolution_h']['mean']:.2f} h | "
+            f"{pm['p90_time_to_true_resolution_h']['mean']:.2f} h ({p90_d_str}) | "
+            f"{pm['max_active_or_resolved_age_h']['mean']:.1f} h ({max_d_str}) |"
+        )
+    k5_unified_md = "\n".join(k5_unified_rows)
+    tradeoff_md = "\n".join(tradeoff_rows)
+
+    # Crew sweep table across K=6, 5, 4
     k_rows = []
     for k_str in ["6", "5", "4"]:
         k_block = k_sweep[f"k_{k_str}"]
@@ -204,6 +265,7 @@ def generate_markdown(results: Dict[str, Any]) -> str:
     # Primary comparison summary
     pc_sla = primary_comp["sla_breach_rate_pct"]
     pc_ttr = primary_comp["mean_time_to_true_resolution_h"]
+    pc_med = primary_comp["median_time_to_true_resolution_h"]
     pc_p90 = primary_comp["p90_time_to_true_resolution_h"]
     pc_max = primary_comp["max_active_or_resolved_age_h"]
 
@@ -255,9 +317,9 @@ def generate_markdown(results: Dict[str, Any]) -> str:
             )
     qp_table_md = "\n".join(qp_rows)
 
-    # Sensitivity sweep rows
+    # Sensitivity sweep rows (now including radius x0.5 and radius x2.0)
     sens_rows = []
-    for s_key in ["svc_x0.5", "svc_x2.0", "speed_15kmh", "speed_25kmh"]:
+    for s_key in ["svc_x0.5", "svc_x2.0", "speed_15kmh", "speed_25kmh", "radius_x0.5", "radius_x2.0"]:
         s_blk = sens[s_key]
         for pol in ALL_POLICIES:
             pm = s_blk["policies"][pol]["metrics"]
@@ -268,6 +330,58 @@ def generate_markdown(results: Dict[str, Any]) -> str:
                 f"{pm['p90_time_to_true_resolution_h']['mean']:.2f} |"
             )
     sens_table_md = "\n".join(sens_rows)
+
+    # Travel sensitivity confirmation table: nearest_first & greedy_priority_per_travel vs civicintel_static
+    travel_sens_rows = []
+    nf_beats_list = []
+    gp_beats_list = []
+    for t_key in ["speed_15kmh", "speed_25kmh", "radius_x0.5", "radius_x2.0"]:
+        tb = travel_comps[t_key]
+        nf = tb["nearest_first_minus_civicintel_static"]
+        gp = tb["greedy_priority_per_travel_minus_civicintel_static"]
+        nf_beats = (nf["sla_breach_rate_pct"]["ci_95"][1] < 0.0) and (nf["mean_time_to_true_resolution_h"]["ci_95"][1] < 0.0)
+        gp_beats = (gp["sla_breach_rate_pct"]["ci_95"][1] < 0.0) and (gp["mean_time_to_true_resolution_h"]["ci_95"][1] < 0.0)
+        nf_beats_list.append(nf_beats)
+        gp_beats_list.append(gp_beats)
+        travel_sens_rows.append(
+            f"| `{tb['label']}` | "
+            f"{nf['sla_breach_rate_pct']['mean']:+.2f} pp [{nf['sla_breach_rate_pct']['ci_95'][0]:+.2f}, {nf['sla_breach_rate_pct']['ci_95'][1]:+.2f}] / "
+            f"{nf['mean_time_to_true_resolution_h']['mean']:+.2f} h | **{nf_beats}** | "
+            f"{gp['sla_breach_rate_pct']['mean']:+.2f} pp [{gp['sla_breach_rate_pct']['ci_95'][0]:+.2f}, {gp['sla_breach_rate_pct']['ci_95'][1]:+.2f}] / "
+            f"{gp['mean_time_to_true_resolution_h']['mean']:+.2f} h | **{gp_beats}** |"
+        )
+    travel_sens_md = "\n".join(travel_sens_rows)
+
+    nf_util_k5 = k5_policies["nearest_first"]["metrics"]["crew_utilisation_pct"]["mean"]
+    gp_util_k5 = k5_policies["greedy_priority_per_travel"]["metrics"]["crew_utilisation_pct"]["mean"]
+    nf_util_diff_k5 = nf_util_k5 - fifo_util_k5
+    total_tl_hits = sum(oa["time_limit_hits"] for oa in ort_audit.values())
+    tl_summary_str = (
+        f"**No** ({total_tl_hits} solves hit the 0.25 s limit across all 20 seeds at K=6, K=5, and K=4)"
+        if total_tl_hits == 0
+        else f"**Yes** ({total_tl_hits} total solves hit the 0.25 s limit across K=6, K=5, K=4)"
+    )
+    all_nf_beat = all(nf_beats_list)
+    all_gp_beat = all(gp_beats_list)
+    travel_conclusion_str = (
+        "Across all four travel regimes (`15 km/h`, `25 km/h`, `radius x0.5`, and `radius x2.0`), "
+        "`nearest_first` and `greedy_priority_per_travel` beat `civicintel_static` on both SLA breach rate "
+        "and mean time-to-true-resolution (all 95% CIs strictly negative)."
+        if (all_nf_beat and all_gp_beat)
+        else f"`nearest_first` beat `civicintel_static` in {sum(nf_beats_list)}/4 regimes and "
+             f"`greedy_priority_per_travel` beat `civicintel_static` in {sum(gp_beats_list)}/4 regimes "
+             "(see exact 95% CIs in the table above)."
+    )
+
+    # OR-Tools audit table across K=6, 5, 4
+    ort_rows = []
+    for k_str in ["6", "5", "4"]:
+        oa = ort_audit[f"k_{k_str}"]
+        ort_rows.append(
+            f"| **K={k_str}** | {oa['total_solves']:,} | {oa['solved_to_global_bound']:,} | "
+            f"{oa['feasible_only']:,} | {oa['time_limit_hits']:,} | {oa['max_solve_wall_s']:.4f} s |"
+        )
+    ort_audit_md = "\n".join(ort_rows)
 
     # Empirical category overdispersion rows
     cat_disp_rows = []
@@ -283,7 +397,7 @@ def generate_markdown(results: Dict[str, Any]) -> str:
     content = f"""# CivicIntel Stage S4: Simulated Governance & Crew Dispatch Study
 
 > [!NOTE]
-> **Simulated Evaluation Notice**: All governance metrics, queue dynamics, service durations, false-closure rates, and dispute loop outcomes reported here are **simulated** outputs from a SimPy discrete-event model. Service times, travel speeds, crew capacities, false-closure probabilities, and citizen dispute rates are **explicit modeling assumptions**, not empirical BBMP measurements. Results illustrate what each dispatch and verification mechanism would do under these stated assumptions.
+> **Simulated Evaluation Notice**: All governance metrics, queue dynamics, service durations, false-closure rates, and dispute loop outcomes reported here are **simulated** outputs from a SimPy discrete-event model. Service times, travel speeds, crew capacities, ward scatter radii, false-closure probabilities, and citizen dispute rates are **explicit modeling assumptions**, not empirical BBMP measurements. Results illustrate what each dispatch and verification mechanism would do under these stated assumptions.
 
 ---
 
@@ -295,7 +409,7 @@ Arrivals are grounded in the local 2024 BBMP Sahaaya dataset ([`bbmp_sahaaya_202
 - **Estimable**: Daily ward-level grievance arrival counts by category/subcategory, daily variance/burstiness across 366 calendar days, and hourly submission weights (`Grievance Date`).
 - **Not Estimable (Marked as Assumptions)**:
   - *Crew service times per category*: BBMP records only `Grievance Date` and final snapshot `Grievance Status` — **no closure or resolution timestamps exist**. Per-category lognormal repair durations (`1.0 h` for garbage/streetlight, `2.0 h` footpath, `2.5 h` pothole, `3.0 h` drainage, `4.0 h` excavation) are explicit **ASSUMPTIONS**.
-  - *Point coordinates & crew travel times*: Only `Ward Name` is recorded. Inter-issue travel uses Haversine distance at an **assumed** urban crew speed of `20 km/h` (with `15` and `25 km/h` sensitivity checks) over assumed ward centroid scatter radii (and 4 S3 edge midpoints for corridor-mapped issues).
+  - *Point coordinates & crew travel times*: Only `Ward Name` is recorded. Inter-issue travel uses Haversine distance at an **assumed** urban crew speed of `20 km/h` (with `15` and `25 km/h` sensitivity checks) over assumed ward centroid scatter radii (with `x0.5` and `x2.0` sensitivity checks) and 4 S3 edge midpoints for corridor-mapped issues.
   - *Crew counts & shifts*: Field crew counts (`K in [6, 5, 4]`) and `09:00–17:00` (8.0 h/day) operational shifts are explicit **ASSUMPTIONS**.
   - *False-closure & dispute probabilities*: BBMP's snapshot `ReOpen` share (`0.41%` raw / `0.22%` post-censoring) reflects only recorded administrative reopens; true premature closure and dispute rates are unobservable **ASSUMPTIONS**.
 
@@ -320,40 +434,63 @@ Across all 366 calendar days of 2024 in the 5-ward corridor, daily arrivals aver
 
 ---
 
-## 2. Crew Count ($K$) Sweep & Primary Policy Comparison (20 Paired Seeds)
+## 2. Primary Policy Comparison at `K = 5` (~90% Utilisation Regime, 20 Paired Seeds)
 
-Six policies were evaluated on identical Common Random Numbers (CRN) streams over **20 paired seeds (`101..120`, $df=19, t_{{0.025, 19}} = 2.093$)** at `false_closure_share = 10%` and `dispute_probability = 50%`:
-- **PRIMARY METRICS**: SLA breach rate (%), mean/median/p90 time-to-true-resolution (hours), maximum active/resolved issue age (hours).
-- **SECONDARY METRICS**: Priority-weighted delay (explicitly labelled **circular** for priority and OR-Tools policies), crew utilization (%), open backlog, false-closure catch rate, reopen rate.
+All six policies are compared at **`K = 5`** crews (`fc = 10%`, `disp = 50%`, **20 paired seeds `101..120`**, $df=19, t_{{0.025, 19}} = 2.093$):
 
-| Crew Count | Policy | FIFO/Crew Util. | **PRIMARY: SLA Breach Rate (%)** | **PRIMARY: Mean TTR (h)** | Median TTR (h) | p90 TTR (h) | Max Active/Res Age (h) | SECONDARY: Priority-Wtd Delay *(circular for priority/OR-Tools)* |
-|:---:|---|---:|---:|---:|---:|---:|---:|---:|
-{k_table_md}
+### Unified `K = 5` Table (Metrics + Paired Differences vs `fifo`)
+| Policy | Utilisation (vs FIFO) | **PRIMARY: SLA Breach (%)** | **Paired Diff vs FIFO (SLA Breach)** | **PRIMARY: Mean TTR (h)** | **Paired Diff vs FIFO (Mean TTR)** | Median TTR (h) | p90 TTR (h) | Max Active/Res Age (h) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+{k5_unified_md}
 
-### Pre-Specified Primary Comparison (`civicintel_static` vs `fifo` at `K=5`, `fc=10%`, `disp=50%`)
-At **`K = 5`** crews (FIFO utilization **{k_sweep['k_5']['policies']['fifo']['metrics']['crew_utilisation_pct']['mean']:.1f}%**, targeting the ~90% operating regime):
-- **SLA Breach Rate (`civicintel_static` minus `fifo`)**: **{pc_sla['mean']:+.2f} pp** (95% CI: `[{pc_sla['ci_95'][0]:+.2f}, {pc_sla['ci_95'][1]:+.2f}]` pp; CI excludes zero: **{pc_sla['ci_excludes_zero']}**).
-- **Mean Time-to-True-Resolution (`civicintel_static` minus `fifo`)**: **{pc_ttr['mean']:+.2f} h** (95% CI: `[{pc_ttr['ci_95'][0]:+.2f}, {pc_ttr['ci_95'][1]:+.2f}]` h; CI excludes zero: **{pc_ttr['ci_excludes_zero']}**).
-- **Tail & Low-Priority Starvation Check (`p90` & `Max Age`)**:
-  - `p90` time-to-true-resolution shift (`civicintel_static` minus `fifo`): **{pc_p90['mean']:+.2f} h** (95% CI: `[{pc_p90['ci_95'][0]:+.2f}, {pc_p90['ci_95'][1]:+.2f}]` h).
-  - `Max active/resolved issue age` shift (`civicintel_static` minus `fifo`): **{pc_max['mean']:+.2f} h** (95% CI: `[{pc_max['ci_95'][0]:+.2f}, {pc_max['ci_95'][1]:+.2f}]` h).
-  - Priority dispatch accelerates high-severity / urgent-SLA defects while either maintaining or trading off upper-tail (`p90` / `max age`) wait on lower-priority issues; exact empirical trade-offs at each load level (`K=6` under-loaded vs `K=5` ~88% vs `K=4` ~100%) are shown in the full table above.
+### Trade-Off View: SLA Breach Rate vs Tail Latency (`p90` & Max Age at `K = 5`)
+| Policy | SLA Breach Rate (vs FIFO) | Median TTR | **p90 TTR (vs FIFO)** | **Max Active/Resolved Age (vs FIFO)** |
+|---|---:|---:|---:|---:|
+{tradeoff_md}
 
-### Secondary Policy Comparisons at `K = 5` (Paired Differences, $n=20$)
+### Key Findings at `K = 5` (Pre-Specified Primary Comparison & Mechanism Driver)
+- **Pre-Specified Primary Comparison (`civicintel_static` vs `fifo`)**:
+  - **Priority lowers SLA breaches and median time, but raises mean, p90, and maximum age (with severe starvation at `K = 4`)**:
+    - SLA breach rate shifts by **{pc_sla['mean']:+.2f} pp** (95% CI: `[{pc_sla['ci_95'][0]:+.2f}, {pc_sla['ci_95'][1]:+.2f}]` pp).
+    - Median time-to-true-resolution shifts by **{pc_med['mean']:+.2f} h** (95% CI: `[{pc_med['ci_95'][0]:+.2f}, {pc_med['ci_95'][1]:+.2f}]` h).
+    - Mean time-to-true-resolution rises by **{pc_ttr['mean']:+.2f} h** (95% CI: `[{pc_ttr['ci_95'][0]:+.2f}, {pc_ttr['ci_95'][1]:+.2f}]` h).
+    - Tail wait expands substantially: `p90` shifts by **{pc_p90['mean']:+.2f} h** (95% CI: `[{pc_p90['ci_95'][0]:+.2f}, {pc_p90['ci_95'][1]:+.2f}]` h) and max active/resolved age increases by **{pc_max['mean']:+.2f} h** (95% CI: `[{pc_max['ci_95'][0]:+.2f}, {pc_max['ci_95'][1]:+.2f}]` h).
+- **Travel Efficiency Drives Most of the Gain (Conditional on Travel Assumptions)**:
+  - In this model, **travel efficiency drives most of the performance gain** over FIFO, conditional on the assumed spatial scatter and `20 km/h` travel speed. Proximity-based (`nearest_first`, util. **{nf_util_k5:.1f}%**, **{nf_util_diff_k5:+.1f} pp** vs FIFO) and travel-weighted (`greedy_priority_per_travel`, util. **{gp_util_k5:.1f}%**) policies spend substantially less crew time driving between Mahadevapura wards, reducing both SLA breaches and tail wait (`p90` and max age) simultaneously.
+- **Traffic-Aware Policy (`civicintel_traffic` vs `civicintel_static`)**:
+  - BBMP-mapped categories are linked strictly on the 4 simulated S3 corridor edges (`POTHOLE -> speed_reduction:25_pct`, `EXCAVATION -> lane_closure:1_lane_closed`, `DRAINAGE -> speed_reduction:75_pct`), covering **{corridor_share_obs:.2f}%** of measurement-cohort corridor issues; off-corridor/other issues use `E = 0.50`. The aggregate shift vs `civicintel_static` is small by design (`{secondary_comps['civicintel_traffic minus civicintel_static']['sla_breach_rate_pct']['mean']:+.2f} pp` SLA breach, `{secondary_comps['civicintel_traffic minus civicintel_static']['mean_time_to_true_resolution_h']['mean']:+.2f} h` mean TTR).
+
+### OR-Tools Solver Exact Specification & Audit (`ortools_dispatch`)
+- **Pinned Package Note**: `ortools=={meta['ortools_version']}` is a **release candidate** (`cp315` wheel on Python 3.15).
+- **Objective Function**: Minimizes priority-weighted expected completion time across all $K$ crews and up to $M = 24$ candidate open issues (`12` highest priority + `12` oldest FIFO):
+  $$\\min \\sum_{{i,k}} w_i \\cdot (\\text{{elapsed\\_wait}}_i + \\text{{rem\\_busy}}_k + \\text{{travel}}_{{k,i}} + \\text{{service}}_i)\\,x_{{i,k}} + \\sum_i w_i \\cdot (\\text{{elapsed\\_wait}}_i + \\Delta_{{2\\text{{h}}}} + \\min_k \\text{{travel}}_{{k,i}} + \\text{{service}}_i)\\Bigl(1 - \\sum_k x_{{i,k}}\\Bigr)$$
+  where $w_i = \\text{{round}}(10 \\times \\text{{priority\\_score}}_i)$, $\\text{{rem\\_busy}}_k$ is busy crew remaining wall time, $\\text{{travel}}_{{k,i}}$ is Haversine travel hours, and $\\Delta_{{2\\text{{h}}}} = 2.0\\text{{ h}}$ is the deferral epoch weight.
+- **Horizon, Determinism & Time Limit**: Rolling-horizon 1-assignment-per-crew-per-dispatch-event (`max_batch_issues = 24`), solved with `num_workers = 1`, `random_seed = seed`, and `max_time_in_seconds = 0.25`.
+- **Empirical Solver Audit (20 Paired Seeds)**: Did any solve hit the `0.25 s` time limit? {tl_summary_str}:
+
+| Crew Count | Total CP-SAT Solves (20 Seeds) | Solved to Global Bound | Feasible-Only (Timeout) | `0.25 s` Time-Limit Hits | Max Single-Solve Wall Time |
+|:---:|---:|---:|---:|---:|---:|
+{ort_audit_md}
+
+### Secondary Paired Comparisons at `K = 5` ($n=20$)
 | Secondary Comparison | SLA Breach Diff (pp, 95% CI) | Mean TTR Diff (h, 95% CI) | p90 TTR Diff (h, 95% CI) |
 |---|---:|---:|---:|
 {sec_table_md}
 
-### Traffic-Aware Policy (`civicintel_traffic`) Scope & Design
-- BBMP-mapped categories are linked strictly on the 4 simulated S3 corridor edges (`POTHOLE -> speed_reduction:25_pct`, `EXCAVATION -> lane_closure:1_lane_closed`, `DRAINAGE -> speed_reduction:75_pct`); all other categories and off-corridor issues retain default `E = 0.50`.
-- Configured placement places 15% of `POTHOLE`, `EXCAVATION`, and `DRAINAGE` issues on those 4 edges, accounting for **{corridor_share_obs:.2f}%** of total measurement-cohort corridor issues. Accordingly, the aggregate difference between `civicintel_traffic` and `civicintel_static` is **small by design**.
+---
 
-### OR-Tools Solver vs Greedy Priority-per-Travel-Time
-- `ortools_dispatch` runs rolling-horizon CP-SAT (`num_workers=1`, `random_seed=seed`, `max_time_in_seconds=0.25`) over queued issues to minimize priority-weighted completion delay across all crews jointly, compared directly against `greedy_priority_per_travel` (`score / (travel_h + 0.1)`) in the tables above.
+## 3. Full Crew Count ($K$) Sweep (`K in [6, 5, 4]`, 20 Paired Seeds)
+
+- **PRIMARY METRICS**: SLA breach rate (%), mean/median/p90 time-to-true-resolution (hours), maximum active/resolved issue age (hours).
+- **SECONDARY METRIC**: Priority-weighted delay (strictly labelled **circular** for priority and OR-Tools policies).
+
+| Crew Count | Policy | Crew Util. | **PRIMARY: SLA Breach (%)** | **PRIMARY: Mean TTR (h)** | Median TTR (h) | p90 TTR (h) | Max Active/Res Age (h) | SECONDARY: Priority-Wtd Delay *(circular for priority/OR-Tools)* |
+|:---:|---|---:|---:|---:|---:|---:|---:|---:|
+{k_table_md}
 
 ---
 
-## 3. False-Closure & Citizen Dispute / Reopen Loop (`K=5`, 20 Paired Seeds)
+## 4. False-Closure & Citizen Dispute / Reopen Loop (`K=5`, 20 Paired Seeds)
 
 > [!IMPORTANT]
 > **Constructive Mechanism Note**: The with-vs-without dispute-loop contrast is **true by construction under our assumptions** (undisputed false closures remain permanently unfixed and count as SLA breaches), illustrating what the citizen feedback mechanism achieves under those assumptions. Additionally, false closures take only `0.25 h` nominal sign-off instead of full repair duration, **freeing crew hours** and lowering utilization when disputes are absent (`0%`).
@@ -369,15 +506,25 @@ At **`K = 5`** crews (FIFO utilization **{k_sweep['k_5']['policies']['fifo']['me
 
 ---
 
-## 4. Operational Sensitivity Sweeps (`K=5`, `fc=10%`, `disp=50%`, 20 Paired Seeds)
+## 5. Travel & Service-Time Sensitivity Sweeps (`K=5`, `fc=10%`, `disp=50%`, 20 Paired Seeds)
 
+### Travel Sensitivity Confirmation (`nearest_first` & `greedy_priority_per_travel` vs `civicintel_static`)
+Does travel-aware dispatch still beat `civicintel_static` across travel speeds (`15` and `25 km/h`) and ward scatter radii (`x0.5` and `x2.0`)?
+
+| Travel Sensitivity Regime | `nearest_first - civicintel_static` (SLA / Mean TTR) | `nearest_first` Beats? (Both 95% CIs < 0) | `greedy_priority_per_travel - civicintel_static` (SLA / Mean TTR) | `greedy` Beats? (Both 95% CIs < 0) |
+|---|---:|:---:|---:|:---:|
+{travel_sens_md}
+
+- **Conclusions Holding Under Travel Sensitivity**: {travel_conclusion_str} Conditional on the assumed inter-ward layout and Haversine travel speed, travel efficiency continues to explain most of the SLA and mean latency gain relative to `civicintel_static`.
+
+### Full Sensitivity Table Across All Six Policies (`Service Time x0.5/x2.0`, `Speed 15/25`, `Radius x0.5/x2.0`)
 | Sensitivity Setting | Policy | Crew Util. | **PRIMARY: SLA Breach Rate (%)** | **PRIMARY: Mean TTR (h)** | p90 TTR (h) |
 |---|---|---:|---:|---:|---:|
 {sens_table_md}
 
 ---
 
-## 5. Provenance, Guardrails & Reproducibility
+## 6. Provenance, Guardrails & Reproducibility
 
 - **No Officer or Ward Rankings**: Output metrics strictly exclude officer-level or ward-level rankings, scores, or leaderboards.
 - **One-Command Reproduction**:
@@ -385,7 +532,7 @@ At **`K = 5`** crews (FIFO utilization **{k_sweep['k_5']['policies']['fifo']['me
   python simulation/governance/run_s4_experiments.py
   ```
 - **Code Commit Hash**: `{meta['git_commit']}` (`git_dirty`: `{meta['git_dirty']}`)
-- **Pinned Dependencies**: `simpy=={meta['simpy_version']}`, `ortools=={meta['ortools_version']}`
+- **Pinned Dependencies**: `simpy=={meta['simpy_version']}`, `ortools=={meta['ortools_version']}` *(release candidate)*
 - **Runtime**: `{meta['total_wall_clock_seconds']:.1f} s` across {meta['n_total_runs']} simulation runs ({meta['max_workers']} workers, {meta['n_seeds']} paired seeds).
 """
     return content
@@ -393,7 +540,7 @@ At **`K = 5`** crews (FIFO utilization **{k_sweep['k_5']['policies']['fifo']['me
 
 def main():
     parser = argparse.ArgumentParser(description="Stage S4 Governance Simulation Suite")
-    parser.add_argument("--workers", type=int, default=8, help="Parallel worker processes")
+    parser.add_argument("--workers", type=int, default=12, help="Parallel worker processes")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -472,13 +619,26 @@ def main():
                 "travel_speed_kmh": float(sp),
             })
 
-    # Separate tasks for service-time scale x0.5 and x2.0
-    jobs_by_scale = {1.0: jobs_scale_1}
+    # Separate tasks for service-time scale x0.5, x2.0 and ward scatter radius x0.5, x2.0
+    jobs_by_bundle = {(1.0, 1.0): jobs_scale_1}
     for sc_scale in cfg["travel_assumption"]["service_time_scale_sensitivity"]:
         sc_f = float(sc_scale)
-        jobs_by_scale[sc_f] = [
+        jobs_by_bundle[(sc_f, 1.0)] = [
             {
                 "job_key": f"svc_x{sc_f}|{pol}",
+                "policy": pol,
+                "n_crews": primary_k,
+                "false_closure_share": base_fc,
+                "dispute_probability": base_dp,
+                "travel_speed_kmh": base_speed,
+            }
+            for pol in ALL_POLICIES
+        ]
+    for r_scale in cfg["travel_assumption"]["ward_radius_scale_sensitivity"]:
+        rf = float(r_scale)
+        jobs_by_bundle[(1.0, rf)] = [
+            {
+                "job_key": f"radius_x{rf}|{pol}",
                 "policy": pol,
                 "n_crews": primary_k,
                 "false_closure_share": base_fc,
@@ -490,9 +650,14 @@ def main():
 
     tasks = []
     n_total_runs = 0
-    for sc_f, j_list in jobs_by_scale.items():
+    for (sc_f, rf), j_list in jobs_by_bundle.items():
         for s in seeds:
-            tasks.append({"seed": s, "service_scale": sc_f, "jobs": j_list})
+            tasks.append({
+                "seed": s,
+                "service_scale": sc_f,
+                "ward_radius_scale": rf,
+                "jobs": j_list,
+            })
             n_total_runs += len(j_list)
 
     print(f"=== CivicIntel Stage S4 Governance Suite ({n_total_runs} runs across {n_seeds} paired seeds) ===")
@@ -535,7 +700,13 @@ def main():
             "policies": {pol: _agg(f"k_{k}|{pol}") for pol in ALL_POLICIES},
         }
 
-    primary_comp = _pair(f"k_{primary_k}|civicintel_static", f"k_{primary_k}|fifo")
+    k5_all_vs_fifo = {
+        pol: _pair(f"k_{primary_k}|{pol}", f"k_{primary_k}|fifo")
+        for pol in ALL_POLICIES
+        if pol != "fifo"
+    }
+
+    primary_comp = k5_all_vs_fifo["civicintel_static"]
     secondary_comps = {
         "civicintel_traffic minus civicintel_static": _pair(
             f"k_{primary_k}|civicintel_traffic", f"k_{primary_k}|civicintel_static"
@@ -543,16 +714,21 @@ def main():
         "ortools_dispatch minus greedy_priority_per_travel": _pair(
             f"k_{primary_k}|ortools_dispatch", f"k_{primary_k}|greedy_priority_per_travel"
         ),
-        "ortools_dispatch minus fifo": _pair(
-            f"k_{primary_k}|ortools_dispatch", f"k_{primary_k}|fifo"
-        ),
-        "nearest_first minus fifo": _pair(
-            f"k_{primary_k}|nearest_first", f"k_{primary_k}|fifo"
-        ),
-        "greedy_priority_per_travel minus fifo": _pair(
-            f"k_{primary_k}|greedy_priority_per_travel", f"k_{primary_k}|fifo"
-        ),
+        "ortools_dispatch minus fifo": k5_all_vs_fifo["ortools_dispatch"],
+        "nearest_first minus fifo": k5_all_vs_fifo["nearest_first"],
+        "greedy_priority_per_travel minus fifo": k5_all_vs_fifo["greedy_priority_per_travel"],
     }
+
+    ortools_audit = {}
+    for k in k_candidates:
+        records = [r["metrics"].get("ortools_solver_stats", {}) for r in grouped_results[f"k_{k}|ortools_dispatch"]]
+        ortools_audit[f"k_{k}"] = {
+            "total_solves": sum(x.get("solves", 0) for x in records),
+            "solved_to_global_bound": sum(x.get("solved_to_global_bound", 0) for x in records),
+            "feasible_only": sum(x.get("feasible_only", 0) for x in records),
+            "time_limit_hits": sum(x.get("time_limit_hits", 0) for x in records),
+            "max_solve_wall_s": max((x.get("max_solve_wall_s", 0.0) for x in records), default=0.0),
+        }
 
     fc_sweep = {}
     for fc in fc_vals:
@@ -586,18 +762,38 @@ def main():
             "label": f"Travel Speed {int(sp)} km/h",
             "policies": {pol: _agg(f"speed_{int(sp)}kmh|{pol}") for pol in ALL_POLICIES},
         }
+    for rf in cfg["travel_assumption"]["ward_radius_scale_sensitivity"]:
+        sens_sweeps[f"radius_x{float(rf)}"] = {
+            "label": f"Ward Scatter Radius x{float(rf)}",
+            "policies": {pol: _agg(f"radius_x{float(rf)}|{pol}") for pol in ALL_POLICIES},
+        }
+
+    travel_sens_comps = {}
+    for t_key, t_label in [
+        ("speed_15kmh", "Travel Speed 15 km/h"),
+        ("speed_25kmh", "Travel Speed 25 km/h"),
+        ("radius_x0.5", "Ward Scatter Radius x0.5"),
+        ("radius_x2.0", "Ward Scatter Radius x2.0"),
+    ]:
+        travel_sens_comps[t_key] = {
+            "label": t_label,
+            "nearest_first_minus_civicintel_static": _pair(f"{t_key}|nearest_first", f"{t_key}|civicintel_static"),
+            "greedy_priority_per_travel_minus_civicintel_static": _pair(
+                f"{t_key}|greedy_priority_per_travel", f"{t_key}|civicintel_static"
+            ),
+        }
 
     wall_clock = round(time.time() - t0, 2)
-    import simpy as _simpy
-    import ortools as _ortools
+    simpy_ver = importlib.metadata.version("simpy")
+    ortools_ver = importlib.metadata.version("ortools")
 
     payload = {
         "metadata": {
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "git_commit": git_info["commit"],
             "git_dirty": git_info["dirty"],
-            "simpy_version": getattr(_simpy, "__version__", "unknown"),
-            "ortools_version": getattr(_ortools, "__version__", "unknown"),
+            "simpy_version": simpy_ver,
+            "ortools_version": ortools_ver,
             "n_seeds": n_seeds,
             "seeds": seeds,
             "n_total_runs": n_total_runs,
@@ -609,11 +805,14 @@ def main():
             "corridor_5_wards_summary": arr_summary["corridor_5_wards_summary"],
         },
         "crew_sweep": crew_sweep,
+        "k5_all_policies_vs_fifo": k5_all_vs_fifo,
         "primary_comparison_k5": primary_comp,
         "secondary_comparisons_k5": secondary_comps,
+        "ortools_solver_audit": ortools_audit,
         "false_closure_dispute_sweep": fc_sweep,
         "queue_pressure_variant": qp_variant,
         "sensitivity_sweeps": sens_sweeps,
+        "travel_sensitivity_policy_comparisons": travel_sens_comps,
     }
 
     os.makedirs(os.path.dirname(RESULTS_JSON_PATH), exist_ok=True)

@@ -82,6 +82,7 @@ def generate_issue_stream(
     arrival_cache: Dict[str, Any],
     s3_grid_data: Dict[str, Any],
     service_scale: float = 1.0,
+    ward_radius_scale: float = 1.0,
     zero_arrivals: bool = False,
     equal_priorities: bool = False,
 ) -> List[IssueRecord]:
@@ -148,7 +149,9 @@ def generate_issue_stream(
                     on_corridor = True
                 else:
                     wc = ward_centroids[ward]
-                    lat, lon = _sample_point_in_ward(rng, wc["lat"], wc["lon"], wc["radius_km"])
+                    lat, lon = _sample_point_in_ward(
+                        rng, wc["lat"], wc["lon"], wc["radius_km"] * ward_radius_scale
+                    )
 
                 if equal_priorities:
                     sev_w = 0.5
@@ -219,6 +222,7 @@ def run_governance_simulation(
     travel_speed_kmh: Optional[float] = None,
     enable_aging: bool = True,
     queue_pressure_false_closure: bool = False,
+    solver_stats: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Executes a single SimPy discrete-event run for a specified dispatch policy and CRN stream.
@@ -342,6 +346,7 @@ def run_governance_simulation(
             ortools_max_batch=int(ort_cfg["max_batch_issues"]),
             ortools_time_limit_s=float(ort_cfg["max_time_in_seconds"]),
             ortools_epoch_hours=float(ort_cfg["epoch_hours"]),
+            solver_stats=solver_stats,
         )
         for crew, iss, tr_h in pairs:
             _record_backlog()

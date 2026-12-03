@@ -143,3 +143,22 @@ def test_no_officer_or_ward_rankings_in_outputs(sim_assets):
         kl = k.lower()
         for f in forbidden:
             assert f not in kl, f"Forbidden guardrail key found: {k}"
+
+
+def test_ward_radius_scale_and_ortools_stats(sim_assets):
+    cfg, cats, arr, s3 = sim_assets
+    cfg_fast = dict(cfg)
+    cfg_fast["simulation_horizon"] = dict(cfg["simulation_horizon"])
+    cfg_fast["simulation_horizon"]["warmup_days"] = 2
+    cfg_fast["simulation_horizon"]["measurement_days"] = 6
+    cfg_fast["simulation_horizon"]["drain_days"] = 3
+
+    s_tight = generate_issue_stream(101, cfg_fast, cats, arr, s3, ward_radius_scale=0.5)
+    s_wide = generate_issue_stream(101, cfg_fast, cats, arr, s3, ward_radius_scale=2.0)
+    assert len(s_tight) == len(s_wide)
+
+    stats = {}
+    r_tight = run_governance_simulation("ortools_dispatch", 101, 5, cfg_fast, s_tight, solver_stats=stats)
+    r_wide = run_governance_simulation("ortools_dispatch", 101, 5, cfg_fast, s_wide)
+    assert stats.get("solves", 0) > 0
+    assert r_wide["crew_utilisation_pct"] >= r_tight["crew_utilisation_pct"]
