@@ -32,11 +32,13 @@ def _sweep_worker(task):
             seed=seed,
             background_veh_h=bg_veh,
             itpl_pulse_veh=itpl_veh,
-            policy_name="spread_30m_peaked",
-            policy_cfg=cfg["s5a_experiment"]["policies"]["spread_30m_peaked"],
+            policy_name="no_stagger",
+            policy_cfg=cfg["s5a_experiment"]["policies"]["no_stagger"],
             work_prefix=prefix,
+            world_key="world_s_spread_30m",
             cfg=cfg,
         )
+        res["system_time_index_veh_hrs"] = res["system_time_index_incl_ins_w1_veh_hrs"]
         res["multiplier"] = mult
         return res
     finally:
@@ -83,7 +85,7 @@ def main():
     for mult in multipliers:
         m_rows = [r for r in rows if r["multiplier"] == mult]
         tot_demand = int(round((ref_bg + ref_itpl) * mult))
-        sys_stats = _mean_ci([r["total_system_time_veh_hrs"] for r in m_rows])
+        sys_stats = _mean_ci([r["system_time_index_veh_hrs"] for r in m_rows])
         cor_stats = _mean_ci([r["corridor_delay_veh_hrs"] for r in m_rows])
         comp_rates = [
             (r["bg_completed"] + r["itpl_completed"])

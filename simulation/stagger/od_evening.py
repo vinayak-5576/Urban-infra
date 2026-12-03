@@ -1,7 +1,8 @@
 """
-CivicIntel Stage S5a: Evening Outbound OD & Staggered Release Trajectory Generator (SIMULATED).
-Reuses frozen Variant A network, VTYPES, ZONE_EDGES, and CORRIDOR_EDGES additively without
-modifying S1-S4 files. Enforces zero inbound-to-ITPL trips and <= 40 min individual wait cap.
+CivicIntel Stage S5a.1: Evening Outbound OD & Staggered Release Trajectory Generator (SIMULATED).
+Defines one desired-departure distribution per world (World P: 5-min peaked; World S: 30-min peaked spread),
+computes every policy's added wait without early release (release >= desired, <= 40 min cap),
+and separates SUMO gate insertion waiting (departDelay) from on-network ITPL travel time.
 """
 
 import os
@@ -62,11 +63,17 @@ def _sample_vtype(rng: random.Random) -> str:
     return rng.choices(choices, weights=weights, k=1)[0]
 
 
-def _sample_spread_peaked_30m_offset(rng: random.Random) -> float:
+def _sample_desired_offset_s(world_key: str, rng: random.Random) -> float:
     """
-    ASSUMPTION: organic peaked departure dispersion over 30 min [0, 1800) s with mode at +10 min (600 s).
+    One fixed desired-departure offset distribution per world (relative to t=warmup_s):
+    - world_p_peaked_5m: Peaked work-end desired departure in [0, 300) s (5-min window)
+    - world_s_spread_30m: Naturally spread desired departure over 30-min triangular profile [0, 1800) s, peak +600 s
     """
-    return rng.triangular(0.0, 1800.0, 600.0)
+    if world_key == "world_p_peaked_5m":
+        return rng.uniform(0.0, 300.0)
+    if world_key == "world_s_spread_30m":
+        return rng.triangular(0.0, 1800.0, 600.0)
+    raise ValueError(f"Unknown world_key '{world_key}'")
 
 
 def build_evening_trips(
@@ -75,34 +82,35 @@ def build_evening_trips(
     itpl_pulse_veh: int,
     policy_name: str,
     policy_cfg: Dict[str, Any],
+    world_key: str = "world_p_peaked_5m",
     cfg: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
-    Generates paired deterministic trips for background + ITPL evening outbound traffic.
-    Background draws and base ITPL vehicle OD/wave-offset draws depend ONLY on seed,
-    while policy determines each ITPL vehicle's wave assignment so every policy sees identical
-    vehicle rosters per (seed, pulse_size).
+    Generates paired deterministic trips for background + ITPL evening outbound traffic in a named world.
+    Every policy in the same (world_key, seed, itpl_pulse_veh) sees the exact same background trips
+    and the exact same ITPL desired departure times d_i, ODs, and vehicle types.
+    No early release: actual release r_i >= d_i, and pre-departure wait = r_i - d_i in [0, 2400 s].
     """
     if cfg is None:
         cfg = load_stagger_config()
 
     warmup_s = int(cfg["simulation"]["warmup_seconds"])
     meas_s = int(cfg["simulation"]["measurement_seconds"])
-    max_wait_s = float(cfg["s5a_experiment"].get("max_individual_wait_minutes", 40.0)) * 60.0
-    max_wait_s = min(max_wait_s, MAX_WAIT_CAP_SECONDS)
+    max_wait_s = min(
+        float(cfg["s5a_experiment"].get("max_individual_wait_minutes", 40.0)) * 60.0,
+        MAX_WAIT_CAP_SECONDS,
+    )
 
-    # Assert zero inbound-to-ITPL trips in background matrix
     for orig, dest in EVENING_BACKGROUND_OD:
         assert "ITPL" not in orig and "ITPL" not in dest, f"Forbidden ITPL trip in background OD: {(orig, dest)}"
 
     rng_bg = random.Random(seed * 10007 + 17)
     trips: List[Dict[str, Any]] = []
     veh_idx = 0
-
-    bg_scale = float(background_veh_h) / 1200.0 if background_veh_h > 0 else 0.0
     bg_warmup_count = 0
     bg_meas_count = 0
 
+    bg_scale = float(background_veh_h) / 1200.0 if background_veh_h > 0 else 0.0
     if bg_scale > 0.0:
         for (orig_zone, dest_zone), ref_hourly in EVENING_BACKGROUND_OD.items():
             orig_edge = ZONE_EDGES[orig_zone]["origin"]
@@ -121,23 +129,26 @@ def build_evening_trips(
                     "from": orig_edge,
                     "to": dest_edge,
                     "depart": rng_bg.uniform(0.0, max(1.0, warmup_s - 5.0)),
+                    "desired_depart": 0.0,
                     "added_wait_s": 0.0,
                 })
 
             for _ in range(n_meas):
                 veh_idx += 1
                 bg_meas_count += 1
+                dep = rng_bg.uniform(float(warmup_s), float(warmup_s + meas_s - 10))
                 trips.append({
                     "id": f"bg_m_{veh_idx}",
                     "group": "bg_meas",
                     "type": _sample_vtype(rng_bg),
                     "from": orig_edge,
                     "to": dest_edge,
-                    "depart": rng_bg.uniform(float(warmup_s), float(warmup_s + meas_s - 10)),
+                    "depart": dep,
+                    "desired_depart": dep,
                     "added_wait_s": 0.0,
                 })
 
-    # Pre-draw identical ITPL vehicle roster (OD + vtype + intra-wave jitter + wave uniform draw) per seed & pulse
+    # Fixed identical desired departures & vehicle attributes across all policies in a world
     rng_itpl = random.Random(seed * 20011 + 53)
     gate_split = cfg["evening_demand_assumptions"]["itpl_gate_split"]
     gw_split = cfg["evening_demand_assumptions"]["itpl_gateway_split"]
@@ -150,66 +161,71 @@ def build_evening_trips(
     for i in range(int(itpl_pulse_veh)):
         orig_zone = rng_itpl.choices(gate_keys, weights=gate_weights, k=1)[0]
         dest_zone = rng_itpl.choices(gw_keys, weights=gw_weights, k=1)[0]
+        desired_offset_s = _sample_desired_offset_s(world_key, rng_itpl)
         itpl_base.append({
             "idx": i,
+            "orig_zone": orig_zone,
             "vtype": _sample_vtype(rng_itpl),
             "orig_edge": ZONE_EDGES[orig_zone]["origin"],
             "dest_edge": ZONE_EDGES[dest_zone]["dest"],
-            "flush_jitter_s": rng_itpl.uniform(0.0, 300.0),  # 5-min gate release flush per wave
-            "spread_offset_s": _sample_spread_peaked_30m_offset(rng_itpl),
+            "desired_depart_s": float(warmup_s) + desired_offset_s,
+            "wave_jitter_u": rng_itpl.random(),
             "perm_score": rng_itpl.random(),
         })
 
-    profile = policy_cfg.get("profile", "wave")
-    wave_weights = policy_cfg.get("wave_weights_min", {0: 1.0, 20: 0.0, 40: 0.0})
+    wave_weights = policy_cfg.get("wave_weights", {0: 1.0, 1: 0.0, 2: 0.0})
+    wave_starts = policy_cfg.get("wave_starts_offset_s", [0, 1200, 2400])
+    wave_span_s = float(policy_cfg.get("wave_release_span_s", 0.0))
 
-    # Assign waves deterministically using permutation sorted by perm_score
+    # Deterministic wave index assignment using permutation order
     ordered_indices = [item["idx"] for item in sorted(itpl_base, key=lambda x: x["perm_score"])]
-    wave_assignment_min: Dict[int, float] = {}
-    if profile == "spread_peaked_30m":
-        for idx in ordered_indices:
-            wave_assignment_min[idx] = 0.0
-    else:
-        w0 = float(wave_weights.get(0, wave_weights.get("0", 0.0)))
-        w20 = float(wave_weights.get(20, wave_weights.get("20", 0.0)))
-        n_total = len(ordered_indices)
-        n0 = int(round(n_total * w0))
-        n20 = int(round(n_total * w20))
-        n0 = min(n0, n_total)
-        n20 = min(n20, n_total - n0)
-        for pos, idx in enumerate(ordered_indices):
-            if pos < n0:
-                wave_assignment_min[idx] = 0.0
-            elif pos < n0 + n20:
-                wave_assignment_min[idx] = 20.0
-            else:
-                wave_assignment_min[idx] = 40.0
+    w0 = float(wave_weights.get(0, wave_weights.get("0", 0.0)))
+    w1 = float(wave_weights.get(1, wave_weights.get("1", 0.0)))
+    n_total = len(ordered_indices)
+    n0 = min(int(round(n_total * w0)), n_total)
+    n1 = min(int(round(n_total * w1)), n_total - n0)
+
+    wave_of_idx: Dict[int, int] = {}
+    for pos, idx in enumerate(ordered_indices):
+        if pos < n0:
+            wave_of_idx[idx] = 0
+        elif pos < n0 + n1:
+            wave_of_idx[idx] = 1
+        else:
+            wave_of_idx[idx] = 2
 
     itpl_waits_s: List[float] = []
     for item in itpl_base:
-        veh_idx += 1
-        if profile == "spread_peaked_30m":
-            depart_s = float(warmup_s) + item["spread_offset_s"]
-            wait_s = 0.0
+        desired_s = item["desired_depart_s"]
+        if policy_name == "no_stagger":
+            release_s = desired_s
         else:
-            shift_min = wave_assignment_min[item["idx"]]
-            wait_s = min(shift_min * 60.0, max_wait_s)
-            depart_s = float(warmup_s) + wait_s + item["flush_jitter_s"]
+            wk = wave_of_idx[item["idx"]]
+            target_window_start = float(warmup_s) + float(wave_starts[wk])
+            candidate_release = target_window_start + item["wave_jitter_u"] * wave_span_s
+            # Strictly no early release (release_s >= desired_s) and strictly <= 40 min wait cap
+            release_s = min(desired_s + max_wait_s, max(desired_s, candidate_release))
 
-        assert 0.0 <= wait_s <= MAX_WAIT_CAP_SECONDS, f"Wait exceeded 40-min cap: {wait_s}"
+        wait_s = release_s - desired_s
+        assert -1e-9 <= wait_s <= MAX_WAIT_CAP_SECONDS + 1e-9, f"Invalid wait_s={wait_s}"
+        wait_s = max(0.0, min(MAX_WAIT_CAP_SECONDS, wait_s))
         itpl_waits_s.append(wait_s)
+
         trips.append({
-            "id": f"itpl_{item['idx']}_{item['vtype']}",
+            "id": f"itpl_{item['idx']}_{item['orig_zone']}_{item['vtype']}",
             "group": "itpl",
+            "orig_zone": item["orig_zone"],
             "type": item["vtype"],
             "from": item["orig_edge"],
             "to": item["dest_edge"],
-            "depart": depart_s,
+            "depart": release_s,
+            "desired_depart": desired_s,
             "added_wait_s": wait_s,
         })
 
     trips.sort(key=lambda t: t["depart"])
     meta = {
+        "world_key": world_key,
         "policy": policy_name,
         "background_veh_h": background_veh_h,
         "bg_warmup_count": bg_warmup_count,
@@ -256,7 +272,6 @@ def write_and_route_evening_demand(
         f.write("\n".join(lines) + "\n")
 
     if not trips:
-        # Zero-demand empty route file (valid XML with vTypes only)
         with open(routes_path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
         return routes_path
@@ -287,12 +302,16 @@ def run_single_stagger_sumo(
     policy_name: str,
     policy_cfg: Dict[str, Any],
     work_prefix: str,
+    world_key: str = "world_p_peaked_5m",
     cfg: Optional[Dict[str, Any]] = None,
     save_viz_edgedata_path: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Executes one headless SUMO run for S5a/sweep and computes PRIMARY (total_system_time_veh_hrs)
-    and SECONDARY metrics (corridor_delay, longest_queue, per-employee waits).
+    Executes one headless SUMO run for S5a.1 and computes:
+    - System time index (w=1 default + base components enabling any cost-weight w)
+      both INCLUDING and EXCLUDING gate insertion waiting (departDelay).
+    - Gate insertion delay vehicle count (especially 109.7 m edge 705882202#0).
+    - Corridor delay (secondary) and longest lane queue.
     """
     if cfg is None:
         cfg = load_stagger_config()
@@ -310,6 +329,7 @@ def run_single_stagger_sumo(
         itpl_pulse_veh=itpl_pulse_veh,
         policy_name=policy_name,
         policy_cfg=policy_cfg,
+        world_key=world_key,
         cfg=cfg,
     )
     route_file = write_and_route_evening_demand(trips, work_prefix, net_file)
@@ -349,7 +369,7 @@ def run_single_stagger_sumo(
         "--tripinfo-output", tripinfo_path,
         "--tripinfo-output.write-unfinished", "true",
         "--queue-output", queue_path,
-        "--queue-output.period", "5",
+        "--queue-output.period", "10",
         "--queue-output.speed-threshold", "1.39",
         "--duration-log.statistics", "true",
         "--no-step-log", "true",
@@ -362,11 +382,14 @@ def run_single_stagger_sumo(
     if proc.returncode != 0:
         raise RuntimeError(f"SUMO failed ({proc.returncode}): {proc.stderr}")
 
-    # Parse tripinfo: separate background meas delay vs ITPL network travel time
     bg_delay_s = 0.0
     bg_completed = 0
     bg_unfinished = 0
-    itpl_travel_s = 0.0
+    itpl_on_net_travel_s = 0.0
+    itpl_insertion_delay_s = 0.0
+    itpl_delayed_at_insertion_count = 0
+    itpl_main_delayed_count = 0
+    itpl_back_delayed_count = 0
     itpl_completed = 0
     itpl_unfinished = 0
 
@@ -387,15 +410,22 @@ def run_single_stagger_sumo(
                 bg_completed += 1
                 bg_delay_s += time_loss + depart_delay
         elif vid.startswith("itpl_"):
+            if depart_delay > 0.5:
+                itpl_delayed_at_insertion_count += 1
+                if "_ITPL_MAIN_" in vid:
+                    itpl_main_delayed_count += 1
+                elif "_ITPL_BACK_" in vid:
+                    itpl_back_delayed_count += 1
+
+            itpl_insertion_delay_s += depart_delay
             if arrival < 0:
                 itpl_unfinished += 1
                 depart = float(elem.get("depart", str(sim_dur)))
-                itpl_travel_s += max(0.0, float(sim_dur) - depart) + depart_delay
+                itpl_on_net_travel_s += max(0.0, float(sim_dur) - depart)
             else:
                 itpl_completed += 1
-                itpl_travel_s += duration + depart_delay
+                itpl_on_net_travel_s += duration
 
-    # Corridor delay (39 edges, secondary metric, same edgeData definition as sim-v1)
     corridor_delay_s = 0.0
     ed_root = ET.parse(edgedata_path).getroot()
     corridor_set = set(CORRIDOR_EDGES)
@@ -404,29 +434,25 @@ def run_single_stagger_sumo(
             if edge.get("id") in corridor_set:
                 corridor_delay_s += float(edge.get("timeLoss", "0"))
 
-    # Longest queue on corridor + ITPL gate edges during [warmup_s, meas_end_s]
     monitored_set = set(MONITORED_CORRIDOR_AND_GATE_EDGES)
     max_queue_m = 0.0
     max_queue_edge = None
     if os.path.exists(queue_path) and os.path.getsize(queue_path) > 0:
-        q_root = ET.parse(queue_path).getroot()
-        for data_step in q_root.findall("data"):
-            ts = float(data_step.get("timestep", "0"))
-            if ts < warmup_s or ts >= meas_end_s:
-                continue
-            lanes_el = data_step.find("lanes")
-            if lanes_el is None:
-                continue
-            for lane in lanes_el.findall("lane"):
-                lane_id = lane.get("id", "")
-                edge_id = lane_id.rsplit("_", 1)[0]
-                if edge_id in monitored_set:
-                    q_len = float(lane.get("queueing_length", "0"))
-                    if q_len > max_queue_m:
-                        max_queue_m = q_len
-                        max_queue_edge = edge_id
+        for event, elem in ET.iterparse(queue_path, events=("end",)):
+            if elem.tag == "data":
+                ts = float(elem.get("timestep", "0"))
+                if warmup_s <= ts < meas_end_s:
+                    lanes_el = elem.find("lanes")
+                    if lanes_el is not None:
+                        for lane in lanes_el.findall("lane"):
+                            edge_id = lane.get("id", "").rsplit("_", 1)[0]
+                            if edge_id in monitored_set:
+                                q_len = float(lane.get("queueing_length", "0"))
+                                if q_len > max_queue_m:
+                                    max_queue_m = q_len
+                                    max_queue_edge = edge_id
+                elem.clear()
 
-    # Estimate max vehicles in peak lane queue (~5.5 m average vehicle spacing)
     longest_queue_veh_est = round(max_queue_m / 5.5, 2) if max_queue_m > 0 else 0.0
 
     waits_min = sorted(w / 60.0 for w in trip_meta["itpl_waits_s"])
@@ -442,19 +468,30 @@ def run_single_stagger_sumo(
 
     bg_delay_h = bg_delay_s / 3600.0
     itpl_wait_h = sum(trip_meta["itpl_waits_s"]) / 3600.0
-    itpl_travel_h = itpl_travel_s / 3600.0
-    total_system_time_h = bg_delay_h + itpl_wait_h + itpl_travel_h
+    itpl_on_net_h = itpl_on_net_travel_s / 3600.0
+    itpl_ins_delay_h = itpl_insertion_delay_s / 3600.0
+    itpl_total_travel_h = itpl_on_net_h + itpl_ins_delay_h
     corridor_delay_h = corridor_delay_s / 3600.0
 
+    sys_idx_incl_w1 = bg_delay_h + itpl_total_travel_h + itpl_wait_h
+    sys_idx_excl_w1 = bg_delay_h + itpl_on_net_h + itpl_wait_h
+
     return {
+        "world_key": world_key,
         "seed": seed,
         "policy": policy_name,
         "background_veh_h": background_veh_h,
         "itpl_pulse_veh": itpl_pulse_veh,
-        "total_system_time_veh_hrs": round(total_system_time_h, 4),
+        "system_time_index_incl_ins_w1_veh_hrs": round(sys_idx_incl_w1, 4),
+        "system_time_index_excl_ins_w1_veh_hrs": round(sys_idx_excl_w1, 4),
         "background_delay_veh_hrs": round(bg_delay_h, 4),
+        "itpl_travel_incl_ins_veh_hrs": round(itpl_total_travel_h, 4),
+        "itpl_travel_excl_ins_veh_hrs": round(itpl_on_net_h, 4),
+        "itpl_insertion_delay_veh_hrs": round(itpl_ins_delay_h, 4),
+        "itpl_delayed_at_insertion_count": itpl_delayed_at_insertion_count,
+        "itpl_main_705882202_0_delayed_count": itpl_main_delayed_count,
+        "itpl_back_124141061_0_delayed_count": itpl_back_delayed_count,
         "itpl_pre_departure_wait_veh_hrs": round(itpl_wait_h, 4),
-        "itpl_travel_time_veh_hrs": round(itpl_travel_h, 4),
         "corridor_delay_veh_hrs": round(corridor_delay_h, 4),
         "longest_queue_m": round(max_queue_m, 2),
         "longest_queue_veh_est": longest_queue_veh_est,

@@ -1,5 +1,5 @@
-# CivicIntel Stage S5: Simulated Tech-Park Staggered Evening Departure Config
-version: "1.0"
+# CivicIntel Stage S5a.1: Simulated Tech-Park Staggered Evening Departure Config
+version: "1.1"
 label: "simulated"
 
 network:
@@ -21,12 +21,12 @@ evening_demand_assumptions:
   reference_itpl_pulse_hourly: 600
   demand_sweep_multipliers: [0.6, 0.7, 0.8, 0.9, 1.0]
   demand_sweep_seeds: [42, 43, 44, 45, 46]
-  # Updated from evening demand sweep before full S5a policy sweep:
+  demand_sweep_composition_note: "Demand sweep stability (m=0.8, 1,440 veh/h, corridor CI=13.1%) was measured at 960 background / 480 ITPL; S5a.1 holds fixed_background_veh_h=840 and varies ITPL pulse over 600/450/300."
   chosen_stable_total_cap_veh_h: 1440
   fixed_background_veh_h: 840
   itpl_gate_split:
-    ITPL_MAIN: 0.65   # 705882202#0
-    ITPL_BACK: 0.35   # 124141061#0
+    ITPL_MAIN: 0.65   # 705882202#0 (109.7 m, 2 lanes)
+    ITPL_BACK: 0.35   # 124141061#0 (380.0 m, 3 lanes)
   itpl_gateway_split:
     GW_WEST: 0.50     # 1089723789#1
     GW_EAST: 0.35     # 1196267096
@@ -36,35 +36,37 @@ s5a_experiment:
   pulse_sizes_veh_h: [600, 450, 300]
   seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
   max_individual_wait_minutes: 40.0
-  # Explicit flexibility naming: share vs wave design
+  employee_wait_cost_weights: [0.0, 0.1, 0.25, 0.5, 1.0]
+  worlds:
+    world_p_peaked_5m:
+      label: "World (P): Peaked Desired Times (5-min window [0, +5 min))"
+      desired_distribution: "uniform_0_to_300s"
+    world_s_spread_30m:
+      label: "World (S): Naturally Spread Desired Times (30-min peaked profile [0, +30 min), peak +10 min)"
+      desired_distribution: "triangular_0_1800_mode_600s"
+  # Explicit flexibility naming: share vs wave design; zero early release (release >= desired)
   policies:
-    simultaneous:
+    no_stagger:
       flexible_share: 0.0
-      wave_design: "1 wave (100% at +0 min over 5-min gate flush)"
-      wave_weights_min: {0: 1.0, 20: 0.0, 40: 0.0}
-      profile: "wave"
-    spread_30m_peaked:
-      flexible_share: 0.0
-      wave_design: "organic peaked spread over 30 min (+0 to +30 min, peak +10 min; zero employer hold wait)"
-      wave_weights_min: {0: 1.0, 20: 0.0, 40: 0.0}
-      profile: "spread_peaked_30m"
+      wave_design: "no-stagger baseline (release = desired_departure; 0 min added wait)"
+      wave_weights: {0: 1.0, 1: 0.0, 2: 0.0}
+      wave_starts_offset_s: [0, 1200, 2400]
+      wave_release_span_s: 0
     fixed_3wave_even:
       flexible_share: 1.0
-      wave_design: "3 equal waves at 0 / +20 / +40 min (33.3% / 33.3% / 33.3%)"
-      wave_weights_min: {0: 0.333333, 20: 0.333333, 40: 0.333334}
-      profile: "wave"
-    flex_30_2wave_shift:
-      flexible_share: 0.30
-      wave_design: "70% unshifted at +0 min; 30% flexible split evenly 15% at +20 min / 15% at +40 min"
-      wave_weights_min: {0: 0.70, 20: 0.15, 40: 0.15}
-      profile: "wave"
+      wave_design: "3 equal waves at 0 / +20 / +40 min (33.3% / 33.3% / 33.3%, 5-min wave flush, no early release)"
+      wave_weights: {0: 0.333333, 1: 0.333333, 2: 0.333334}
+      wave_starts_offset_s: [0, 1200, 2400]
+      wave_release_span_s: 300
     flex_60_2wave_shift:
       flexible_share: 0.60
-      wave_design: "40% unshifted at +0 min; 60% flexible split evenly 30% at +20 min / 30% at +40 min"
-      wave_weights_min: {0: 0.40, 20: 0.30, 40: 0.30}
-      profile: "wave"
-    flex_100_2wave_shift:
-      flexible_share: 1.00
-      wave_design: "0% at +0 min; 100% flexible split evenly 50% at +20 min / 50% at +40 min"
-      wave_weights_min: {0: 0.0, 20: 0.50, 40: 0.50}
-      profile: "wave"
+      wave_design: "40% unshifted Wave 0 (+0 min); 60% flexible split 30% Wave 1 (+20 min) / 30% Wave 2 (+40 min), no early release"
+      wave_weights: {0: 0.40, 1: 0.30, 2: 0.30}
+      wave_starts_offset_s: [0, 1200, 2400]
+      wave_release_span_s: 300
+    smoothed_3wave_even:
+      flexible_share: 1.0
+      wave_design: "smoothed 3 equal waves at 0 / +15 / +30 min, each released evenly over 10 min (33.3% / 33.3% / 33.3%, <= 40 min cap, no early release)"
+      wave_weights: {0: 0.333333, 1: 0.333333, 2: 0.333334}
+      wave_starts_offset_s: [0, 900, 1800]
+      wave_release_span_s: 600
