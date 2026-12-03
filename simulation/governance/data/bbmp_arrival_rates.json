@@ -1,0 +1,5748 @@
+{
+  "source_csv": "validation/data/raw/bbmp_sahaaya_2024.csv",
+  "calendar_days_2024": 366,
+  "estimable_vs_non_estimable": {
+    "estimable": [
+      "Daily grievance arrival counts by ward and BBMP category/subcategory across 2024",
+      "Daily overdispersion and cross-category burst correlation via empirical day resampling",
+      "Time-of-day grievance submission distribution (Grievance Date hour-of-day)"
+    ],
+    "not_estimable_marked_as_assumptions": [
+      "Resolution/closure timestamps and crew service times (no closed_at/resolved_at columns in BBMP)",
+      "Exact intra-ward GPS coordinates and crew travel times (only Ward Name recorded)",
+      "Field crew counts and work-shift schedules",
+      "Hidden false-closure rate and citizen dispute/reopen probability"
+    ]
+  },
+  "citywide_mapping_summary": {
+    "total_records": 207016,
+    "mapped_records": 164359,
+    "mapped_share_pct": 79.39,
+    "unmapped_records": 42657,
+    "unmapped_share_pct": 20.61,
+    "mapped_by_civicintel_category": {
+      "cat-garbage": 57334,
+      "cat-streetlight": 75162,
+      "cat-drainage": 9624,
+      "cat-footpath": 5455,
+      "cat-pothole": 15167,
+      "cat-excavation": 1617
+    },
+    "top_unmapped_bbmp_categories": {
+      "Health Dept": 15324,
+      "Forest": 11724,
+      "veterinary": 4772,
+      "Others": 2798,
+      "Town Planning": 1814,
+      "Parks and Play grounds": 1131,
+      "Revenue Department": 1041,
+      "Advertisement": 854,
+      "Water Crisis": 706,
+      "Sanitation": 595,
+      "Lakes": 587,
+      "E khata / Khata services": 441,
+      "Markets": 209,
+      "Information Technology": 110,
+      "Indira Canteen": 106
+    },
+    "citywide_snapshot_status_counts": {
+      "Closed": 190502,
+      "ReOpen": 843,
+      "Non Relevant": 9148,
+      "Registered": 6023,
+      "Long Term Solution": 147,
+      "In Progress": 353
+    }
+  },
+  "corridor_5_wards_summary": {
+    "target_wards": [
+      "Hoodi",
+      "Hagadooru",
+      "Garudacharpalya",
+      "Kadugodi",
+      "Doddanekkundi"
+    ],
+    "total_records": 10071,
+    "mapped_records": 8116,
+    "mapped_share_pct": 80.59,
+    "unmapped_records": 1955,
+    "unmapped_share_pct": 19.41,
+    "combined_daily_mean": 22.1749,
+    "combined_daily_variance": 126.6104,
+    "combined_dispersion_var_over_mean": 5.7096,
+    "category_overdispersion": {
+      "cat-pothole": {
+        "annual_count": 1265,
+        "daily_mean": 3.4563,
+        "daily_variance": 17.8214,
+        "dispersion_var_over_mean": 5.1562,
+        "daily_max": 59,
+        "zero_days": 36
+      },
+      "cat-garbage": {
+        "annual_count": 3259,
+        "daily_mean": 8.9044,
+        "daily_variance": 61.8621,
+        "dispersion_var_over_mean": 6.9474,
+        "daily_max": 51,
+        "zero_days": 9
+      },
+      "cat-drainage": {
+        "annual_count": 705,
+        "daily_mean": 1.9262,
+        "daily_variance": 6.3863,
+        "dispersion_var_over_mean": 3.3155,
+        "daily_max": 23,
+        "zero_days": 98
+      },
+      "cat-streetlight": {
+        "annual_count": 2346,
+        "daily_mean": 6.4098,
+        "daily_variance": 11.3494,
+        "dispersion_var_over_mean": 1.7706,
+        "daily_max": 21,
+        "zero_days": 6
+      },
+      "cat-footpath": {
+        "annual_count": 451,
+        "daily_mean": 1.2322,
+        "daily_variance": 4.7432,
+        "dispersion_var_over_mean": 3.8492,
+        "daily_max": 19,
+        "zero_days": 164
+      },
+      "cat-excavation": {
+        "annual_count": 90,
+        "daily_mean": 0.2459,
+        "daily_variance": 0.3174,
+        "dispersion_var_over_mean": 1.291,
+        "daily_max": 3,
+        "zero_days": 297
+      }
+    }
+  },
+  "hourly_arrival_weights": [
+    0.0,
+    0.055816,
+    0.051626,
+    0.049778,
+    0.04793,
+    0.056062,
+    0.08514,
+    0.112987,
+    0.126171,
+    0.125308,
+    0.112987,
+    0.097339,
+    0.078857,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "empirical_days": [
+    {
+      "date": "2024-01-01",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 25,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-01-02",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 24,
+        "Kadugodi|cat-streetlight": 4,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-03",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-05",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 22,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-06",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-01-07",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 25,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-08",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 24,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-09",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hagadooru|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 9,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-10",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 22,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-11",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 26,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-01-12",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 24,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-13",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 24,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-01-14",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 26,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-15",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 23,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 3,
+        "Hoodi|cat-excavation": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-01-16",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 5,
+        "Doddanekkundi|cat-garbage": 25,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 4
+      }
+    },
+    {
+      "date": "2024-01-17",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 26,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-18",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 24,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-19",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 23,
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 6,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-20",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 23,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-01-21",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-footpath": 2
+      }
+    },
+    {
+      "date": "2024-01-22",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-01-23",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 24,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-24",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 25,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-excavation": 3,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-25",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hoodi|cat-streetlight": 6,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-26",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 22,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-27",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-01-28",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-footpath": 3,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-01-29",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 24,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-01-30",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 25,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-garbage": 4,
+        "Kadugodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-01-31",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 25,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 7,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-02-01",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 27,
+        "Hagadooru|cat-streetlight": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-02-02",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 25,
+        "Hoodi|cat-garbage": 6,
+        "Hoodi|cat-streetlight": 5,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-02-03",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 24,
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 5,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-02-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 43,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-excavation": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-05",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 50,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-02-06",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-07",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-excavation": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-excavation": 2
+      }
+    },
+    {
+      "date": "2024-02-08",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-footpath": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 6,
+        "Kadugodi|cat-pothole": 3,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-09",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-02-10",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-11",
+      "ward_category_counts": {
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-pothole": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-12",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-pothole": 4,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-13",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 5,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-02-14",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-pothole": 3
+      }
+    },
+    {
+      "date": "2024-02-15",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-16",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 6,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 3,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-02-17",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-02-18",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-02-19",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-02-20",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 3,
+        "Hagadooru|cat-garbage": 4,
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Garudacharpalya|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-02-21",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-02-22",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 4,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-23",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-24",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-pothole": 7,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-drainage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-excavation": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-25",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-excavation": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-excavation": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-26",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-excavation": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-02-27",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 3,
+        "Garudacharpalya|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-excavation": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-28",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 3,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 13,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-02-29",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 4,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-excavation": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-03-01",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-02",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-03-03",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 3,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-04",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 3,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-03-05",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-excavation": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-03-06",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 4,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-03-07",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Garudacharpalya|cat-footpath": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-08",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-excavation": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-09",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-10",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-11",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-excavation": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-12",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 3,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-footpath": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-03-13",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Garudacharpalya|cat-footpath": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Doddanekkundi|cat-footpath": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-14",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-15",
+      "ward_category_counts": {
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 6,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-16",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-03-17",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-03-18",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 7,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-03-19",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-footpath": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-03-20",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 7,
+        "Doddanekkundi|cat-footpath": 3,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 8,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-03-21",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-22",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 2,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-23",
+      "ward_category_counts": {
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-drainage": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-garbage": 5,
+        "Doddanekkundi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-24",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-excavation": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-25",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 3
+      }
+    },
+    {
+      "date": "2024-03-26",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-03-27",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-03-28",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-drainage": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-03-29",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-03-30",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 4,
+        "Hoodi|cat-streetlight": 5,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-03-31",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-04-01",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-04-02",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-04-03",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-footpath": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-excavation": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-04-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-05",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-04-06",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-07",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-excavation": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-08",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-09",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-10",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-11",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 3,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 6,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-04-12",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-04-13",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 3,
+        "Kadugodi|cat-pothole": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-04-14",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-15",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-04-16",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-17",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-04-18",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Garudacharpalya|cat-excavation": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-04-19",
+      "ward_category_counts": {
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-20",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-04-21",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-22",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-04-23",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-24",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-25",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-26",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-27",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-drainage": 2,
+        "Hoodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-04-28",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-drainage": 2,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-04-29",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-04-30",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-01",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 5,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-05-02",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 5,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-excavation": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 2,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-03",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-05-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-05",
+      "ward_category_counts": {
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 4,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Garudacharpalya|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-05-06",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-07",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-footpath": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 3,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-08",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 4,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-pothole": 6,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-05-09",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-05-10",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-05-11",
+      "ward_category_counts": {
+        "Hoodi|cat-footpath": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-05-12",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 4,
+        "Doddanekkundi|cat-pothole": 3,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2
+      }
+    },
+    {
+      "date": "2024-05-13",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-14",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 25,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 3,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-excavation": 3,
+        "Kadugodi|cat-drainage": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-05-15",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 10,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 7,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Garudacharpalya|cat-footpath": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-16",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-footpath": 4,
+        "Garudacharpalya|cat-garbage": 5,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-17",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-drainage": 3,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 2,
+        "Garudacharpalya|cat-pothole": 7,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Garudacharpalya|cat-footpath": 4,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 4,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-18",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 4,
+        "Kadugodi|cat-garbage": 2,
+        "Garudacharpalya|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-05-19",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-footpath": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-20",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 4,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 4,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 4,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-05-21",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-22",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-pothole": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-23",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 3,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-pothole": 2,
+        "Garudacharpalya|cat-pothole": 2,
+        "Hoodi|cat-garbage": 4,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-05-24",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-25",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 10,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-26",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-05-27",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-05-28",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-excavation": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-05-29",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 6,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-05-30",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 5,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-05-31",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-footpath": 2,
+        "Doddanekkundi|cat-pothole": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 7,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-06-01",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 6,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-06-02",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 9,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-06-03",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 4,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-06-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 5,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-06-05",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 7,
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-drainage": 3,
+        "Doddanekkundi|cat-garbage": 7,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-06-06",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 8,
+        "Hoodi|cat-pothole": 3,
+        "Hagadooru|cat-pothole": 10,
+        "Kadugodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 3,
+        "Hagadooru|cat-footpath": 2,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 4
+      }
+    },
+    {
+      "date": "2024-06-07",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 6,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Hoodi|cat-excavation": 2,
+        "Hoodi|cat-drainage": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-08",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 2,
+        "Hoodi|cat-garbage": 6,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-06-09",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 6,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-06-10",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-drainage": 4,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-footpath": 3,
+        "Kadugodi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-excavation": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-06-11",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 5,
+        "Kadugodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 4,
+        "Doddanekkundi|cat-pothole": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Garudacharpalya|cat-drainage": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hagadooru|cat-excavation": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-06-12",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 4,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-06-13",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 3,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 14,
+        "Kadugodi|cat-pothole": 2,
+        "Hoodi|cat-pothole": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-14",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 5,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-drainage": 2,
+        "Hagadooru|cat-excavation": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-06-15",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-footpath": 3,
+        "Kadugodi|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-06-16",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-pothole": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 4
+      }
+    },
+    {
+      "date": "2024-06-17",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-18",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hagadooru|cat-pothole": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-footpath": 12,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-19",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Garudacharpalya|cat-footpath": 11,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Hagadooru|cat-footpath": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-06-20",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 4,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 5,
+        "Garudacharpalya|cat-footpath": 9,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-06-21",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-pothole": 55,
+        "Garudacharpalya|cat-footpath": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-pothole": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-22",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-pothole": 10,
+        "Hoodi|cat-pothole": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-23",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 3,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-24",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-streetlight": 10,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 3,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Garudacharpalya|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-06-25",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-footpath": 5,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 4,
+        "Hagadooru|cat-footpath": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-pothole": 4,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-06-26",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 3,
+        "Garudacharpalya|cat-footpath": 2,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-06-27",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Kadugodi|cat-pothole": 3,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Garudacharpalya|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-06-28",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 4,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-06-29",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-streetlight": 4,
+        "Hagadooru|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-06-30",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-01",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-02",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-garbage": 5,
+        "Hagadooru|cat-drainage": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-03",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-07-04",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 6,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-07-05",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-pothole": 3,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-07-06",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-drainage": 5,
+        "Kadugodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 3,
+        "Hoodi|cat-pothole": 3,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-07",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-drainage": 9,
+        "Hagadooru|cat-garbage": 5,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-07-08",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 3,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-garbage": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 5,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-09",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 5,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 6,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-drainage": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 12,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-excavation": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-07-10",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 8,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 4,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-07-11",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-07-12",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hoodi|cat-garbage": 4,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-13",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-pothole": 5,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 3,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-footpath": 3,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-14",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-excavation": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-15",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 5,
+        "Kadugodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 6,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 3,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-07-16",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 5,
+        "Hoodi|cat-streetlight": 6,
+        "Garudacharpalya|cat-streetlight": 5,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-17",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 5,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-07-18",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-drainage": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-07-19",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 10,
+        "Hagadooru|cat-garbage": 4,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-07-20",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 10,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 6,
+        "Doddanekkundi|cat-footpath": 3,
+        "Kadugodi|cat-drainage": 2,
+        "Garudacharpalya|cat-garbage": 4,
+        "Hagadooru|cat-drainage": 2,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-07-21",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Garudacharpalya|cat-pothole": 3,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-22",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 7,
+        "Hoodi|cat-garbage": 8,
+        "Garudacharpalya|cat-garbage": 4,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 4,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-23",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 4,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-07-24",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 5,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-07-25",
+      "ward_category_counts": {
+        "Hoodi|cat-drainage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-26",
+      "ward_category_counts": {
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Kadugodi|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-07-27",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 4,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 5,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Garudacharpalya|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-07-28",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-07-29",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Kadugodi|cat-excavation": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-07-30",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-07-31",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-pothole": 6,
+        "Kadugodi|cat-garbage": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-08-01",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 6,
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-02",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-08-03",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-04",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-08-05",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-drainage": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Hoodi|cat-garbage": 4
+      }
+    },
+    {
+      "date": "2024-08-06",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 4,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-drainage": 2,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-07",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-08-08",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-08-09",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 5,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-08-10",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-11",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 5,
+        "Garudacharpalya|cat-streetlight": 3,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 5
+      }
+    },
+    {
+      "date": "2024-08-12",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 14,
+        "Hoodi|cat-pothole": 4,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 5,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-drainage": 2,
+        "Garudacharpalya|cat-drainage": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-08-13",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 3,
+        "Kadugodi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 4,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-14",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 4,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-08-15",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-excavation": 1,
+        "Doddanekkundi|cat-pothole": 3,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-footpath": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 5,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-16",
+      "ward_category_counts": {
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-08-17",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-08-18",
+      "ward_category_counts": {
+        "Kadugodi|cat-drainage": 15,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 6,
+        "Kadugodi|cat-pothole": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 2,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-19",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 6,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 4,
+        "Kadugodi|cat-drainage": 3,
+        "Doddanekkundi|cat-drainage": 3,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-20",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 6,
+        "Doddanekkundi|cat-garbage": 6,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-08-21",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 8,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 4,
+        "Hagadooru|cat-garbage": 4,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 4,
+        "Hoodi|cat-garbage": 5,
+        "Doddanekkundi|cat-garbage": 4,
+        "Garudacharpalya|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-08-22",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 7,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-08-23",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-footpath": 9,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-08-24",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-08-25",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-08-26",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-excavation": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-08-27",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-08-28",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-excavation": 1,
+        "Garudacharpalya|cat-pothole": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Kadugodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 4,
+        "Hoodi|cat-garbage": 4,
+        "Garudacharpalya|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-08-29",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 8,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-08-30",
+      "ward_category_counts": {}
+    },
+    {
+      "date": "2024-08-31",
+      "ward_category_counts": {}
+    },
+    {
+      "date": "2024-09-01",
+      "ward_category_counts": {}
+    },
+    {
+      "date": "2024-09-02",
+      "ward_category_counts": {}
+    },
+    {
+      "date": "2024-09-03",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 3
+      }
+    },
+    {
+      "date": "2024-09-04",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 4,
+        "Hoodi|cat-pothole": 3,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-05",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-06",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 2,
+        "Kadugodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-09-07",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 2
+      }
+    },
+    {
+      "date": "2024-09-08",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-drainage": 2,
+        "Garudacharpalya|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-09-09",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-09-10",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-pothole": 4,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-09-11",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 8,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 2,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-12",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-13",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 5,
+        "Hagadooru|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-09-14",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 4,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 3,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-footpath": 2,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-09-15",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-09-16",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 3,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 5,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-17",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-18",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 5,
+        "Hagadooru|cat-pothole": 3,
+        "Hagadooru|cat-footpath": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-19",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-09-20",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-streetlight": 7,
+        "Hagadooru|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-excavation": 1,
+        "Kadugodi|cat-pothole": 3,
+        "Hoodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-09-21",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 4,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 4,
+        "Kadugodi|cat-pothole": 3,
+        "Kadugodi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-09-22",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 3,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 7
+      }
+    },
+    {
+      "date": "2024-09-23",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 7,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-09-24",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-09-25",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-26",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 6,
+        "Kadugodi|cat-footpath": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-09-27",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-excavation": 2,
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-09-28",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-footpath": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-09-29",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-drainage": 9,
+        "Hagadooru|cat-drainage": 6,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 3,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 2,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-09-30",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-drainage": 2,
+        "Hoodi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 7,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-excavation": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 2
+      }
+    },
+    {
+      "date": "2024-10-01",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 4,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-10-02",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-03",
+      "ward_category_counts": {
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-10-04",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-10-05",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-10-06",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 4,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-07",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 6,
+        "Hagadooru|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Kadugodi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 5,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-10-08",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 7,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-excavation": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-09",
+      "ward_category_counts": {
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-footpath": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-10",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-10-11",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-10-12",
+      "ward_category_counts": {
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-13",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-14",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 4,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-footpath": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 3,
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-15",
+      "ward_category_counts": {
+        "Hoodi|cat-drainage": 6,
+        "Hoodi|cat-streetlight": 7,
+        "Garudacharpalya|cat-pothole": 2,
+        "Garudacharpalya|cat-streetlight": 4,
+        "Kadugodi|cat-pothole": 5,
+        "Garudacharpalya|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-10-16",
+      "ward_category_counts": {
+        "Kadugodi|cat-drainage": 3,
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-drainage": 3,
+        "Hoodi|cat-garbage": 4,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 3,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 2,
+        "Doddanekkundi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-10-17",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hoodi|cat-garbage": 4,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 2,
+        "Hoodi|cat-footpath": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Doddanekkundi|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-18",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 6,
+        "Hoodi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 7,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-pothole": 5,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-excavation": 2,
+        "Hoodi|cat-pothole": 3,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-19",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-garbage": 5,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 3,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-10-20",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-pothole": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 5,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-10-21",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 5,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-10-22",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-pothole": 3,
+        "Kadugodi|cat-drainage": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-drainage": 4,
+        "Hoodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 9,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-pothole": 4,
+        "Kadugodi|cat-footpath": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 4,
+        "Garudacharpalya|cat-excavation": 1,
+        "Kadugodi|cat-garbage": 4,
+        "Hagadooru|cat-pothole": 5,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-10-23",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 4,
+        "Kadugodi|cat-drainage": 15,
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-garbage": 8,
+        "Hagadooru|cat-drainage": 5,
+        "Hagadooru|cat-footpath": 2,
+        "Doddanekkundi|cat-garbage": 5,
+        "Doddanekkundi|cat-footpath": 3,
+        "Kadugodi|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hoodi|cat-drainage": 3,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 2
+      }
+    },
+    {
+      "date": "2024-10-24",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 7,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 7,
+        "Kadugodi|cat-garbage": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-10-25",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 2,
+        "Hoodi|cat-streetlight": 9,
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-garbage": 6,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 5,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 5,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-footpath": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-10-26",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 3,
+        "Kadugodi|cat-footpath": 7,
+        "Garudacharpalya|cat-garbage": 4,
+        "Hoodi|cat-garbage": 11,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 6,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 9,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Garudacharpalya|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-10-27",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 8,
+        "Hagadooru|cat-drainage": 3,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 6
+      }
+    },
+    {
+      "date": "2024-10-28",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 5,
+        "Hoodi|cat-streetlight": 7,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-10-29",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 5,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 6,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-excavation": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-10-30",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 6,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 15,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-drainage": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 3
+      }
+    },
+    {
+      "date": "2024-10-31",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-11-01",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-02",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 7,
+        "Hoodi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 1,
+        "Hoodi|cat-footpath": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-11-03",
+      "ward_category_counts": {
+        "Hagadooru|cat-drainage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 5,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-11-05",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 5,
+        "Hagadooru|cat-drainage": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-streetlight": 5,
+        "Kadugodi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 6,
+        "Garudacharpalya|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-drainage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-06",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-11-07",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 8,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 6,
+        "Hoodi|cat-drainage": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-11-08",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-garbage": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 4,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-09",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Hoodi|cat-excavation": 1,
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-garbage": 3,
+        "Doddanekkundi|cat-garbage": 2,
+        "Garudacharpalya|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-11-10",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-excavation": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 5,
+        "Hoodi|cat-footpath": 2,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-11-11",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hoodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hagadooru|cat-garbage": 4,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-pothole": 2,
+        "Hoodi|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-drainage": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-12",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Garudacharpalya|cat-pothole": 3,
+        "Hagadooru|cat-garbage": 6,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-11-13",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-14",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-garbage": 6,
+        "Doddanekkundi|cat-drainage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-11-15",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 7,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-16",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 4,
+        "Hagadooru|cat-footpath": 18,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-garbage": 5,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 6,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-drainage": 2,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-17",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-excavation": 1,
+        "Hagadooru|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-11-18",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 6,
+        "Hoodi|cat-garbage": 6,
+        "Hagadooru|cat-garbage": 6,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-19",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-20",
+      "ward_category_counts": {
+        "Hagadooru|cat-footpath": 5,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-drainage": 3,
+        "Hagadooru|cat-excavation": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 5,
+        "Hoodi|cat-drainage": 2,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-21",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-11-22",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-11-23",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 4,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-11-24",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 8,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-25",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 4,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Garudacharpalya|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-26",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 8,
+        "Hagadooru|cat-garbage": 4,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hoodi|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-11-27",
+      "ward_category_counts": {
+        "Hagadooru|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 6,
+        "Hoodi|cat-footpath": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-11-28",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Kadugodi|cat-pothole": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-11-29",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-garbage": 4,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-11-30",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 3,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-12-01",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 3,
+        "Hoodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 4,
+        "Hoodi|cat-streetlight": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-12-02",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 3,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-03",
+      "ward_category_counts": {
+        "Hagadooru|cat-pothole": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Garudacharpalya|cat-drainage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-04",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 3,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 5,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-excavation": 1
+      }
+    },
+    {
+      "date": "2024-12-05",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 4,
+        "Hagadooru|cat-streetlight": 5,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 5,
+        "Garudacharpalya|cat-drainage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-excavation": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-06",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 3,
+        "Hagadooru|cat-garbage": 4,
+        "Hoodi|cat-drainage": 1,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-excavation": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-12-07",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Garudacharpalya|cat-streetlight": 3,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-pothole": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-footpath": 2,
+        "Hagadooru|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-12-08",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-12-09",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-footpath": 2,
+        "Hoodi|cat-garbage": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 5,
+        "Garudacharpalya|cat-streetlight": 3,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-12-10",
+      "ward_category_counts": {
+        "Kadugodi|cat-footpath": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-footpath": 1,
+        "Hoodi|cat-excavation": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hagadooru|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 4,
+        "Doddanekkundi|cat-garbage": 9,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-12-11",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Kadugodi|cat-excavation": 1,
+        "Hagadooru|cat-pothole": 2
+      }
+    },
+    {
+      "date": "2024-12-12",
+      "ward_category_counts": {
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Hoodi|cat-streetlight": 6,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-13",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Doddanekkundi|cat-excavation": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-pothole": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Kadugodi|cat-footpath": 1,
+        "Kadugodi|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-12-14",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-drainage": 3,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-garbage": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 2
+      }
+    },
+    {
+      "date": "2024-12-15",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 2,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Kadugodi|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 3,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-drainage": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Kadugodi|cat-pothole": 1,
+        "Doddanekkundi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-16",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 6,
+        "Hagadooru|cat-garbage": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-drainage": 3,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 2,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-17",
+      "ward_category_counts": {
+        "Hoodi|cat-pothole": 4,
+        "Doddanekkundi|cat-streetlight": 5,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 4,
+        "Doddanekkundi|cat-garbage": 5,
+        "Kadugodi|cat-pothole": 3,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-18",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Garudacharpalya|cat-garbage": 2,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-19",
+      "ward_category_counts": {
+        "Hoodi|cat-streetlight": 5,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Hagadooru|cat-drainage": 1,
+        "Hoodi|cat-garbage": 3,
+        "Doddanekkundi|cat-footpath": 2,
+        "Hagadooru|cat-footpath": 1
+      }
+    },
+    {
+      "date": "2024-12-20",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 4,
+        "Hoodi|cat-streetlight": 8,
+        "Doddanekkundi|cat-footpath": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-drainage": 2,
+        "Hagadooru|cat-garbage": 2,
+        "Doddanekkundi|cat-drainage": 3,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-12-21",
+      "ward_category_counts": {
+        "Hagadooru|cat-garbage": 5,
+        "Kadugodi|cat-drainage": 1,
+        "Hagadooru|cat-streetlight": 4,
+        "Hoodi|cat-streetlight": 7,
+        "Doddanekkundi|cat-pothole": 1,
+        "Doddanekkundi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-drainage": 1,
+        "Hoodi|cat-pothole": 2,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-22",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-garbage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hagadooru|cat-pothole": 1,
+        "Kadugodi|cat-streetlight": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Hagadooru|cat-garbage": 2,
+        "Kadugodi|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 2,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-23",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 5,
+        "Hagadooru|cat-pothole": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 4,
+        "Garudacharpalya|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 4,
+        "Garudacharpalya|cat-garbage": 3,
+        "Garudacharpalya|cat-pothole": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    },
+    {
+      "date": "2024-12-24",
+      "ward_category_counts": {
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Doddanekkundi|cat-garbage": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-streetlight": 1,
+        "Hagadooru|cat-garbage": 3,
+        "Doddanekkundi|cat-pothole": 1,
+        "Hoodi|cat-drainage": 1
+      }
+    },
+    {
+      "date": "2024-12-25",
+      "ward_category_counts": {
+        "Kadugodi|cat-garbage": 1,
+        "Hoodi|cat-pothole": 1,
+        "Hagadooru|cat-streetlight": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 4,
+        "Hoodi|cat-drainage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-12-26",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-garbage": 4,
+        "Hoodi|cat-streetlight": 4,
+        "Kadugodi|cat-streetlight": 4,
+        "Kadugodi|cat-garbage": 3,
+        "Kadugodi|cat-footpath": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-footpath": 1,
+        "Hoodi|cat-garbage": 3,
+        "Garudacharpalya|cat-footpath": 1,
+        "Garudacharpalya|cat-pothole": 1,
+        "Hagadooru|cat-pothole": 1
+      }
+    },
+    {
+      "date": "2024-12-27",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hagadooru|cat-streetlight": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 2,
+        "Garudacharpalya|cat-drainage": 3,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 2
+      }
+    },
+    {
+      "date": "2024-12-28",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 6,
+        "Hoodi|cat-garbage": 2,
+        "Hoodi|cat-streetlight": 3,
+        "Kadugodi|cat-footpath": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Hagadooru|cat-garbage": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Doddanekkundi|cat-pothole": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Hoodi|cat-drainage": 1,
+        "Doddanekkundi|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-12-29",
+      "ward_category_counts": {
+        "Doddanekkundi|cat-footpath": 3,
+        "Hoodi|cat-streetlight": 3,
+        "Doddanekkundi|cat-garbage": 1,
+        "Doddanekkundi|cat-pothole": 2,
+        "Hoodi|cat-garbage": 1,
+        "Kadugodi|cat-drainage": 1,
+        "Garudacharpalya|cat-garbage": 1,
+        "Kadugodi|cat-garbage": 1,
+        "Hagadooru|cat-streetlight": 1
+      }
+    },
+    {
+      "date": "2024-12-30",
+      "ward_category_counts": {
+        "Kadugodi|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 3,
+        "Hoodi|cat-pothole": 4,
+        "Hagadooru|cat-streetlight": 2,
+        "Hagadooru|cat-pothole": 2,
+        "Doddanekkundi|cat-streetlight": 2,
+        "Hoodi|cat-garbage": 1,
+        "Garudacharpalya|cat-streetlight": 1,
+        "Doddanekkundi|cat-garbage": 1,
+        "Garudacharpalya|cat-footpath": 1,
+        "Doddanekkundi|cat-footpath": 1,
+        "Doddanekkundi|cat-drainage": 2,
+        "Garudacharpalya|cat-drainage": 2
+      }
+    },
+    {
+      "date": "2024-12-31",
+      "ward_category_counts": {
+        "Hagadooru|cat-streetlight": 1,
+        "Hoodi|cat-streetlight": 6,
+        "Doddanekkundi|cat-drainage": 1,
+        "Doddanekkundi|cat-streetlight": 1,
+        "Hoodi|cat-footpath": 1,
+        "Kadugodi|cat-garbage": 2,
+        "Hagadooru|cat-garbage": 1,
+        "Hoodi|cat-garbage": 1
+      }
+    }
+  ]
+}

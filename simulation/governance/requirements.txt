@@ -1,0 +1,10 @@
+# CivicIntel Stage S4 Governance Simulation Requirements (Additive)
+# Pinned from pip freeze on Windows x86_64 (Python 3.15.0)
+simpy==4.1.2
+ortools==10.0.0rc1
+scipy==1.18.1
+numpy==2.5.4
+pandas==3.1.2
+protobuf==7.36.2
+python-dateutil==4.0.0
+PyYAML==6.0.4
