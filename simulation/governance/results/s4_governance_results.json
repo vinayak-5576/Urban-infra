@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "timestamp": "2026-12-03T12:22:14+0530",
-    "git_commit": "41352535731de36c35e6f974eee857d91d6b8f1c",
+    "timestamp": "2026-12-03T12:59:31+0530",
+    "git_commit": "fc19edc7f2678210ce9909f294cd0c999f02762b",
     "git_dirty": false,
     "simpy_version": "4.1.2",
-    "ortools_version": "10.0.0",
+    "ortools_version": "10.0.0rc1",
     "n_seeds": 20,
     "seeds": [
       101,
@@ -28,9 +28,9 @@
       119,
       120
     ],
-    "n_total_runs": 1400,
-    "max_workers": 8,
-    "total_wall_clock_seconds": 916.91
+    "n_total_runs": 1640,
+    "max_workers": 12,
+    "total_wall_clock_seconds": 1123.74
   },
   "bbmp_arrival_summary": {
     "citywide_mapping_summary": {
@@ -2395,57 +2395,57 @@
               ]
             },
             "sla_breach_rate_pct": {
-              "mean": 67.09,
+              "mean": 67.1,
               "std": 11.14,
               "moe": 5.21,
               "ci_95": [
-                61.88,
-                72.31
+                61.89,
+                72.32
               ]
             },
             "true_resolution_rate_pct": {
-              "mean": 89.36,
-              "std": 5.92,
+              "mean": 89.37,
+              "std": 5.93,
               "moe": 2.77,
               "ci_95": [
                 86.59,
-                92.13
+                92.14
               ]
             },
             "mean_time_to_true_resolution_h": {
-              "mean": 123.48,
-              "std": 53.92,
-              "moe": 25.23,
+              "mean": 123.49,
+              "std": 53.93,
+              "moe": 25.24,
               "ci_95": [
-                98.24,
-                148.71
+                98.25,
+                148.73
               ]
             },
             "median_time_to_true_resolution_h": {
-              "mean": 42.45,
-              "std": 10.57,
-              "moe": 4.95,
+              "mean": 42.39,
+              "std": 10.55,
+              "moe": 4.94,
               "ci_95": [
-                37.51,
-                47.4
+                37.45,
+                47.32
               ]
             },
             "p90_time_to_true_resolution_h": {
-              "mean": 383.68,
-              "std": 229.84,
-              "moe": 107.57,
+              "mean": 383.74,
+              "std": 229.87,
+              "moe": 107.58,
               "ci_95": [
-                276.11,
-                491.24
+                276.15,
+                491.32
               ]
             },
             "max_active_or_resolved_age_h": {
-              "mean": 1193.17,
-              "std": 544.35,
-              "moe": 254.76,
+              "mean": 1193.13,
+              "std": 544.37,
+              "moe": 254.77,
               "ci_95": [
-                938.41,
-                1447.93
+                938.36,
+                1447.9
               ]
             },
             "max_issue_age_h": {
@@ -2458,48 +2458,48 @@
               ]
             },
             "priority_weighted_delay_secondary": {
-              "mean": 111985.75,
-              "std": 47669.23,
-              "moe": 22309.63,
+              "mean": 111966.49,
+              "std": 47678.16,
+              "moe": 22313.81,
               "ci_95": [
-                89676.12,
-                134295.37
+                89652.68,
+                134280.29
               ]
             },
             "mean_open_backlog": {
-              "mean": 117.04,
+              "mean": 117.05,
               "std": 61.11,
               "moe": 28.6,
               "ci_95": [
-                88.44,
-                145.64
+                88.45,
+                145.65
               ]
             },
             "false_closures_caught_pct": {
-              "mean": 47.58,
-              "std": 4.59,
-              "moe": 2.15,
+              "mean": 47.64,
+              "std": 4.56,
+              "moe": 2.14,
               "ci_95": [
-                45.43,
-                49.73
+                45.51,
+                49.78
               ]
             },
             "uncaught_false_closures": {
-              "mean": 67.65,
-              "std": 8.87,
-              "moe": 4.15,
+              "mean": 67.6,
+              "std": 8.88,
+              "moe": 4.16,
               "ci_95": [
-                63.5,
-                71.8
+                63.44,
+                71.76
               ]
             },
             "reopens_per_1000_issues": {
-              "mean": 46.76,
-              "std": 5.16,
+              "mean": 46.84,
+              "std": 5.18,
               "moe": 2.42,
               "ci_95": [
-                44.34,
-                49.18
+                44.42,
+                49.27
               ]
             },
             "corridor_edge_cohort_share_pct": {
@@ -2513,6 +2513,318 @@
             }
           }
         }
+      }
+    }
+  },
+  "k5_all_policies_vs_fifo": {
+    "nearest_first": {
+      "sla_breach_rate_pct": {
+        "mean": -14.24,
+        "std": 11.49,
+        "moe": 5.38,
+        "ci_95": [
+          -19.62,
+          -8.86
+        ],
+        "ci_excludes_zero": true
+      },
+      "mean_time_to_true_resolution_h": {
+        "mean": -11.89,
+        "std": 11.24,
+        "moe": 5.26,
+        "ci_95": [
+          -17.16,
+          -6.63
+        ],
+        "ci_excludes_zero": true
+      },
+      "median_time_to_true_resolution_h": {
+        "mean": -17.18,
+        "std": 15.62,
+        "moe": 7.31,
+        "ci_95": [
+          -24.49,
+          -9.87
+        ],
+        "ci_excludes_zero": true
+      },
+      "p90_time_to_true_resolution_h": {
+        "mean": -11.22,
+        "std": 12.77,
+        "moe": 5.97,
+        "ci_95": [
+          -17.2,
+          -5.25
+        ],
+        "ci_excludes_zero": true
+      },
+      "max_active_or_resolved_age_h": {
+        "mean": -2.81,
+        "std": 49.65,
+        "moe": 23.24,
+        "ci_95": [
+          -26.05,
+          20.42
+        ],
+        "ci_excludes_zero": false
+      },
+      "priority_weighted_delay_secondary": {
+        "mean": -5583.2,
+        "std": 5744.39,
+        "moe": 2688.42,
+        "ci_95": [
+          -8271.63,
+          -2894.78
+        ],
+        "ci_excludes_zero": true
+      }
+    },
+    "civicintel_static": {
+      "sla_breach_rate_pct": {
+        "mean": -3.43,
+        "std": 4.83,
+        "moe": 2.26,
+        "ci_95": [
+          -5.69,
+          -1.17
+        ],
+        "ci_excludes_zero": true
+      },
+      "mean_time_to_true_resolution_h": {
+        "mean": 3.92,
+        "std": 8.32,
+        "moe": 3.89,
+        "ci_95": [
+          0.02,
+          7.81
+        ],
+        "ci_excludes_zero": true
+      },
+      "median_time_to_true_resolution_h": {
+        "mean": -7.26,
+        "std": 12.79,
+        "moe": 5.99,
+        "ci_95": [
+          -13.25,
+          -1.28
+        ],
+        "ci_excludes_zero": true
+      },
+      "p90_time_to_true_resolution_h": {
+        "mean": 40.57,
+        "std": 104.71,
+        "moe": 49.01,
+        "ci_95": [
+          -8.44,
+          89.58
+        ],
+        "ci_excludes_zero": false
+      },
+      "max_active_or_resolved_age_h": {
+        "mean": 70.66,
+        "std": 123.83,
+        "moe": 57.95,
+        "ci_95": [
+          12.71,
+          128.61
+        ],
+        "ci_excludes_zero": true
+      },
+      "priority_weighted_delay_secondary": {
+        "mean": 626.54,
+        "std": 2707.41,
+        "moe": 1267.09,
+        "ci_95": [
+          -640.56,
+          1893.63
+        ],
+        "ci_excludes_zero": false
+      }
+    },
+    "civicintel_traffic": {
+      "sla_breach_rate_pct": {
+        "mean": -4.25,
+        "std": 4.42,
+        "moe": 2.07,
+        "ci_95": [
+          -6.32,
+          -2.18
+        ],
+        "ci_excludes_zero": true
+      },
+      "mean_time_to_true_resolution_h": {
+        "mean": 2.74,
+        "std": 7.7,
+        "moe": 3.61,
+        "ci_95": [
+          -0.86,
+          6.35
+        ],
+        "ci_excludes_zero": false
+      },
+      "median_time_to_true_resolution_h": {
+        "mean": -7.69,
+        "std": 12.81,
+        "moe": 6.0,
+        "ci_95": [
+          -13.68,
+          -1.69
+        ],
+        "ci_excludes_zero": true
+      },
+      "p90_time_to_true_resolution_h": {
+        "mean": 37.9,
+        "std": 99.73,
+        "moe": 46.68,
+        "ci_95": [
+          -8.78,
+          84.57
+        ],
+        "ci_excludes_zero": false
+      },
+      "max_active_or_resolved_age_h": {
+        "mean": 95.34,
+        "std": 240.46,
+        "moe": 112.54,
+        "ci_95": [
+          -17.2,
+          207.88
+        ],
+        "ci_excludes_zero": false
+      },
+      "priority_weighted_delay_secondary": {
+        "mean": -335.15,
+        "std": 2512.37,
+        "moe": 1175.81,
+        "ci_95": [
+          -1510.96,
+          840.66
+        ],
+        "ci_excludes_zero": false
+      }
+    },
+    "greedy_priority_per_travel": {
+      "sla_breach_rate_pct": {
+        "mean": -12.59,
+        "std": 9.7,
+        "moe": 4.54,
+        "ci_95": [
+          -17.13,
+          -8.06
+        ],
+        "ci_excludes_zero": true
+      },
+      "mean_time_to_true_resolution_h": {
+        "mean": -10.8,
+        "std": 10.54,
+        "moe": 4.93,
+        "ci_95": [
+          -15.73,
+          -5.87
+        ],
+        "ci_excludes_zero": true
+      },
+      "median_time_to_true_resolution_h": {
+        "mean": -14.68,
+        "std": 13.14,
+        "moe": 6.15,
+        "ci_95": [
+          -20.82,
+          -8.53
+        ],
+        "ci_excludes_zero": true
+      },
+      "p90_time_to_true_resolution_h": {
+        "mean": -11.48,
+        "std": 12.44,
+        "moe": 5.82,
+        "ci_95": [
+          -17.3,
+          -5.65
+        ],
+        "ci_excludes_zero": true
+      },
+      "max_active_or_resolved_age_h": {
+        "mean": -10.57,
+        "std": 64.98,
+        "moe": 30.41,
+        "ci_95": [
+          -40.98,
+          19.84
+        ],
+        "ci_excludes_zero": false
+      },
+      "priority_weighted_delay_secondary": {
+        "mean": -5309.15,
+        "std": 5523.84,
+        "moe": 2585.21,
+        "ci_95": [
+          -7894.35,
+          -2723.94
+        ],
+        "ci_excludes_zero": true
+      }
+    },
+    "ortools_dispatch": {
+      "sla_breach_rate_pct": {
+        "mean": -9.2,
+        "std": 6.03,
+        "moe": 2.82,
+        "ci_95": [
+          -12.02,
+          -6.38
+        ],
+        "ci_excludes_zero": true
+      },
+      "mean_time_to_true_resolution_h": {
+        "mean": -6.25,
+        "std": 6.75,
+        "moe": 3.16,
+        "ci_95": [
+          -9.41,
+          -3.09
+        ],
+        "ci_excludes_zero": true
+      },
+      "median_time_to_true_resolution_h": {
+        "mean": -12.3,
+        "std": 12.44,
+        "moe": 5.82,
+        "ci_95": [
+          -18.12,
+          -6.48
+        ],
+        "ci_excludes_zero": true
+      },
+      "p90_time_to_true_resolution_h": {
+        "mean": -4.21,
+        "std": 17.3,
+        "moe": 8.1,
+        "ci_95": [
+          -12.31,
+          3.89
+        ],
+        "ci_excludes_zero": false
+      },
+      "max_active_or_resolved_age_h": {
+        "mean": 26.01,
+        "std": 98.54,
+        "moe": 46.12,
+        "ci_95": [
+          -20.1,
+          72.13
+        ],
+        "ci_excludes_zero": false
+      },
+      "priority_weighted_delay_secondary": {
+        "mean": -3674.75,
+        "std": 3833.44,
+        "moe": 1794.08,
+        "ci_95": [
+          -5468.84,
+          -1880.67
+        ],
+        "ci_excludes_zero": true
       }
     }
   },
@@ -2888,6 +3200,29 @@
         ],
         "ci_excludes_zero": true
       }
+    }
+  },
+  "ortools_solver_audit": {
+    "k_6": {
+      "total_solves": 37033,
+      "solved_to_global_bound": 37032,
+      "feasible_only": 1,
+      "time_limit_hits": 1,
+      "max_solve_wall_s": 0.2452
+    },
+    "k_5": {
+      "total_solves": 42484,
+      "solved_to_global_bound": 42484,
+      "feasible_only": 0,
+      "time_limit_hits": 0,
+      "max_solve_wall_s": 0.1555
+    },
+    "k_4": {
+      "total_solves": 43065,
+      "solved_to_global_bound": 43065,
+      "feasible_only": 0,
+      "time_limit_hits": 0,
+      "max_solve_wall_s": 0.1835
     }
   },
   "false_closure_dispute_sweep": {
@@ -8898,11 +9233,11 @@
               ]
             },
             "sla_breach_rate_pct": {
-              "mean": 28.62,
+              "mean": 28.63,
               "std": 13.67,
               "moe": 6.4,
               "ci_95": [
-                22.22,
+                22.23,
                 35.02
               ]
             },
@@ -8916,7 +9251,7 @@
               ]
             },
             "mean_time_to_true_resolution_h": {
-              "mean": 27.78,
+              "mean": 27.77,
               "std": 16.88,
               "moe": 7.9,
               "ci_95": [
@@ -8934,12 +9269,12 @@
               ]
             },
             "p90_time_to_true_resolution_h": {
-              "mean": 66.42,
+              "mean": 66.41,
               "std": 50.75,
               "moe": 23.75,
               "ci_95": [
-                42.67,
-                90.17
+                42.66,
+                90.16
               ]
             },
             "max_active_or_resolved_age_h": {
@@ -8961,12 +9296,12 @@
               ]
             },
             "priority_weighted_delay_secondary": {
-              "mean": 50869.47,
-              "std": 11037.99,
-              "moe": 5165.88,
+              "mean": 50869.21,
+              "std": 11038.98,
+              "moe": 5166.34,
               "ci_95": [
-                45703.59,
-                56035.35
+                45702.86,
+                56035.55
               ]
             },
             "mean_open_backlog": {
@@ -9806,6 +10141,2098 @@
               ]
             }
           }
+        }
+      }
+    },
+    "radius_x0.5": {
+      "label": "Ward Scatter Radius x0.5",
+      "policies": {
+        "fifo": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 88.07,
+              "std": 5.5,
+              "moe": 2.57,
+              "ci_95": [
+                85.49,
+                90.64
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 34.2,
+              "std": 18.19,
+              "moe": 8.51,
+              "ci_95": [
+                25.69,
+                42.71
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 29.85,
+              "std": 17.9,
+              "moe": 8.38,
+              "ci_95": [
+                21.48,
+                38.23
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 24.37,
+              "std": 19.53,
+              "moe": 9.14,
+              "ci_95": [
+                15.23,
+                33.52
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 59.88,
+              "std": 29.45,
+              "moe": 13.78,
+              "ci_95": [
+                46.1,
+                73.67
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 192.37,
+              "std": 102.74,
+              "moe": 48.08,
+              "ci_95": [
+                144.29,
+                240.45
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 52679.51,
+              "std": 12205.94,
+              "moe": 5712.49,
+              "ci_95": [
+                46967.02,
+                58392.0
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 22.73,
+              "std": 17.33,
+              "moe": 8.11,
+              "ci_95": [
+                14.61,
+                30.84
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "nearest_first": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 82.79,
+              "std": 5.35,
+              "moe": 2.5,
+              "ci_95": [
+                80.28,
+                85.29
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 21.24,
+              "std": 7.21,
+              "moe": 3.37,
+              "ci_95": [
+                17.86,
+                24.61
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 19.14,
+              "std": 8.73,
+              "moe": 4.08,
+              "ci_95": [
+                15.05,
+                23.22
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 8.61,
+              "std": 4.77,
+              "moe": 2.23,
+              "ci_95": [
+                6.38,
+                10.84
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 50.81,
+              "std": 24.54,
+              "moe": 11.48,
+              "ci_95": [
+                39.33,
+                62.3
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 194.07,
+              "std": 96.08,
+              "moe": 44.97,
+              "ci_95": [
+                149.11,
+                239.04
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 47660.59,
+              "std": 8250.61,
+              "moe": 3861.36,
+              "ci_95": [
+                43799.23,
+                51521.95
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 13.42,
+              "std": 8.44,
+              "moe": 3.95,
+              "ci_95": [
+                9.47,
+                17.37
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "civicintel_static": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 87.88,
+              "std": 5.49,
+              "moe": 2.57,
+              "ci_95": [
+                85.31,
+                90.45
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 30.94,
+              "std": 14.21,
+              "moe": 6.65,
+              "ci_95": [
+                24.29,
+                37.6
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 33.24,
+              "std": 24.15,
+              "moe": 11.3,
+              "ci_95": [
+                21.94,
+                44.54
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 17.78,
+              "std": 9.02,
+              "moe": 4.22,
+              "ci_95": [
+                13.56,
+                22.0
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 95.55,
+              "std": 114.56,
+              "moe": 53.61,
+              "ci_95": [
+                41.94,
+                149.16
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 250.62,
+              "std": 154.95,
+              "moe": 72.52,
+              "ci_95": [
+                178.1,
+                323.13
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 53152.8,
+              "std": 13899.45,
+              "moe": 6505.07,
+              "ci_95": [
+                46647.74,
+                59657.87
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 25.59,
+              "std": 21.56,
+              "moe": 10.09,
+              "ci_95": [
+                15.5,
+                35.68
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "civicintel_traffic": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 87.88,
+              "std": 5.51,
+              "moe": 2.58,
+              "ci_95": [
+                85.3,
+                90.46
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 30.16,
+              "std": 14.4,
+              "moe": 6.74,
+              "ci_95": [
+                23.43,
+                36.9
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 32.15,
+              "std": 22.91,
+              "moe": 10.72,
+              "ci_95": [
+                21.43,
+                42.87
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 16.58,
+              "std": 8.98,
+              "moe": 4.2,
+              "ci_95": [
+                12.37,
+                20.78
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 90.34,
+              "std": 104.63,
+              "moe": 48.97,
+              "ci_95": [
+                41.38,
+                139.31
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 282.95,
+              "std": 292.2,
+              "moe": 136.75,
+              "ci_95": [
+                146.2,
+                419.7
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 52224.51,
+              "std": 13189.96,
+              "moe": 6173.02,
+              "ci_95": [
+                46051.49,
+                58397.53
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 24.5,
+              "std": 20.46,
+              "moe": 9.58,
+              "ci_95": [
+                14.93,
+                34.08
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "greedy_priority_per_travel": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 82.79,
+              "std": 5.41,
+              "moe": 2.53,
+              "ci_95": [
+                80.26,
+                85.32
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 22.04,
+              "std": 8.84,
+              "moe": 4.14,
+              "ci_95": [
+                17.9,
+                26.18
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 19.88,
+              "std": 9.08,
+              "moe": 4.25,
+              "ci_95": [
+                15.64,
+                24.13
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 10.56,
+              "std": 6.91,
+              "moe": 3.23,
+              "ci_95": [
+                7.33,
+                13.79
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 49.85,
+              "std": 23.94,
+              "moe": 11.2,
+              "ci_95": [
+                38.64,
+                61.05
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 183.51,
+              "std": 101.76,
+              "moe": 47.62,
+              "ci_95": [
+                135.88,
+                231.13
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 47771.44,
+              "std": 8244.8,
+              "moe": 3858.64,
+              "ci_95": [
+                43912.8,
+                51630.07
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 13.98,
+              "std": 8.75,
+              "moe": 4.1,
+              "ci_95": [
+                9.89,
+                18.08
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "ortools_dispatch": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 83.99,
+              "std": 5.54,
+              "moe": 2.59,
+              "ci_95": [
+                81.4,
+                86.58
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 25.42,
+              "std": 12.01,
+              "moe": 5.62,
+              "ci_95": [
+                19.8,
+                31.04
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 23.59,
+              "std": 12.61,
+              "moe": 5.9,
+              "ci_95": [
+                17.69,
+                29.49
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 13.4,
+              "std": 8.56,
+              "moe": 4.0,
+              "ci_95": [
+                9.4,
+                17.41
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 53.82,
+              "std": 33.48,
+              "moe": 15.67,
+              "ci_95": [
+                38.15,
+                69.48
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 222.16,
+              "std": 143.75,
+              "moe": 67.28,
+              "ci_95": [
+                154.88,
+                289.44
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 49054.35,
+              "std": 9366.04,
+              "moe": 4383.39,
+              "ci_95": [
+                44670.95,
+                53437.74
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 17.51,
+              "std": 12.15,
+              "moe": 5.68,
+              "ci_95": [
+                11.83,
+                23.2
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        }
+      }
+    },
+    "radius_x2.0": {
+      "label": "Ward Scatter Radius x2.0",
+      "policies": {
+        "fifo": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 90.9,
+              "std": 5.14,
+              "moe": 2.4,
+              "ci_95": [
+                88.5,
+                93.3
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 40.54,
+              "std": 19.1,
+              "moe": 8.94,
+              "ci_95": [
+                31.6,
+                49.47
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 36.34,
+              "std": 22.22,
+              "moe": 10.4,
+              "ci_95": [
+                25.94,
+                46.74
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 31.88,
+              "std": 24.42,
+              "moe": 11.43,
+              "ci_95": [
+                20.45,
+                43.31
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 70.98,
+              "std": 35.67,
+              "moe": 16.7,
+              "ci_95": [
+                54.29,
+                87.68
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 217.9,
+              "std": 120.25,
+              "moe": 56.28,
+              "ci_95": [
+                161.62,
+                274.18
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 55716.19,
+              "std": 14207.68,
+              "moe": 6649.32,
+              "ci_95": [
+                49066.87,
+                62365.51
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 28.36,
+              "std": 21.43,
+              "moe": 10.03,
+              "ci_95": [
+                18.33,
+                38.38
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "nearest_first": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 84.23,
+              "std": 5.23,
+              "moe": 2.45,
+              "ci_95": [
+                81.78,
+                86.68
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 22.23,
+              "std": 8.06,
+              "moe": 3.77,
+              "ci_95": [
+                18.45,
+                26.0
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 20.29,
+              "std": 9.43,
+              "moe": 4.41,
+              "ci_95": [
+                15.88,
+                24.7
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 9.71,
+              "std": 6.24,
+              "moe": 2.92,
+              "ci_95": [
+                6.79,
+                12.64
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 52.93,
+              "std": 25.71,
+              "moe": 12.03,
+              "ci_95": [
+                40.9,
+                64.97
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 232.19,
+              "std": 120.45,
+              "moe": 56.37,
+              "ci_95": [
+                175.82,
+                288.56
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 48180.46,
+              "std": 8511.17,
+              "moe": 3983.31,
+              "ci_95": [
+                44197.15,
+                52163.76
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 14.31,
+              "std": 9.03,
+              "moe": 4.23,
+              "ci_95": [
+                10.08,
+                18.53
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "civicintel_static": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 90.81,
+              "std": 5.08,
+              "moe": 2.38,
+              "ci_95": [
+                88.44,
+                93.19
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 35.98,
+              "std": 14.28,
+              "moe": 6.68,
+              "ci_95": [
+                29.3,
+                42.66
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 41.77,
+              "std": 32.35,
+              "moe": 15.14,
+              "ci_95": [
+                26.63,
+                56.91
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 22.22,
+              "std": 8.57,
+              "moe": 4.01,
+              "ci_95": [
+                18.21,
+                26.23
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 124.17,
+              "std": 157.35,
+              "moe": 73.64,
+              "ci_95": [
+                50.53,
+                197.81
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 304.96,
+              "std": 217.81,
+              "moe": 101.93,
+              "ci_95": [
+                203.02,
+                406.89
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 56751.83,
+              "std": 17314.26,
+              "moe": 8103.23,
+              "ci_95": [
+                48648.6,
+                64855.07
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 32.21,
+              "std": 27.51,
+              "moe": 12.87,
+              "ci_95": [
+                19.33,
+                45.08
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "civicintel_traffic": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 90.82,
+              "std": 5.06,
+              "moe": 2.37,
+              "ci_95": [
+                88.45,
+                93.19
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 35.66,
+              "std": 14.78,
+              "moe": 6.92,
+              "ci_95": [
+                28.74,
+                42.57
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.86
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 40.34,
+              "std": 30.33,
+              "moe": 14.19,
+              "ci_95": [
+                26.15,
+                54.54
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 21.91,
+              "std": 8.6,
+              "moe": 4.03,
+              "ci_95": [
+                17.88,
+                25.93
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 119.74,
+              "std": 149.89,
+              "moe": 70.15,
+              "ci_95": [
+                49.59,
+                189.89
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 346.58,
+              "std": 347.4,
+              "moe": 162.59,
+              "ci_95": [
+                183.99,
+                509.16
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 55694.5,
+              "std": 16284.23,
+              "moe": 7621.17,
+              "ci_95": [
+                48073.34,
+                63315.67
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 31.08,
+              "std": 26.16,
+              "moe": 12.24,
+              "ci_95": [
+                18.84,
+                43.32
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "greedy_priority_per_travel": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 84.41,
+              "std": 5.23,
+              "moe": 2.45,
+              "ci_95": [
+                81.96,
+                86.85
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 23.88,
+              "std": 9.95,
+              "moe": 4.66,
+              "ci_95": [
+                19.23,
+                28.54
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 21.36,
+              "std": 10.39,
+              "moe": 4.86,
+              "ci_95": [
+                16.5,
+                26.23
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 12.0,
+              "std": 8.08,
+              "moe": 3.78,
+              "ci_95": [
+                8.22,
+                15.78
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 52.47,
+              "std": 24.15,
+              "moe": 11.3,
+              "ci_95": [
+                41.17,
+                63.77
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 215.96,
+              "std": 122.31,
+              "moe": 57.24,
+              "ci_95": [
+                158.72,
+                273.21
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 48446.23,
+              "std": 8708.69,
+              "moe": 4075.75,
+              "ci_95": [
+                44370.48,
+                52521.97
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 15.4,
+              "std": 9.93,
+              "moe": 4.65,
+              "ci_95": [
+                10.75,
+                20.05
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        },
+        "ortools_dispatch": {
+          "n_seeds": 20,
+          "metrics": {
+            "crew_utilisation_pct": {
+              "mean": 86.43,
+              "std": 5.52,
+              "moe": 2.58,
+              "ci_95": [
+                83.85,
+                89.02
+              ]
+            },
+            "sla_breach_rate_pct": {
+              "mean": 28.82,
+              "std": 13.81,
+              "moe": 6.46,
+              "ci_95": [
+                22.35,
+                35.28
+              ]
+            },
+            "true_resolution_rate_pct": {
+              "mean": 94.53,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                94.2,
+                94.87
+              ]
+            },
+            "mean_time_to_true_resolution_h": {
+              "mean": 28.18,
+              "std": 17.4,
+              "moe": 8.14,
+              "ci_95": [
+                20.04,
+                36.32
+              ]
+            },
+            "median_time_to_true_resolution_h": {
+              "mean": 15.67,
+              "std": 9.1,
+              "moe": 4.26,
+              "ci_95": [
+                11.41,
+                19.93
+              ]
+            },
+            "p90_time_to_true_resolution_h": {
+              "mean": 67.14,
+              "std": 50.29,
+              "moe": 23.54,
+              "ci_95": [
+                43.6,
+                90.68
+              ]
+            },
+            "max_active_or_resolved_age_h": {
+              "mean": 262.91,
+              "std": 185.71,
+              "moe": 86.91,
+              "ci_95": [
+                176.0,
+                349.83
+              ]
+            },
+            "max_issue_age_h": {
+              "mean": 2146.35,
+              "std": 11.42,
+              "moe": 5.34,
+              "ci_95": [
+                2141.01,
+                2151.7
+              ]
+            },
+            "priority_weighted_delay_secondary": {
+              "mean": 51035.84,
+              "std": 11247.77,
+              "moe": 5264.06,
+              "ci_95": [
+                45771.78,
+                56299.9
+              ]
+            },
+            "mean_open_backlog": {
+              "mean": 21.37,
+              "std": 16.15,
+              "moe": 7.56,
+              "ci_95": [
+                13.81,
+                28.93
+              ]
+            },
+            "false_closures_caught_pct": {
+              "mean": 47.77,
+              "std": 4.58,
+              "moe": 2.14,
+              "ci_95": [
+                45.63,
+                49.91
+              ]
+            },
+            "uncaught_false_closures": {
+              "mean": 71.55,
+              "std": 9.33,
+              "moe": 4.37,
+              "ci_95": [
+                67.18,
+                75.92
+              ]
+            },
+            "reopens_per_1000_issues": {
+              "mean": 49.75,
+              "std": 4.95,
+              "moe": 2.32,
+              "ci_95": [
+                47.44,
+                52.07
+              ]
+            },
+            "corridor_edge_cohort_share_pct": {
+              "mean": 3.55,
+              "std": 0.71,
+              "moe": 0.33,
+              "ci_95": [
+                3.22,
+                3.88
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "travel_sensitivity_policy_comparisons": {
+    "speed_15kmh": {
+      "label": "Travel Speed 15 km/h",
+      "nearest_first_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -15.45,
+          "std": 8.61,
+          "moe": 4.03,
+          "ci_95": [
+            -19.48,
+            -11.43
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -25.12,
+          "std": 27.6,
+          "moe": 12.92,
+          "ci_95": [
+            -38.04,
+            -12.21
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -13.77,
+          "std": 6.95,
+          "moe": 3.25,
+          "ci_95": [
+            -17.02,
+            -10.52
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -83.63,
+          "std": 157.08,
+          "moe": 73.52,
+          "ci_95": [
+            -157.15,
+            -10.12
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -109.6,
+          "std": 143.07,
+          "moe": 66.96,
+          "ci_95": [
+            -176.55,
+            -42.64
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -10085.99,
+          "std": 11801.82,
+          "moe": 5523.36,
+          "ci_95": [
+            -15609.35,
+            -4562.63
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "greedy_priority_per_travel_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -14.46,
+          "std": 7.58,
+          "moe": 3.55,
+          "ci_95": [
+            -18.01,
+            -10.91
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -24.17,
+          "std": 26.96,
+          "moe": 12.62,
+          "ci_95": [
+            -36.79,
+            -11.55
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -11.6,
+          "std": 6.75,
+          "moe": 3.16,
+          "ci_95": [
+            -14.75,
+            -8.44
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -84.21,
+          "std": 159.12,
+          "moe": 74.47,
+          "ci_95": [
+            -158.68,
+            -9.74
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -107.17,
+          "std": 94.49,
+          "moe": 44.22,
+          "ci_95": [
+            -151.4,
+            -62.95
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -9856.88,
+          "std": 11585.33,
+          "moe": 5422.04,
+          "ci_95": [
+            -15278.92,
+            -4434.84
+          ],
+          "ci_excludes_zero": true
+        }
+      }
+    },
+    "speed_25kmh": {
+      "label": "Travel Speed 25 km/h",
+      "nearest_first_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -8.59,
+          "std": 7.04,
+          "moe": 3.29,
+          "ci_95": [
+            -11.89,
+            -5.3
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -11.79,
+          "std": 13.4,
+          "moe": 6.27,
+          "ci_95": [
+            -18.06,
+            -5.53
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -7.1,
+          "std": 5.82,
+          "moe": 2.72,
+          "ci_95": [
+            -9.82,
+            -4.37
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -33.16,
+          "std": 68.82,
+          "moe": 32.21,
+          "ci_95": [
+            -65.36,
+            -0.95
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -47.22,
+          "std": 87.97,
+          "moe": 41.17,
+          "ci_95": [
+            -88.39,
+            -6.04
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -4551.02,
+          "std": 5641.6,
+          "moe": 2640.32,
+          "ci_95": [
+            -7191.34,
+            -1910.71
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "greedy_priority_per_travel_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -7.19,
+          "std": 6.18,
+          "moe": 2.89,
+          "ci_95": [
+            -10.09,
+            -4.3
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -10.83,
+          "std": 12.82,
+          "moe": 6.0,
+          "ci_95": [
+            -16.83,
+            -4.83
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -5.03,
+          "std": 4.58,
+          "moe": 2.14,
+          "ci_95": [
+            -7.18,
+            -2.89
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -33.63,
+          "std": 68.64,
+          "moe": 32.13,
+          "ci_95": [
+            -65.76,
+            -1.51
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -48.55,
+          "std": 59.3,
+          "moe": 27.75,
+          "ci_95": [
+            -76.3,
+            -20.8
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -4348.37,
+          "std": 5496.42,
+          "moe": 2572.37,
+          "ci_95": [
+            -6920.74,
+            -1776.0
+          ],
+          "ci_excludes_zero": true
+        }
+      }
+    },
+    "radius_x0.5": {
+      "label": "Ward Scatter Radius x0.5",
+      "nearest_first_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -9.71,
+          "std": 7.78,
+          "moe": 3.64,
+          "ci_95": [
+            -13.35,
+            -6.07
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -14.1,
+          "std": 16.01,
+          "moe": 7.49,
+          "ci_95": [
+            -21.59,
+            -6.61
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -9.17,
+          "std": 6.77,
+          "moe": 3.17,
+          "ci_95": [
+            -12.34,
+            -6.01
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -44.74,
+          "std": 95.01,
+          "moe": 44.46,
+          "ci_95": [
+            -89.2,
+            -0.27
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -56.54,
+          "std": 82.95,
+          "moe": 38.82,
+          "ci_95": [
+            -95.36,
+            -17.72
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -5492.21,
+          "std": 6741.6,
+          "moe": 3155.13,
+          "ci_95": [
+            -8647.34,
+            -2337.08
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "greedy_priority_per_travel_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -8.9,
+          "std": 6.54,
+          "moe": 3.06,
+          "ci_95": [
+            -11.96,
+            -5.84
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -13.35,
+          "std": 15.71,
+          "moe": 7.35,
+          "ci_95": [
+            -20.7,
+            -6.0
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -7.22,
+          "std": 5.84,
+          "moe": 2.73,
+          "ci_95": [
+            -9.95,
+            -4.49
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -45.7,
+          "std": 95.78,
+          "moe": 44.82,
+          "ci_95": [
+            -90.53,
+            -0.88
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -67.11,
+          "std": 62.39,
+          "moe": 29.2,
+          "ci_95": [
+            -96.31,
+            -37.91
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -5381.37,
+          "std": 6730.22,
+          "moe": 3149.8,
+          "ci_95": [
+            -8531.17,
+            -2231.56
+          ],
+          "ci_excludes_zero": true
+        }
+      }
+    },
+    "radius_x2.0": {
+      "label": "Ward Scatter Radius x2.0",
+      "nearest_first_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -13.75,
+          "std": 7.63,
+          "moe": 3.57,
+          "ci_95": [
+            -17.32,
+            -10.18
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -21.48,
+          "std": 23.86,
+          "moe": 11.16,
+          "ci_95": [
+            -32.65,
+            -10.32
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -12.51,
+          "std": 6.77,
+          "moe": 3.17,
+          "ci_95": [
+            -15.67,
+            -9.34
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -71.23,
+          "std": 135.55,
+          "moe": 63.44,
+          "ci_95": [
+            -134.67,
+            -7.8
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -72.77,
+          "std": 119.56,
+          "moe": 55.95,
+          "ci_95": [
+            -128.72,
+            -16.81
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -8571.38,
+          "std": 10154.07,
+          "moe": 4752.2,
+          "ci_95": [
+            -13323.58,
+            -3819.18
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "greedy_priority_per_travel_minus_civicintel_static": {
+        "sla_breach_rate_pct": {
+          "mean": -12.09,
+          "std": 6.32,
+          "moe": 2.96,
+          "ci_95": [
+            -15.05,
+            -9.14
+          ],
+          "ci_excludes_zero": true
+        },
+        "mean_time_to_true_resolution_h": {
+          "mean": -20.41,
+          "std": 23.05,
+          "moe": 10.79,
+          "ci_95": [
+            -31.2,
+            -9.62
+          ],
+          "ci_excludes_zero": true
+        },
+        "median_time_to_true_resolution_h": {
+          "mean": -10.22,
+          "std": 6.6,
+          "moe": 3.09,
+          "ci_95": [
+            -13.31,
+            -7.13
+          ],
+          "ci_excludes_zero": true
+        },
+        "p90_time_to_true_resolution_h": {
+          "mean": -71.7,
+          "std": 138.09,
+          "moe": 64.63,
+          "ci_95": [
+            -136.33,
+            -7.07
+          ],
+          "ci_excludes_zero": true
+        },
+        "max_active_or_resolved_age_h": {
+          "mean": -88.99,
+          "std": 112.31,
+          "moe": 52.56,
+          "ci_95": [
+            -141.56,
+            -36.43
+          ],
+          "ci_excludes_zero": true
+        },
+        "priority_weighted_delay_secondary": {
+          "mean": -8305.61,
+          "std": 9902.46,
+          "moe": 4634.44,
+          "ci_95": [
+            -12940.05,
+            -3671.17
+          ],
+          "ci_excludes_zero": true
         }
       }
     }
