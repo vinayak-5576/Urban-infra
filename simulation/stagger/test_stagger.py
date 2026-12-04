@@ -24,14 +24,15 @@ def test_s5a_zero_demand_zero_delay():
             policy_cfg=cfg["s5a_experiment"]["policies"]["no_stagger"],
             work_prefix=os.path.join(tmpdir, "zero"),
             world_key="world_p_peaked_5m",
+            gate_capacity_veh_min=20.0,
             cfg=cfg,
         )
-        assert res["system_time_index_incl_ins_w1_veh_hrs"] == 0.0
-        assert res["system_time_index_excl_ins_w1_veh_hrs"] == 0.0
+        assert res["system_time_index_w1_veh_hrs"] == 0.0
         assert res["corridor_delay_veh_hrs"] == 0.0
         assert res["itpl_delayed_at_insertion_count"] == 0
+        assert res["bg_delayed_at_insertion_count"] == 0
         assert res["longest_queue_m"] == 0.0
-        assert res["employee_wait_max_min"] == 0.0
+        assert res["total_wait_max_min"] == 0.0
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 
@@ -40,29 +41,31 @@ def test_s5a_determinism():
     cfg = load_stagger_config()
     pol = cfg["s5a_experiment"]["policies"]["smoothed_3wave_even"]
     for wkey in ("world_p_peaked_5m", "world_s_spread_30m"):
-        t1, m1 = build_evening_trips(seed=42, background_veh_h=840, itpl_pulse_veh=600, policy_name="smoothed_3wave_even", policy_cfg=pol, world_key=wkey, cfg=cfg)
-        t2, m2 = build_evening_trips(seed=42, background_veh_h=840, itpl_pulse_veh=600, policy_name="smoothed_3wave_even", policy_cfg=pol, world_key=wkey, cfg=cfg)
+        t1, m1 = build_evening_trips(seed=42, background_veh_h=840, itpl_pulse_veh=600, policy_name="smoothed_3wave_even", policy_cfg=pol, world_key=wkey, gate_capacity_veh_min=20.0, cfg=cfg)
+        t2, m2 = build_evening_trips(seed=42, background_veh_h=840, itpl_pulse_veh=600, policy_name="smoothed_3wave_even", policy_cfg=pol, world_key=wkey, gate_capacity_veh_min=20.0, cfg=cfg)
         assert t1 == t2
         assert m1 == m2
 
     tmp1 = tempfile.mkdtemp(prefix="s5a_det1_")
     tmp2 = tempfile.mkdtemp(prefix="s5a_det2_")
     try:
-        r1 = run_single_stagger_sumo(42, 840, 300, "smoothed_3wave_even", pol, os.path.join(tmp1, "d"), world_key="world_s_spread_30m", cfg=cfg)
-        r2 = run_single_stagger_sumo(42, 840, 300, "smoothed_3wave_even", pol, os.path.join(tmp2, "d"), world_key="world_s_spread_30m", cfg=cfg)
+        r1 = run_single_stagger_sumo(42, 840, 300, "smoothed_3wave_even", pol, os.path.join(tmp1, "d"), world_key="world_s_spread_30m", gate_capacity_veh_min=20.0, cfg=cfg)
+        r2 = run_single_stagger_sumo(42, 840, 300, "smoothed_3wave_even", pol, os.path.join(tmp2, "d"), world_key="world_s_spread_30m", gate_capacity_veh_min=20.0, cfg=cfg)
         assert r1 == r2
     finally:
         shutil.rmtree(tmp1, ignore_errors=True)
         shutil.rmtree(tmp2, ignore_errors=True)
 
 
-def test_s5a_wait_accounting_no_early_release_and_cap():
-    """Verify identical desired departures per world, strictly no early release, and <= 40 min cap."""
+def test_s5a_explicit_gate_wait_and_no_early_release():
+    """Verify explicit FIFO gate spacing >= 60/c, separation of policy hold vs gate wait, and <= 40 min hold cap."""
     for o, d in EVENING_BACKGROUND_OD:
         assert "ITPL" not in o and "ITPL" not in d
 
     cfg = load_stagger_config()
     pulse = 600
+    c = 20.0
+    min_gap = 60.0 / c
 
     for wkey in cfg["s5a_experiment"]["worlds"]:
         desired_by_pol = {}
@@ -75,19 +78,25 @@ def test_s5a_wait_accounting_no_early_release_and_cap():
                 policy_name=pname,
                 policy_cfg=pcfg,
                 world_key=wkey,
+                gate_capacity_veh_min=c,
                 cfg=cfg,
             )
-            itpl_trips = [t for t in trips if t["group"] == "itpl"]
+            itpl_trips = sorted([t for t in trips if t["group"] == "itpl"], key=lambda x: x["depart"])
             assert len(itpl_trips) == pulse
 
             for t in itpl_trips:
-                assert t["depart"] + 1e-9 >= t["desired_depart"], f"Early release detected in {wkey}/{pname}"
-                assert 0.0 <= t["added_wait_s"] <= MAX_WAIT_CAP_SECONDS + 1e-9
+                assert t["depart"] + 1e-9 >= t["desired_depart"] + t["policy_hold_wait_s"]
+                assert 0.0 <= t["policy_hold_wait_s"] <= MAX_WAIT_CAP_SECONDS + 1e-9
+                assert t["gate_queue_wait_s"] >= -1e-9
+
+            for prev, nxt in zip(itpl_trips[:-1], itpl_trips[1:]):
+                assert nxt["depart"] - prev["depart"] >= min_gap - 1e-6
 
             if pname == "no_stagger":
-                assert all(w == 0.0 for w in meta["itpl_waits_s"])
+                assert all(h == 0.0 for h in meta["policy_hold_waits_s"])
+                assert max(meta["gate_queue_waits_s"]) > 0.0
             else:
-                assert max(meta["itpl_waits_s"]) > 0.0
+                assert max(meta["policy_hold_waits_s"]) > 0.0
 
             desired_by_pol[pname] = sorted((t["id"], round(t["desired_depart"], 4)) for t in itpl_trips)
             rosters_by_pol[pname] = sorted((t["id"], t["from"], t["to"], t["type"]) for t in itpl_trips)
@@ -95,8 +104,8 @@ def test_s5a_wait_accounting_no_early_release_and_cap():
         ref_des = desired_by_pol["no_stagger"]
         ref_ros = rosters_by_pol["no_stagger"]
         for pname in cfg["s5a_experiment"]["policies"]:
-            assert desired_by_pol[pname] == ref_des, f"Desired departures changed under {wkey}/{pname}"
-            assert rosters_by_pol[pname] == ref_ros, f"Vehicle roster changed under {wkey}/{pname}"
+            assert desired_by_pol[pname] == ref_des
+            assert rosters_by_pol[pname] == ref_ros
 
 
 def test_s5a_no_forbidden_words():

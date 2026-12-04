@@ -1,5 +1,5 @@
-# CivicIntel Stage S5a.1: Simulated Tech-Park Staggered Evening Departure Config
-version: "1.1"
+# CivicIntel Stage S5a.2: Simulated Tech-Park Staggered Evening Departure Config
+version: "1.2"
 label: "simulated"
 
 network:
@@ -34,6 +34,7 @@ evening_demand_assumptions:
 
 s5a_experiment:
   pulse_sizes_veh_h: [600, 450, 300]
+  gate_capacities_veh_per_min: [10, 20, 40]  # Explicit shared ITPL gate service rate c (veh/min, ASSUMPTION)
   seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
   max_individual_wait_minutes: 40.0
   employee_wait_cost_weights: [0.0, 0.1, 0.25, 0.5, 1.0]

@@ -1,8 +1,11 @@
 """
-CivicIntel Stage S5a.1: Evening Outbound OD & Staggered Release Trajectory Generator (SIMULATED).
-Defines one desired-departure distribution per world (World P: 5-min peaked; World S: 30-min peaked spread),
-computes every policy's added wait without early release (release >= desired, <= 40 min cap),
-and separates SUMO gate insertion waiting (departDelay) from on-network ITPL travel time.
+CivicIntel Stage S5a.2: Evening Outbound OD & Explicit Tech-Park Gate Queue Model (SIMULATED).
+Employees draw a desired departure d_i (World P or World S). Policies first apply their hold
+(0 <= r_policy,i - d_i <= 40 min, zero early release), and vehicles then pass in FIFO order through
+an explicit tech-park gate with total service capacity c (veh/min, ASSUMPTION):
+  r_gate,i = max(r_policy,i, r_gate,i-1 + 60.0 / c).
+Gate queue wait = r_gate,i - r_policy,i is reported separately from policy hold wait = r_policy,i - d_i.
+SUMO insertion delay (departDelay) is tracked separately for both ITPL and background gateway trips.
 """
 
 import os
@@ -48,8 +51,8 @@ VEHICLE_MIX: Dict[str, float] = {
 }
 
 ITPL_GATE_EDGES = ["705882202#0", "124141061#0"]
-MONITORED_CORRIDOR_AND_GATE_EDGES = sorted(set(CORRIDOR_EDGES) | set(ITPL_GATE_EDGES))
-MAX_WAIT_CAP_SECONDS = 2400.0  # 40 minutes hard individual wait cap
+MONITORED_CORRIDOR_EDGES = sorted(set(CORRIDOR_EDGES))
+MAX_WAIT_CAP_SECONDS = 2400.0  # 40 minutes hard policy hold cap
 
 
 def load_stagger_config(config_path: str = DEFAULT_STAGGER_CONFIG) -> Dict[str, Any]:
@@ -64,16 +67,20 @@ def _sample_vtype(rng: random.Random) -> str:
 
 
 def _sample_desired_offset_s(world_key: str, rng: random.Random) -> float:
-    """
-    One fixed desired-departure offset distribution per world (relative to t=warmup_s):
-    - world_p_peaked_5m: Peaked work-end desired departure in [0, 300) s (5-min window)
-    - world_s_spread_30m: Naturally spread desired departure over 30-min triangular profile [0, 1800) s, peak +600 s
-    """
     if world_key == "world_p_peaked_5m":
         return rng.uniform(0.0, 300.0)
     if world_key == "world_s_spread_30m":
         return rng.triangular(0.0, 1800.0, 600.0)
     raise ValueError(f"Unknown world_key '{world_key}'")
+
+
+def _wait_summary_min(waits_s: List[float]) -> Tuple[float, float, float]:
+    if not waits_s:
+        return 0.0, 0.0, 0.0
+    ordered = sorted(w / 60.0 for w in waits_s)
+    mean_v = sum(ordered) / len(ordered)
+    p90_idx = min(len(ordered) - 1, int(0.90 * (len(ordered) - 1)))
+    return round(mean_v, 2), round(ordered[p90_idx], 2), round(ordered[-1], 2)
 
 
 def build_evening_trips(
@@ -83,20 +90,20 @@ def build_evening_trips(
     policy_name: str,
     policy_cfg: Dict[str, Any],
     world_key: str = "world_p_peaked_5m",
+    gate_capacity_veh_min: Optional[float] = 20.0,
     cfg: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
-    Generates paired deterministic trips for background + ITPL evening outbound traffic in a named world.
-    Every policy in the same (world_key, seed, itpl_pulse_veh) sees the exact same background trips
-    and the exact same ITPL desired departure times d_i, ODs, and vehicle types.
-    No early release: actual release r_i >= d_i, and pre-departure wait = r_i - d_i in [0, 2400 s].
+    Generates paired deterministic trips for background + ITPL evening outbound traffic.
+    Policies first apply policy holds (<= 40 min, zero early release); vehicles then traverse
+    an explicit FIFO gate queue with combined release capacity gate_capacity_veh_min (if set).
     """
     if cfg is None:
         cfg = load_stagger_config()
 
     warmup_s = int(cfg["simulation"]["warmup_seconds"])
     meas_s = int(cfg["simulation"]["measurement_seconds"])
-    max_wait_s = min(
+    max_hold_s = min(
         float(cfg["s5a_experiment"].get("max_individual_wait_minutes", 40.0)) * 60.0,
         MAX_WAIT_CAP_SECONDS,
     )
@@ -122,15 +129,17 @@ def build_evening_trips(
             for _ in range(n_warm):
                 veh_idx += 1
                 bg_warmup_count += 1
+                dep = rng_bg.uniform(0.0, max(1.0, warmup_s - 5.0))
                 trips.append({
                     "id": f"bg_w_{veh_idx}",
                     "group": "bg_warmup",
                     "type": _sample_vtype(rng_bg),
                     "from": orig_edge,
                     "to": dest_edge,
-                    "depart": rng_bg.uniform(0.0, max(1.0, warmup_s - 5.0)),
-                    "desired_depart": 0.0,
-                    "added_wait_s": 0.0,
+                    "depart": dep,
+                    "desired_depart": dep,
+                    "policy_hold_wait_s": 0.0,
+                    "gate_queue_wait_s": 0.0,
                 })
 
             for _ in range(n_meas):
@@ -145,10 +154,11 @@ def build_evening_trips(
                     "to": dest_edge,
                     "depart": dep,
                     "desired_depart": dep,
-                    "added_wait_s": 0.0,
+                    "policy_hold_wait_s": 0.0,
+                    "gate_queue_wait_s": 0.0,
                 })
 
-    # Fixed identical desired departures & vehicle attributes across all policies in a world
+    # Pre-draw identical ITPL desired times and ODs across policies per (world, seed, pulse)
     rng_itpl = random.Random(seed * 20011 + 53)
     gate_split = cfg["evening_demand_assumptions"]["itpl_gate_split"]
     gw_split = cfg["evening_demand_assumptions"]["itpl_gateway_split"]
@@ -177,7 +187,6 @@ def build_evening_trips(
     wave_starts = policy_cfg.get("wave_starts_offset_s", [0, 1200, 2400])
     wave_span_s = float(policy_cfg.get("wave_release_span_s", 0.0))
 
-    # Deterministic wave index assignment using permutation order
     ordered_indices = [item["idx"] for item in sorted(itpl_base, key=lambda x: x["perm_score"])]
     w0 = float(wave_weights.get(0, wave_weights.get("0", 0.0)))
     w1 = float(wave_weights.get(1, wave_weights.get("1", 0.0)))
@@ -194,22 +203,52 @@ def build_evening_trips(
         else:
             wave_of_idx[idx] = 2
 
-    itpl_waits_s: List[float] = []
+    # Stage 1: Policy hold (0 <= policy_hold_wait_s <= 40 min, r_policy >= d_i)
     for item in itpl_base:
         desired_s = item["desired_depart_s"]
         if policy_name == "no_stagger":
-            release_s = desired_s
+            policy_release_s = desired_s
         else:
             wk = wave_of_idx[item["idx"]]
             target_window_start = float(warmup_s) + float(wave_starts[wk])
             candidate_release = target_window_start + item["wave_jitter_u"] * wave_span_s
-            # Strictly no early release (release_s >= desired_s) and strictly <= 40 min wait cap
-            release_s = min(desired_s + max_wait_s, max(desired_s, candidate_release))
+            policy_release_s = min(desired_s + max_hold_s, max(desired_s, candidate_release))
 
-        wait_s = release_s - desired_s
-        assert -1e-9 <= wait_s <= MAX_WAIT_CAP_SECONDS + 1e-9, f"Invalid wait_s={wait_s}"
-        wait_s = max(0.0, min(MAX_WAIT_CAP_SECONDS, wait_s))
-        itpl_waits_s.append(wait_s)
+        hold_s = max(0.0, policy_release_s - desired_s)
+        assert hold_s <= MAX_WAIT_CAP_SECONDS + 1e-9, f"Policy hold exceeded 40-min cap: {hold_s}"
+        item["policy_release_s"] = policy_release_s
+        item["policy_hold_wait_s"] = hold_s
+
+    # Stage 2: Explicit FIFO shared tech-park gate queue at rate c (veh/min)
+    itpl_ordered = sorted(itpl_base, key=lambda x: (x["policy_release_s"], x["idx"]))
+    policy_holds_s: List[float] = []
+    gate_waits_s: List[float] = []
+    total_waits_s: List[float] = []
+
+    if gate_capacity_veh_min is not None and gate_capacity_veh_min > 0.0:
+        headway_s = 60.0 / float(gate_capacity_veh_min)
+        prev_gate_release_s: Optional[float] = None
+        for item in itpl_ordered:
+            p_rel = item["policy_release_s"]
+            if prev_gate_release_s is None:
+                gate_rel = p_rel
+            else:
+                gate_rel = max(p_rel, prev_gate_release_s + headway_s)
+            prev_gate_release_s = gate_rel
+            gate_wait_s = max(0.0, gate_rel - p_rel)
+            item["gate_release_s"] = gate_rel
+            item["gate_queue_wait_s"] = gate_wait_s
+    else:
+        for item in itpl_ordered:
+            item["gate_release_s"] = item["policy_release_s"]
+            item["gate_queue_wait_s"] = 0.0
+
+    for item in itpl_ordered:
+        p_hold = item["policy_hold_wait_s"]
+        g_wait = item["gate_queue_wait_s"]
+        policy_holds_s.append(p_hold)
+        gate_waits_s.append(g_wait)
+        total_waits_s.append(p_hold + g_wait)
 
         trips.append({
             "id": f"itpl_{item['idx']}_{item['orig_zone']}_{item['vtype']}",
@@ -218,20 +257,24 @@ def build_evening_trips(
             "type": item["vtype"],
             "from": item["orig_edge"],
             "to": item["dest_edge"],
-            "depart": release_s,
-            "desired_depart": desired_s,
-            "added_wait_s": wait_s,
+            "depart": item["gate_release_s"],
+            "desired_depart": item["desired_depart_s"],
+            "policy_hold_wait_s": p_hold,
+            "gate_queue_wait_s": g_wait,
         })
 
     trips.sort(key=lambda t: t["depart"])
     meta = {
         "world_key": world_key,
         "policy": policy_name,
+        "gate_capacity_veh_min": gate_capacity_veh_min,
         "background_veh_h": background_veh_h,
         "bg_warmup_count": bg_warmup_count,
         "bg_meas_count": bg_meas_count,
         "itpl_pulse_veh": int(itpl_pulse_veh),
-        "itpl_waits_s": itpl_waits_s,
+        "policy_hold_waits_s": policy_holds_s,
+        "gate_queue_waits_s": gate_waits_s,
+        "total_waits_s": total_waits_s,
     }
     return trips, meta
 
@@ -264,7 +307,10 @@ def write_and_route_evening_demand(
         t_elem.set("type", t["type"])
         t_elem.set("from", t["from"])
         t_elem.set("to", t["to"])
-        t_elem.set("depart", f"{t['depart']:.1f}")
+        t_elem.set("depart", f"{t['depart']:.2f}")
+        if t.get("group") == "itpl":
+            t_elem.set("departLane", "free")
+            t_elem.set("departSpeed", "max")
 
     xml_str = minidom.parseString(ET.tostring(root, "utf-8")).toprettyxml(indent="  ")
     lines = [line for line in xml_str.split("\n") if line.strip()]
@@ -286,7 +332,7 @@ def write_and_route_evening_demand(
         "--route-files", trips_path,
         "-o", routes_path,
         "--ignore-errors", "true",
-        "--routing-threads", "2",
+        "--routing-threads", "1",
         "--no-step-log", "true",
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -303,15 +349,14 @@ def run_single_stagger_sumo(
     policy_cfg: Dict[str, Any],
     work_prefix: str,
     world_key: str = "world_p_peaked_5m",
+    gate_capacity_veh_min: Optional[float] = 20.0,
     cfg: Optional[Dict[str, Any]] = None,
     save_viz_edgedata_path: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Executes one headless SUMO run for S5a.1 and computes:
-    - System time index (w=1 default + base components enabling any cost-weight w)
-      both INCLUDING and EXCLUDING gate insertion waiting (departDelay).
-    - Gate insertion delay vehicle count (especially 109.7 m edge 705882202#0).
-    - Corridor delay (secondary) and longest lane queue.
+    Executes one headless SUMO run under explicit gate queue rate gate_capacity_veh_min.
+    Reports gate queue wait separately from policy hold wait, SUMO insertion delay for both ITPL
+    and background gateway vehicles, corridor delay, and longest corridor queue.
     """
     if cfg is None:
         cfg = load_stagger_config()
@@ -330,6 +375,7 @@ def run_single_stagger_sumo(
         policy_name=policy_name,
         policy_cfg=policy_cfg,
         world_key=world_key,
+        gate_capacity_veh_min=gate_capacity_veh_min,
         cfg=cfg,
     )
     route_file = write_and_route_evening_demand(trips, work_prefix, net_file)
@@ -383,13 +429,14 @@ def run_single_stagger_sumo(
         raise RuntimeError(f"SUMO failed ({proc.returncode}): {proc.stderr}")
 
     bg_delay_s = 0.0
+    bg_ins_delay_s = 0.0
+    bg_delayed_ins_count = 0
     bg_completed = 0
     bg_unfinished = 0
+
     itpl_on_net_travel_s = 0.0
-    itpl_insertion_delay_s = 0.0
-    itpl_delayed_at_insertion_count = 0
-    itpl_main_delayed_count = 0
-    itpl_back_delayed_count = 0
+    itpl_ins_delay_s = 0.0
+    itpl_delayed_ins_count = 0
     itpl_completed = 0
     itpl_unfinished = 0
 
@@ -402,6 +449,9 @@ def run_single_stagger_sumo(
         duration = float(elem.get("duration", "0"))
 
         if vid.startswith("bg_m_"):
+            if depart_delay > 1.0:
+                bg_delayed_ins_count += 1
+            bg_ins_delay_s += depart_delay
             if arrival < 0:
                 bg_unfinished += 1
                 depart = float(elem.get("depart", str(sim_dur)))
@@ -410,14 +460,9 @@ def run_single_stagger_sumo(
                 bg_completed += 1
                 bg_delay_s += time_loss + depart_delay
         elif vid.startswith("itpl_"):
-            if depart_delay > 0.5:
-                itpl_delayed_at_insertion_count += 1
-                if "_ITPL_MAIN_" in vid:
-                    itpl_main_delayed_count += 1
-                elif "_ITPL_BACK_" in vid:
-                    itpl_back_delayed_count += 1
-
-            itpl_insertion_delay_s += depart_delay
+            if depart_delay > 1.0:
+                itpl_delayed_ins_count += 1
+            itpl_ins_delay_s += depart_delay
             if arrival < 0:
                 itpl_unfinished += 1
                 depart = float(elem.get("depart", str(sim_dur)))
@@ -434,11 +479,12 @@ def run_single_stagger_sumo(
             if edge.get("id") in corridor_set:
                 corridor_delay_s += float(edge.get("timeLoss", "0"))
 
-    monitored_set = set(MONITORED_CORRIDOR_AND_GATE_EDGES)
+    # Longest corridor queue strictly on CORRIDOR_EDGES during measurement window
+    monitored_set = set(MONITORED_CORRIDOR_EDGES)
     max_queue_m = 0.0
     max_queue_edge = None
     if os.path.exists(queue_path) and os.path.getsize(queue_path) > 0:
-        for event, elem in ET.iterparse(queue_path, events=("end",)):
+        for _event, elem in ET.iterparse(queue_path, events=("end",)):
             if elem.tag == "data":
                 ts = float(elem.get("timestep", "0"))
                 if warmup_s <= ts < meas_end_s:
@@ -455,50 +501,53 @@ def run_single_stagger_sumo(
 
     longest_queue_veh_est = round(max_queue_m / 5.5, 2) if max_queue_m > 0 else 0.0
 
-    waits_min = sorted(w / 60.0 for w in trip_meta["itpl_waits_s"])
-    if waits_min:
-        wait_mean_min = sum(waits_min) / len(waits_min)
-        p90_idx = min(len(waits_min) - 1, int(0.90 * (len(waits_min) - 1)))
-        wait_p90_min = waits_min[p90_idx]
-        wait_max_min = waits_min[-1]
-    else:
-        wait_mean_min = 0.0
-        wait_p90_min = 0.0
-        wait_max_min = 0.0
+    hold_mean_min, hold_p90_min, hold_max_min = _wait_summary_min(trip_meta["policy_hold_waits_s"])
+    gate_mean_min, gate_p90_min, gate_max_min = _wait_summary_min(trip_meta["gate_queue_waits_s"])
+    tot_wait_mean_min, tot_wait_p90_min, tot_wait_max_min = _wait_summary_min(trip_meta["total_waits_s"])
 
     bg_delay_h = bg_delay_s / 3600.0
-    itpl_wait_h = sum(trip_meta["itpl_waits_s"]) / 3600.0
+    bg_ins_delay_h = bg_ins_delay_s / 3600.0
+    policy_hold_h = sum(trip_meta["policy_hold_waits_s"]) / 3600.0
+    gate_wait_h = sum(trip_meta["gate_queue_waits_s"]) / 3600.0
+    total_wait_h = policy_hold_h + gate_wait_h
     itpl_on_net_h = itpl_on_net_travel_s / 3600.0
-    itpl_ins_delay_h = itpl_insertion_delay_s / 3600.0
-    itpl_total_travel_h = itpl_on_net_h + itpl_ins_delay_h
+    itpl_ins_delay_h = itpl_ins_delay_s / 3600.0
+    itpl_travel_incl_ins_h = itpl_on_net_h + itpl_ins_delay_h
     corridor_delay_h = corridor_delay_s / 3600.0
 
-    sys_idx_incl_w1 = bg_delay_h + itpl_total_travel_h + itpl_wait_h
-    sys_idx_excl_w1 = bg_delay_h + itpl_on_net_h + itpl_wait_h
+    sys_idx_w1 = bg_delay_h + itpl_travel_incl_ins_h + total_wait_h
 
     return {
         "world_key": world_key,
+        "gate_capacity_veh_min": gate_capacity_veh_min,
         "seed": seed,
         "policy": policy_name,
         "background_veh_h": background_veh_h,
         "itpl_pulse_veh": itpl_pulse_veh,
-        "system_time_index_incl_ins_w1_veh_hrs": round(sys_idx_incl_w1, 4),
-        "system_time_index_excl_ins_w1_veh_hrs": round(sys_idx_excl_w1, 4),
+        "system_time_index_w1_veh_hrs": round(sys_idx_w1, 4),
         "background_delay_veh_hrs": round(bg_delay_h, 4),
-        "itpl_travel_incl_ins_veh_hrs": round(itpl_total_travel_h, 4),
-        "itpl_travel_excl_ins_veh_hrs": round(itpl_on_net_h, 4),
+        "bg_insertion_delay_veh_hrs": round(bg_ins_delay_h, 4),
+        "bg_delayed_at_insertion_count": bg_delayed_ins_count,
+        "itpl_travel_veh_hrs": round(itpl_travel_incl_ins_h, 4),
+        "itpl_on_net_travel_veh_hrs": round(itpl_on_net_h, 4),
         "itpl_insertion_delay_veh_hrs": round(itpl_ins_delay_h, 4),
-        "itpl_delayed_at_insertion_count": itpl_delayed_at_insertion_count,
-        "itpl_main_705882202_0_delayed_count": itpl_main_delayed_count,
-        "itpl_back_124141061_0_delayed_count": itpl_back_delayed_count,
-        "itpl_pre_departure_wait_veh_hrs": round(itpl_wait_h, 4),
+        "itpl_delayed_at_insertion_count": itpl_delayed_ins_count,
+        "policy_hold_wait_veh_hrs": round(policy_hold_h, 4),
+        "gate_queue_wait_veh_hrs": round(gate_wait_h, 4),
+        "total_wait_veh_hrs": round(total_wait_h, 4),
+        "policy_hold_wait_mean_min": hold_mean_min,
+        "policy_hold_wait_p90_min": hold_p90_min,
+        "policy_hold_wait_max_min": hold_max_min,
+        "gate_wait_mean_min": gate_mean_min,
+        "gate_wait_p90_min": gate_p90_min,
+        "gate_wait_max_min": gate_max_min,
+        "total_wait_mean_min": tot_wait_mean_min,
+        "total_wait_p90_min": tot_wait_p90_min,
+        "total_wait_max_min": tot_wait_max_min,
         "corridor_delay_veh_hrs": round(corridor_delay_h, 4),
         "longest_queue_m": round(max_queue_m, 2),
         "longest_queue_veh_est": longest_queue_veh_est,
         "longest_queue_edge": max_queue_edge,
-        "employee_wait_mean_min": round(wait_mean_min, 2),
-        "employee_wait_p90_min": round(wait_p90_min, 2),
-        "employee_wait_max_min": round(wait_max_min, 2),
         "bg_completed": bg_completed,
         "bg_unfinished": bg_unfinished,
         "itpl_completed": itpl_completed,
