@@ -1,10 +1,17 @@
+import asyncio
 import json
+import socket
+import threading
+import time
 from fastapi.testclient import TestClient
+import httpx
 import pytest
+import uvicorn
 from backend.app.core.rate_limit import rate_limiter
 from backend.app.main import app
 from backend.app.ml.text_classifier import classifier
 from backend.app.services.live_lab import SAFE_SAMPLE_SENTENCES, live_lab_manager
+from backend.app.services.live_lab_db import open_live_lab_session
 from backend.app.services.priority import compute_priority_score
 from backend.app.services.traffic_exposure import resolve_traffic_exposure
 from backend.app.core.config import settings
@@ -65,10 +72,28 @@ def test_live_lab_processing_matches_real_functions():
     assert r_off.status_code == 200
     body_off = r_off.json()
 
+    # Read authoritative severity_weight from DB Category row (never hard-code)
+    from backend.app.db.models import Category
+
+    lab_db = open_live_lab_session()
+    try:
+        cat_row = lab_db.query(Category).filter(Category.id == "cat-pothole").first()
+        assert cat_row is not None
+        pothole_severity = float(cat_row.severity_weight)
+    finally:
+        lab_db.close()
+
     expected_cat, expected_conf = classifier.predict(desc)
-    expected_bd_off = compute_priority_score(severity=0.8, exposure=0.5, corroboration_count=1, recurrence_count=0, age_vs_sla=0.0)
+    expected_bd_off = compute_priority_score(
+        severity=pothole_severity,
+        exposure=0.5,
+        corroboration_count=1,
+        recurrence_count=0,
+        age_vs_sla=0.0,
+    )
     assert body_off["predicted_category"] == expected_cat
     assert body_off["confidence"] == pytest.approx(expected_conf, abs=1e-6)
+    assert body_off["severity"] == pytest.approx(pothole_severity, abs=1e-6)
     assert body_off["exposure"] == 0.5
     assert body_off["exposure_source"] == "static_default"
     assert body_off["total_score"] == expected_bd_off["total_score"]
@@ -92,7 +117,13 @@ def test_live_lab_processing_matches_real_functions():
         fallback_exposure=0.5,
         results_path=settings.TRAFFIC_EXPOSURE_RESULTS_PATH,
     )
-    expected_bd_on = compute_priority_score(severity=0.8, exposure=expected_e, corroboration_count=1, recurrence_count=0, age_vs_sla=0.0)
+    expected_bd_on = compute_priority_score(
+        severity=pothole_severity,
+        exposure=expected_e,
+        corroboration_count=1,
+        recurrence_count=0,
+        age_vs_sla=0.0,
+    )
     assert body_on["exposure_source"] == expected_meta["source"] == "sumo_traffic_grid"
     assert body_on["noise_label"] == expected_meta["noise_label"]
     assert body_on["exposure"] == expected_bd_on["exposure"]
@@ -239,34 +270,90 @@ def test_live_lab_isolation_all_existing_read_endpoints_unchanged_and_reset():
 
 
 def test_live_lab_lifecycle_no_double_stream_and_tab_close_stops():
-    """Starting twice (two tabs) does not double stream; closing last tab pauses stream."""
-    adm_h = {"Authorization": f"Bearer {_login('admin@gba.civic.in', 'admin123')}"}
-    assert client.post("/api/v1/live-lab/reset", headers=adm_h).status_code == 200
+    """
+    Runs on a shared asyncio event loop (matching real uvicorn rather than TestClient's
+    per-request portal teardown): starting twice does not double the stream task, and
+    closing the last subscribed tab stops the stream.
+    """
+    async def _run():
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as ac:
+            tok = (
+                await ac.post("/api/v1/auth/login", json={"email": "admin@gba.civic.in", "password": "admin123"})
+            ).json()["access_token"]
+            adm_h = {"Authorization": f"Bearer {tok}"}
+            assert (await ac.post("/api/v1/live-lab/reset", headers=adm_h)).status_code == 200
 
-    # Register tab-1 & start stream
-    live_lab_manager.subscribe("tab-1")
-    s1 = client.post("/api/v1/live-lab/stream/start", headers=adm_h, json={"seed": 42, "speed": 1.0})
-    assert s1.status_code == 200
-    assert s1.json()["running"] is True
-    assert s1.json()["already_running"] is False
+            # Tab-1 subscribes & starts stream
+            live_lab_manager.subscribe("tab-1")
+            s1 = await ac.post("/api/v1/live-lab/stream/start", headers=adm_h, json={"seed": 42, "speed": 1.0})
+            assert s1.status_code == 200
+            assert s1.json()["running"] is True
+            assert s1.json()["already_running"] is False
+            task_first = live_lab_manager._stream_task
+            assert task_first is not None and not task_first.done()
 
-    # Tab-2 subscribes and starts again -> idempotent, must NOT spawn second stream
-    live_lab_manager.subscribe("tab-2")
-    s2 = client.post("/api/v1/live-lab/stream/start", headers=adm_h, json={"seed": 42, "speed": 1.0})
-    assert s2.status_code == 200
-    assert s2.json()["already_running"] is True
+            # Tab-2 subscribes & calls start again -> must reuse same task (no double stream)
+            live_lab_manager.subscribe("tab-2")
+            s2 = await ac.post("/api/v1/live-lab/stream/start", headers=adm_h, json={"seed": 42, "speed": 1.0})
+            assert s2.status_code == 200
+            assert s2.json()["already_running"] is True
+            assert live_lab_manager._stream_task is task_first
 
-    # Closing tab-1 leaves tab-2 active (stream continues)
-    c1 = client.post("/api/v1/live-lab/stream/tab-closed?tab_id=tab-1", headers=adm_h)
-    assert c1.status_code == 200
-    assert c1.json()["active_subscribers"] == 1
-    assert client.get("/api/v1/live-lab/state", headers=adm_h).json()["running"] is True
+            # Closing tab-1 keeps stream alive for tab-2
+            c1 = await ac.post("/api/v1/live-lab/stream/tab-closed?tab_id=tab-1", headers=adm_h)
+            assert c1.status_code == 200
+            assert c1.json()["active_subscribers"] == 1
+            assert (await ac.get("/api/v1/live-lab/state", headers=adm_h)).json()["running"] is True
 
-    # Closing tab-2 (last tab) automatically stops/pauses stream
-    c2 = client.post("/api/v1/live-lab/stream/tab-closed?tab_id=tab-2", headers=adm_h)
-    assert c2.status_code == 200
-    assert c2.json()["active_subscribers"] == 0
-    assert client.get("/api/v1/live-lab/state", headers=adm_h).json()["running"] is False
+            # Closing last tab stops stream
+            c2 = await ac.post("/api/v1/live-lab/stream/tab-closed?tab_id=tab-2", headers=adm_h)
+            assert c2.status_code == 200
+            assert c2.json()["active_subscribers"] == 0
+            assert (await ac.get("/api/v1/live-lab/state", headers=adm_h)).json()["running"] is False
+            await asyncio.sleep(0.05)
+
+    asyncio.run(_run())
+
+
+def test_live_lab_real_uvicorn_server_double_stream_regression():
+    """Regression test against an actual running HTTP uvicorn server on an ephemeral localhost port."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+
+    config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
+    server = uvicorn.Server(config)
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    try:
+        base = f"http://127.0.0.1:{port}/api/v1"
+        for _ in range(40):
+            try:
+                if httpx.get(f"{base}/health", timeout=0.5).status_code == 200:
+                    break
+            except Exception:
+                time.sleep(0.1)
+
+        tok = httpx.post(f"{base}/auth/login", json={"email": "admin@gba.civic.in", "password": "admin123"}).json()["access_token"]
+        adm_h = {"Authorization": f"Bearer {tok}"}
+        assert httpx.post(f"{base}/live-lab/reset", headers=adm_h).status_code == 200
+
+        live_lab_manager.subscribe("real-tab-1")
+        r1 = httpx.post(f"{base}/live-lab/stream/start", headers=adm_h, json={"seed": 42, "speed": 1.0}).json()
+        live_lab_manager.subscribe("real-tab-2")
+        r2 = httpx.post(f"{base}/live-lab/stream/start", headers=adm_h, json={"seed": 42, "speed": 1.0}).json()
+
+        assert r1["running"] is True and r1["already_running"] is False
+        assert r2["running"] is True and r2["already_running"] is True
+
+        httpx.post(f"{base}/live-lab/stream/tab-closed?tab_id=real-tab-1", headers=adm_h)
+        assert httpx.get(f"{base}/live-lab/state", headers=adm_h).json()["running"] is True
+        httpx.post(f"{base}/live-lab/stream/tab-closed?tab_id=real-tab-2", headers=adm_h)
+        assert httpx.get(f"{base}/live-lab/state", headers=adm_h).json()["running"] is False
+    finally:
+        server.should_exit = True
+        thread.join(timeout=5)
 
 
 def test_live_lab_rate_limit_and_no_ranking_keys():

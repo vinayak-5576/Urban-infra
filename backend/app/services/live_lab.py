@@ -639,6 +639,10 @@ class LiveLabManager:
                 await asyncio.sleep(max(0.1, interval - 0.50))
         except asyncio.CancelledError:
             pass
+        finally:
+            if self._stream_task is asyncio.current_task():
+                self._running = False
+                self._stream_task = None
 
     async def start_stream(self, seed: int, speed: float, actor_user_id: str) -> Dict[str, Any]:
         async with self._lock:
