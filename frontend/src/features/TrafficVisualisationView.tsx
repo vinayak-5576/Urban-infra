@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import {
   Activity,
   AlertTriangle,
@@ -87,17 +88,20 @@ const CorridorMapPane: React.FC<CorridorMapPaneProps> = ({
     let errCount = 0;
     tileLayer.on('tileerror', () => {
       errCount += 1;
-      if (errCount >= 2) {
+      if (errCount >= 1) {
+        tileLayer.setOpacity(0);
         setTilesOffline(true);
       }
     });
     tileLayer.on('tileload', () => {
       errCount = 0;
+      tileLayer.setOpacity(1);
       setTilesOffline(false);
     });
     tileLayer.addTo(map);
 
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      tileLayer.setOpacity(0);
       setTilesOffline(true);
     }
 
