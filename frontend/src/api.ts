@@ -300,8 +300,10 @@ export const api = {
   async getLiveLabState(): Promise<LiveLabState> {
     const res = await fetch(`${API_BASE}/live-lab/state`, { headers: getHeaders() });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load Live Lab state'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to load Live Lab state'));
     }
     return res.json();
   },
@@ -309,8 +311,10 @@ export const api = {
   async getLiveLabNetworkInfo(): Promise<LiveLabNetworkInfo> {
     const res = await fetch(`${API_BASE}/live-lab/network-info`, { headers: getHeaders() });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load Live Lab network info'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to load Live Lab network info'));
     }
     return res.json();
   },
@@ -322,8 +326,10 @@ export const api = {
       body: JSON.stringify({ seed, speed })
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to start stream'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to start stream'));
     }
     return res.json();
   },
@@ -334,8 +340,10 @@ export const api = {
       headers: getHeaders()
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to pause stream'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to pause stream'));
     }
     return res.json();
   },
@@ -346,8 +354,10 @@ export const api = {
       headers: getHeaders()
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to step pipeline'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to step pipeline'));
     }
     return res.json();
   },
@@ -359,8 +369,10 @@ export const api = {
       body: JSON.stringify(cfg)
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to update Live Lab config'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to update Live Lab config'));
     }
     return res.json();
   },
@@ -377,8 +389,10 @@ export const api = {
       body: JSON.stringify(payload)
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to submit Live Lab report'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to submit Live Lab report'));
     }
     return res.json();
   },
@@ -389,8 +403,10 @@ export const api = {
       headers: getHeaders()
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => null);
-      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to reset Live Lab'));
+      const txt = await res.text().catch(() => '');
+      let err: any = null;
+      try { err = JSON.parse(txt); } catch {}
+      throw new ApiHttpError(res.status, parseErrorMessage(err, txt || 'Failed to reset Live Lab'));
     }
     return res.json();
   }

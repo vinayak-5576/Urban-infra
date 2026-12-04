@@ -371,13 +371,16 @@ export const LiveLabView: React.FC<LiveLabViewProps> = ({ currentUser, categorie
     };
   }, [isAuthorizedRole]);
 
+  const formatApiError = (err: any, fallback: string) =>
+    err instanceof ApiHttpError ? `HTTP ${err.status}: ${err.message}` : err?.message || fallback;
+
   const handleToggleExposure = async () => {
     const next = !exposureEnabled;
     try {
       await api.updateLiveLabConfig({ traffic_exposure_enabled: next });
       setExposureEnabled(next);
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Failed to update traffic exposure toggle');
+      setErrorMsg(formatApiError(err, 'Failed to update traffic exposure toggle'));
     }
   };
 
@@ -403,7 +406,7 @@ export const LiveLabView: React.FC<LiveLabViewProps> = ({ currentUser, categorie
       );
       setManualDesc('');
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Manual report submission failed');
+      setErrorMsg(formatApiError(err, 'Manual report submission failed'));
     } finally {
       setManualSubmitting(false);
     }
@@ -483,14 +486,14 @@ export const LiveLabView: React.FC<LiveLabViewProps> = ({ currentUser, categorie
             {!running ? (
               <button
                 className="btn btn-sm btn-primary"
-                onClick={() => api.startLiveLabStream(2024, speed).catch((e) => setErrorMsg(e.message))}
+                onClick={() => api.startLiveLabStream(2024, speed).catch((e) => setErrorMsg(formatApiError(e, 'Failed to start stream')))}
               >
                 <Play size={14} /> Start Stream
               </button>
             ) : (
               <button
                 className="btn btn-sm btn-secondary"
-                onClick={() => api.pauseLiveLabStream().catch((e) => setErrorMsg(e.message))}
+                onClick={() => api.pauseLiveLabStream().catch((e) => setErrorMsg(formatApiError(e, 'Failed to pause stream')))}
               >
                 <Pause size={14} /> Pause Stream
               </button>
@@ -499,7 +502,10 @@ export const LiveLabView: React.FC<LiveLabViewProps> = ({ currentUser, categorie
             <button
               className="btn btn-sm btn-secondary"
               disabled={running}
-              onClick={() => api.stepLiveLabPipeline().catch((e) => setErrorMsg(e.message))}
+              onClick={() => {
+                setErrorMsg(null);
+                api.stepLiveLabPipeline().catch((e) => setErrorMsg(formatApiError(e, 'Failed to step pipeline')));
+              }}
               title="Advance exactly one pipeline event stage (received -> classified -> linked -> priority -> queue)"
             >
               <StepForward size={14} /> Step Mode
@@ -518,7 +524,7 @@ export const LiveLabView: React.FC<LiveLabViewProps> = ({ currentUser, categorie
                   className={`btn btn-sm ${speed === sp.val ? 'btn-primary' : 'btn-secondary'}`}
                   onClick={() => {
                     setSpeed(sp.val);
-                    api.updateLiveLabConfig({ speed: sp.val }).catch((e) => setErrorMsg(e.message));
+                    api.updateLiveLabConfig({ speed: sp.val }).catch((e) => setErrorMsg(formatApiError(e, 'Failed to update speed')));
                   }}
                 >
                   {sp.label}
@@ -545,7 +551,7 @@ export const LiveLabView: React.FC<LiveLabViewProps> = ({ currentUser, categorie
                     try {
                       await api.resetLiveLab();
                     } catch (e: any) {
-                      setErrorMsg(e.message);
+                      setErrorMsg(formatApiError(e, 'Failed to reset Live Lab'));
                     }
                   }}
                 >

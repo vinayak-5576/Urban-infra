@@ -382,3 +382,79 @@ def test_live_lab_rate_limit_and_no_ranking_keys():
     state_json = json.dumps(client.get("/api/v1/live-lab/state", headers=adm_h).json()).lower()
     for forbidden in ("ward_rank", "officer_rank", "worker_rank", "leaderboard"):
         assert forbidden not in state_json
+
+
+def test_live_lab_cold_schema_pool_reuse_step_x5_and_error_json(monkeypatch):
+    """
+    Reproduces the Docker container cold-startup path:
+    1. Drops live_lab schema and disposes the engine pool so no initialized connection exists.
+    2. Checks out & rolls back multiple concurrent connections (simulating read-only requests).
+    3. Verifies search_path stays 'live_lab, public' on every pooled connection.
+    4. Runs POST /stream/step x 10 (two full 5-stage reports via HTTP) without InvalidRequestError.
+    5. Verifies unexpected pipeline errors return structured JSON detail (never empty 500).
+    """
+    from sqlalchemy import text
+    import backend.app.db.session as db_session
+    import backend.app.services.live_lab_db as live_lab_db
+
+    adm_h = {"Authorization": f"Bearer {_login('admin@gba.civic.in', 'admin123')}"}
+    public_issues_before = client.get("/api/v1/issues").json()
+
+    # Drop live_lab & cold-reset engine pool exactly as on a brand new Docker startup
+    if live_lab_db._live_lab_engine is not None:
+        live_lab_db._live_lab_engine.dispose()
+    live_lab_db._live_lab_engine = None
+    live_lab_db._LiveLabSessionLocal = None
+    live_lab_db._cached_url = None
+    live_lab_db._schema_initialized_for_url = None
+
+    with db_session.engine.begin() as conn:
+        conn.execute(text("DROP SCHEMA IF EXISTS live_lab CASCADE"))
+
+    # Trigger startup schema creation through real HTTP API
+    live_lab_manager._pending = None
+    live_lab_manager._seq = 0
+    live_lab_manager._events_emitted = 0
+    live_lab_manager._processing_log.clear()
+    st_init = client.get("/api/v1/live-lab/state", headers=adm_h)
+    assert st_init.status_code == 200
+
+    # Open 3 simultaneous pooled connections and close without commit (forces rollback on checkin)
+    eng, _ = live_lab_db._get_engine_and_sessionmaker()
+    conns = [eng.connect() for _ in range(3)]
+    for c in conns:
+        assert "live_lab" in c.execute(text("SHOW search_path")).scalar()
+    for c in conns:
+        c.close()
+
+    # Reused pooled connections must still keep search_path = live_lab, public
+    for _ in range(3):
+        with eng.connect() as c_reused:
+            assert "live_lab" in c_reused.execute(text("SHOW search_path")).scalar()
+
+    # Run 10 sequential Step Mode HTTP requests (2 full 5-stage reports) across pooled connections
+    expected_cycle = [
+        "report_received",
+        "report_classified",
+        "issue_linked_or_created",
+        "priority_scored",
+        "queue_reordered",
+    ]
+    for step_idx in range(10):
+        r_step = client.post("/api/v1/live-lab/stream/step", headers=adm_h)
+        assert r_step.status_code == 200, f"Step {step_idx} failed: {r_step.text}"
+        assert r_step.json()["stage_emitted"] == expected_cycle[step_idx % 5]
+
+    st_after = client.get("/api/v1/live-lab/state", headers=adm_h).json()
+    assert st_after["kpis"]["total_reports"] == 2
+    assert st_after["kpis"]["open_issues"] >= 1
+    assert client.get("/api/v1/issues").json() == public_issues_before
+
+    # Verify unexpected errors return structured JSON {"detail": ...}, never empty/plain 500
+    async def _boom(*_args, **_kwargs):
+        raise RuntimeError("simulated db failure")
+
+    monkeypatch.setattr(live_lab_manager, "step_once", _boom)
+    r_err = client.post("/api/v1/live-lab/stream/step", headers=adm_h)
+    assert r_err.status_code == 500
+    assert "simulated db failure" in r_err.json()["detail"]

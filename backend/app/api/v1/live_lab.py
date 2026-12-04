@@ -1,7 +1,8 @@
 import asyncio
+import logging
 from typing import Optional
 import uuid
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import StreamingResponse
 from backend.app.core.deps import require_roles
 from backend.app.core.rate_limit import rate_limiter
@@ -17,6 +18,7 @@ from backend.app.schemas.live_lab import (
 )
 from backend.app.services.live_lab import live_lab_manager
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/live-lab", tags=["Live Lab (Stage S8)"])
 
 _ALLOWED_ROLES = ["zone_head", "admin"]
@@ -91,7 +93,16 @@ async def start_live_lab_stream(
     current_user: User = Depends(require_roles(_ALLOWED_ROLES)),
 ):
     rate_limiter.check_and_record("live_lab_stream", _actor_key(request, current_user), limit=30, window_seconds=60.0)
-    return await live_lab_manager.start_stream(seed=payload.seed, speed=payload.speed, actor_user_id=current_user.id)
+    try:
+        return await live_lab_manager.start_stream(seed=payload.seed, speed=payload.speed, actor_user_id=current_user.id)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Live Lab start_stream error")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Live Lab pipeline error ({type(exc).__name__}): {exc}",
+        ) from exc
 
 
 @router.post("/stream/pause")
@@ -118,7 +129,16 @@ async def step_live_lab_pipeline(
     current_user: User = Depends(require_roles(_ALLOWED_ROLES)),
 ):
     rate_limiter.check_and_record("live_lab_stream", _actor_key(request, current_user), limit=60, window_seconds=60.0)
-    return await live_lab_manager.step_once(actor_user_id=current_user.id)
+    try:
+        return await live_lab_manager.step_once(actor_user_id=current_user.id)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Live Lab step_once error")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Live Lab pipeline error ({type(exc).__name__}): {exc}",
+        ) from exc
 
 
 @router.post("/stream/config")
@@ -141,13 +161,22 @@ async def submit_live_lab_manual_report(
     current_user: User = Depends(require_roles(_ALLOWED_ROLES)),
 ):
     rate_limiter.check_and_record("live_lab_input", _actor_key(request, current_user), limit=15, window_seconds=60.0)
-    return await live_lab_manager.process_manual_report(
-        description=payload.description,
-        category_id=payload.category_id,
-        latitude=payload.latitude,
-        longitude=payload.longitude,
-        actor_user_id=current_user.id,
-    )
+    try:
+        return await live_lab_manager.process_manual_report(
+            description=payload.description,
+            category_id=payload.category_id,
+            latitude=payload.latitude,
+            longitude=payload.longitude,
+            actor_user_id=current_user.id,
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Live Lab submit_manual_report error")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Live Lab pipeline error ({type(exc).__name__}): {exc}",
+        ) from exc
 
 
 @router.post("/reset")
@@ -156,4 +185,13 @@ async def reset_live_lab(
     current_user: User = Depends(require_roles(_ALLOWED_ROLES)),
 ):
     rate_limiter.check_and_record("live_lab_stream", _actor_key(request, current_user), limit=15, window_seconds=60.0)
-    return await live_lab_manager.reset()
+    try:
+        return await live_lab_manager.reset()
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Live Lab reset error")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Live Lab pipeline error ({type(exc).__name__}): {exc}",
+        ) from exc
