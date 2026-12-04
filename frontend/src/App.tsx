@@ -9,6 +9,7 @@ import { OfficerQueue } from './features/OfficerQueue';
 import { AnalyticsDashboard } from './features/AnalyticsDashboard';
 import { ZoneComparisonView } from './features/ZoneComparisonView';
 import { ScenarioResultsView } from './features/ScenarioResultsView';
+import { TrafficVisualisationView } from './features/TrafficVisualisationView';
 import { api, getStoredUser, clearAuth, setAuthToken } from './api';
 import { User, Zone, Category, Issue, Report, AnalyticsSummary, DemoPersona, ZonePerformance } from './types';
 
@@ -167,6 +168,13 @@ export const App: React.FC = () => {
 
         {activeTab === 'scenario_results' && (
           <ScenarioResultsView
+            currentUser={currentUser}
+            onLoginClick={() => setIsAuthModalOpen(true)}
+          />
+        )}
+
+        {activeTab === 'traffic_viz' && (
+          <TrafficVisualisationView
             currentUser={currentUser}
             onLoginClick={() => setIsAuthModalOpen(true)}
           />

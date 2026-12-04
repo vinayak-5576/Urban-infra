@@ -41,6 +41,7 @@ services:
       - ./validation/results:/app/validation/results:ro
       - ./simulation/traffic/results:/app/simulation/traffic/results:ro
       - ./simulation/governance/results:/app/simulation/governance/results:ro
+      - ./simulation/viz/results:/app/simulation/viz/results:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/v1/health || exit 1"]
       interval: 5s

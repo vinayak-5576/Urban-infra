@@ -8,7 +8,8 @@ import {
   ZoneComparisonResponse,
   ValidationScenarioResults,
   TrafficScenarioResults,
-  GovernanceScenarioResults
+  GovernanceScenarioResults,
+  TrafficVizBundle
 } from './types';
 
 export class ApiHttpError extends Error {
@@ -274,6 +275,18 @@ export const api = {
     if (!res.ok) {
       const err = await res.json().catch(() => null);
       throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load governance scenario results'));
+    }
+    return res.json();
+  },
+
+  // Traffic Visualisation (Stage S7a read-only, zone_head/admin only)
+  async getTrafficVizBundle(pairKey: 'pair_a' | 'pair_b'): Promise<TrafficVizBundle> {
+    const res = await fetch(`${API_BASE}/traffic-viz/${pairKey}`, {
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, `Failed to load traffic visualisation (${pairKey})`));
     }
     return res.json();
   }

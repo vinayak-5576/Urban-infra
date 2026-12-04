@@ -6,9 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from backend.app.core.config import settings
 from backend.app.db.session import engine, Base
-from backend.app.api.v1 import auth, zones, reports, issues, analytics, scenario_results
+from backend.app.api.v1 import auth, zones, reports, issues, analytics, scenario_results, traffic_viz
 from backend.app.ml.text_classifier import classifier
 from backend.app.services.scenario_results import check_scenario_results_health
+from backend.app.services.traffic_viz import check_traffic_viz_health
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +27,14 @@ async def lifespan(_app: FastAPI):
             if not v["available"]
         ]
         logger.warning("Scenario results unavailable on startup: %s", ", ".join(missing_keys))
+    viz_health = check_traffic_viz_health()
+    if not viz_health["all_available"]:
+        missing_viz = [
+            f"{k}:{v['error']}"
+            for k, v in viz_health["files"].items()
+            if not v["available"]
+        ]
+        logger.warning("Traffic viz results unavailable on startup: %s", ", ".join(missing_viz))
     yield
 
 
@@ -58,6 +67,7 @@ app.include_router(reports.router, prefix="/api/v1")
 app.include_router(issues.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
 app.include_router(scenario_results.router, prefix="/api/v1")
+app.include_router(traffic_viz.router, prefix="/api/v1")
 
 @app.get("/api/v1/health", tags=["System"])
 def health_check():
@@ -73,6 +83,7 @@ def health_check():
         },
         "synthetic_banner_enabled": settings.ENABLE_SYNTHETIC_DATA_BANNER,
         "scenario_results": scenario_health,
+        "traffic_viz": check_traffic_viz_health(),
     }
 
 if __name__ == "__main__":

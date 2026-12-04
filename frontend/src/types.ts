@@ -391,4 +391,107 @@ export interface GovernanceScenarioResults {
   dispute_loop_note: string;
 }
 
+// Stage S7a: Traffic Visualisation (simulated SUMO replay bundles)
+export interface TrafficVizMetadata {
+  pair_id: string;
+  title: string;
+  label: string;
+  git_commit?: string | null;
+  net_file_sha256?: string | null;
+  seed_rule: string;
+  max_bin_vs_meas_mismatch_veh_h: number;
+  max_replay_vs_stored_mismatch_veh_h?: number | null;
+}
+
+export interface CorridorEdgeGeometry {
+  length_m: number;
+  lanes: number;
+  free_flow_kmh: number;
+  coords: [number, number][];
+}
+
+export interface TrafficVizLandmark {
+  id: string;
+  label: string;
+  lat: number;
+  lon: number;
+  pairs: string[];
+}
+
+export interface TrafficVizCorridor {
+  edge_ids: string[];
+  edges: Record<string, CorridorEdgeGeometry>;
+  landmarks: TrafficVizLandmark[];
+}
+
+export interface TrafficVizSideSeries {
+  scenario_key: string;
+  title: string;
+  stored_meas_window_veh_h: number;
+  replay_meas_window_veh_h: number;
+  sum_bins_meas_window_veh_h: number;
+  bin_vs_meas_mismatch_veh_h: number;
+  longest_queue_veh_est_stored?: number | null;
+  itpl_insertion_delay_veh_hrs?: number | null;
+  cum_delay_veh_h: number[];
+  bin_delay_veh_h: number[];
+  mean_speed_kmh: (number | null)[];
+  longest_queue_m: number[];
+  edge_speeds_kmh: (number | null)[][];
+}
+
+export interface TrafficVizSeedRun {
+  seed: number;
+  tag: string;
+  frequency_label: string;
+  bin_seconds: number;
+  meas_window_end_s: number;
+  bins_end_s: number[];
+  left: TrafficVizSideSeries;
+  right: TrafficVizSideSeries;
+}
+
+export interface TrafficVizSeedOption {
+  seed: number;
+  tag: string;
+  frequency_label: string;
+}
+
+export interface TrafficVizTenSeedSummary {
+  n_seeds: number;
+  source_file: string;
+  metric_label: string;
+  median_delta_veh_h: number;
+  mean_delta_veh_h: number;
+  ci_95: number[];
+  positive_seed_count: number;
+  negative_seed_count: number;
+  sign_test_p: number;
+  wilcoxon_p: number;
+  w025_mean_delta_veh_h?: number | null;
+  w025_ci_95?: number[] | null;
+  w025_positive_seed_count?: number | null;
+  w025_breakeven_w?: number | null;
+  queue_note: string;
+  distribution_note: string;
+}
+
+export interface TrafficVizVariant {
+  variant_id: string;
+  label: string;
+  caveat_badge?: string | null;
+  s5_conclusion_note?: string | null;
+  default_seed: number;
+  ten_seed_summary: TrafficVizTenSeedSummary;
+  seed_options: TrafficVizSeedOption[];
+  seeds: Record<string, TrafficVizSeedRun>;
+}
+
+export interface TrafficVizBundle {
+  metadata: TrafficVizMetadata;
+  corridor: TrafficVizCorridor;
+  variants: TrafficVizVariant[];
+}
+
+
 

@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     VALIDATION_RESULTS_PATH: str = os.path.join(_REPO_ROOT, "validation", "results", "metrics_summary.json")
     TRAFFIC_GRID_RESULTS_PATH: str = os.path.join(_REPO_ROOT, "simulation", "traffic", "results", "s3_grid_results.json")
     GOVERNANCE_RESULTS_PATH: str = os.path.join(_REPO_ROOT, "simulation", "governance", "results", "s4_governance_results.json")
+    TRAFFIC_VIZ_PAIR_A_PATH: str = os.path.join(_REPO_ROOT, "simulation", "viz", "results", "pair_a_disruption.json")
+    TRAFFIC_VIZ_PAIR_B_PATH: str = os.path.join(_REPO_ROOT, "simulation", "viz", "results", "pair_b_stagger.json")
 
     @property
     def cors_origin_list(self) -> List[str]:

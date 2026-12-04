@@ -20,6 +20,7 @@ COPY alembic.ini ./alembic.ini
 COPY validation/results ./validation/results
 COPY simulation/traffic/results ./simulation/traffic/results
 COPY simulation/governance/results ./simulation/governance/results
+COPY simulation/viz/results ./simulation/viz/results
 
 EXPOSE 8000
 
