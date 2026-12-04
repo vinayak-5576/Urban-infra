@@ -1,7 +1,7 @@
 import React from 'react';
 import { User } from '../types';
 import { api, setAuthToken } from '../api';
-import { MapPin, AlertTriangle, ClipboardList, Shield, BarChart3, UserCheck, LogOut, LogIn, Layers, FlaskConical, Activity } from 'lucide-react';
+import { MapPin, AlertTriangle, ClipboardList, Shield, BarChart3, UserCheck, LogOut, LogIn, Layers, FlaskConical, Activity, Radio } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
@@ -141,6 +141,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setActiveTab('traffic_viz')}
           >
             <Activity size={15} /> Traffic Visualisation
+          </button>
+          <button
+            className={`btn btn-sm ${activeTab === 'live_lab' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setActiveTab('live_lab')}
+          >
+            <Radio size={15} /> Live Lab
           </button>
         </div>
 

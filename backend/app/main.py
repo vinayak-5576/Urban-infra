@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from backend.app.core.config import settings
 from backend.app.db.session import engine, Base
-from backend.app.api.v1 import auth, zones, reports, issues, analytics, scenario_results, traffic_viz
+from backend.app.api.v1 import auth, zones, reports, issues, analytics, scenario_results, traffic_viz, live_lab
 from backend.app.ml.text_classifier import classifier
 from backend.app.services.scenario_results import check_scenario_results_health
 from backend.app.services.traffic_viz import check_traffic_viz_health
@@ -68,6 +68,7 @@ app.include_router(issues.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
 app.include_router(scenario_results.router, prefix="/api/v1")
 app.include_router(traffic_viz.router, prefix="/api/v1")
+app.include_router(live_lab.router, prefix="/api/v1")
 
 @app.get("/api/v1/health", tags=["System"])
 def health_check():

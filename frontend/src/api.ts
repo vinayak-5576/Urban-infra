@@ -9,7 +9,10 @@ import {
   ValidationScenarioResults,
   TrafficScenarioResults,
   GovernanceScenarioResults,
-  TrafficVizBundle
+  TrafficVizBundle,
+  LiveLabState,
+  LiveLabProcessingEntry,
+  LiveLabNetworkInfo
 } from './types';
 
 export class ApiHttpError extends Error {
@@ -20,7 +23,9 @@ export class ApiHttpError extends Error {
   }
 }
 
-const API_BASE = 'http://127.0.0.1:8000/api/v1';
+export const API_BASE =
+  (import.meta as any).env?.VITE_API_BASE_URL ||
+  `http://${typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : '127.0.0.1'}:8000/api/v1`;
 
 export const getFileUrl = (storagePath?: string): string => {
   if (!storagePath) return '';
@@ -287,6 +292,105 @@ export const api = {
     if (!res.ok) {
       const err = await res.json().catch(() => null);
       throw new ApiHttpError(res.status, parseErrorMessage(err, `Failed to load traffic visualisation (${pairKey})`));
+    }
+    return res.json();
+  },
+
+  // Live Lab (Stage S8 isolated pipeline, zone_head/admin only)
+  async getLiveLabState(): Promise<LiveLabState> {
+    const res = await fetch(`${API_BASE}/live-lab/state`, { headers: getHeaders() });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load Live Lab state'));
+    }
+    return res.json();
+  },
+
+  async getLiveLabNetworkInfo(): Promise<LiveLabNetworkInfo> {
+    const res = await fetch(`${API_BASE}/live-lab/network-info`, { headers: getHeaders() });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to load Live Lab network info'));
+    }
+    return res.json();
+  },
+
+  async startLiveLabStream(seed = 2024, speed = 1.0): Promise<any> {
+    const res = await fetch(`${API_BASE}/live-lab/stream/start`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify({ seed, speed })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to start stream'));
+    }
+    return res.json();
+  },
+
+  async pauseLiveLabStream(): Promise<any> {
+    const res = await fetch(`${API_BASE}/live-lab/stream/pause`, {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to pause stream'));
+    }
+    return res.json();
+  },
+
+  async stepLiveLabPipeline(): Promise<any> {
+    const res = await fetch(`${API_BASE}/live-lab/stream/step`, {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to step pipeline'));
+    }
+    return res.json();
+  },
+
+  async updateLiveLabConfig(cfg: { speed?: number; traffic_exposure_enabled?: boolean }): Promise<any> {
+    const res = await fetch(`${API_BASE}/live-lab/stream/config`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(cfg)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to update Live Lab config'));
+    }
+    return res.json();
+  },
+
+  async submitLiveLabReport(payload: {
+    description: string;
+    category_id: string;
+    latitude: number;
+    longitude: number;
+  }): Promise<LiveLabProcessingEntry> {
+    const res = await fetch(`${API_BASE}/live-lab/reports`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to submit Live Lab report'));
+    }
+    return res.json();
+  },
+
+  async resetLiveLab(): Promise<any> {
+    const res = await fetch(`${API_BASE}/live-lab/reset`, {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => null);
+      throw new ApiHttpError(res.status, parseErrorMessage(err, 'Failed to reset Live Lab'));
     }
     return res.json();
   }

@@ -10,12 +10,22 @@ import { AnalyticsDashboard } from './features/AnalyticsDashboard';
 import { ZoneComparisonView } from './features/ZoneComparisonView';
 import { ScenarioResultsView } from './features/ScenarioResultsView';
 import { TrafficVisualisationView } from './features/TrafficVisualisationView';
+import { LiveLabView } from './features/LiveLabView';
 import { api, getStoredUser, clearAuth, setAuthToken } from './api';
 import { User, Zone, Category, Issue, Report, AnalyticsSummary, DemoPersona, ZonePerformance } from './types';
 
 export const App: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<User | null>(getStoredUser());
-  const [activeTab, setActiveTab] = useState<string>('city_map');
+  const initialTab = (() => {
+    if (typeof window !== 'undefined') {
+      const qTab = new URLSearchParams(window.location.search).get('tab');
+      if (qTab && ['city_map', 'report', 'my_reports', 'officer_queue', 'analytics', 'zone_comparison', 'scenario_results', 'traffic_viz', 'live_lab'].includes(qTab)) {
+        return qTab;
+      }
+    }
+    return 'city_map';
+  })();
+  const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isPersonaDrawerOpen, setIsPersonaDrawerOpen] = useState(false);
   const [selectedZoneFilter, setSelectedZoneFilter] = useState<string | undefined>(undefined);
@@ -176,6 +186,14 @@ export const App: React.FC = () => {
         {activeTab === 'traffic_viz' && (
           <TrafficVisualisationView
             currentUser={currentUser}
+            onLoginClick={() => setIsAuthModalOpen(true)}
+          />
+        )}
+
+        {activeTab === 'live_lab' && (
+          <LiveLabView
+            currentUser={currentUser}
+            categories={categories}
             onLoginClick={() => setIsAuthModalOpen(true)}
           />
         )}

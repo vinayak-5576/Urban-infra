@@ -493,5 +493,95 @@ export interface TrafficVizBundle {
   variants: TrafficVizVariant[];
 }
 
+// Stage S8: Live Lab Pipeline Types
+export interface LiveLabKpis {
+  open_issues: number;
+  merged_reports: number;
+  total_reports: number;
+  median_priority?: number | null;
+}
+
+export interface LiveLabQueueItem {
+  issue_id: string;
+  category_id: string;
+  zone_id: string;
+  department_id: string;
+  status: string;
+  latitude: number;
+  longitude: number;
+  report_count: number;
+  priority_score: number;
+  severity: number;
+  exposure: number;
+  corroboration: number;
+  recurrence: number;
+  age_vs_sla: number;
+  exposure_source: string;
+  noise_label?: string | null;
+}
+
+export interface LiveLabProcessingEntry {
+  seq: number;
+  timestamp: string;
+  report_id: string;
+  issue_id: string;
+  source: 'simulated_stream' | 'manual_input';
+  source_label: string;
+  description: string;
+  category_user_id: string;
+  predicted_category?: string | null;
+  confidence: number;
+  abstained: boolean;
+  classification_label: string;
+  action: 'created' | 'merged';
+  merge_distance_m?: number | null;
+  corroboration_count: number;
+  zone_id: string;
+  latitude: number;
+  longitude: number;
+  severity: number;
+  exposure: number;
+  corroboration: number;
+  recurrence: number;
+  age_vs_sla: number;
+  total_score: number;
+  exposure_source: string;
+  noise_label?: string | null;
+  traffic_exposure_enabled: boolean;
+}
+
+export interface LiveLabSampleSentence {
+  id: string;
+  label: string;
+  description: string;
+  category_id: string;
+  expected_behavior: string;
+}
+
+export interface LiveLabNetworkInfo {
+  detected_ips: string[];
+  recommended_port: number;
+  https_gps_note: string;
+  firewall_command: string;
+}
+
+export interface LiveLabState {
+  isolation_mode: string;
+  running: boolean;
+  speed: number;
+  default_rate_seconds: number;
+  traffic_exposure_enabled: boolean;
+  events_emitted: number;
+  event_cap: number;
+  active_subscribers: number;
+  pending_step_stage?: string | null;
+  honesty_notice: string;
+  kpis: LiveLabKpis;
+  queue: LiveLabQueueItem[];
+  processing_log: LiveLabProcessingEntry[];
+  sample_sentences: LiveLabSampleSentence[];
+}
+
+
 
 

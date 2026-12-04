@@ -16,7 +16,8 @@ def link_or_create_issue(
     zone_id: str,
     latitude: float,
     longitude: float,
-    is_synthetic: bool = False
+    is_synthetic: bool = False,
+    traffic_exposure_enabled: Optional[bool] = None,
 ) -> Tuple[Issue, bool]:
     """
     Checks for open issues within spatial deduplication radius using GeoService candidate search.
@@ -52,9 +53,14 @@ def link_or_create_issue(
         # Link to existing issue! Update corroboration and priority
         closest_issue.report_count += 1
 
+        use_traffic_exposure = (
+            settings.ENABLE_TRAFFIC_EXPOSURE
+            if traffic_exposure_enabled is None
+            else traffic_exposure_enabled
+        )
         exposure_val = 0.5
         exposure_meta = {"source": "static_default", "traffic_exposure_enabled": False}
-        if settings.ENABLE_TRAFFIC_EXPOSURE:
+        if use_traffic_exposure:
             exposure_val, exposure_meta = resolve_traffic_exposure(
                 latitude=latitude,
                 longitude=longitude,
@@ -85,9 +91,14 @@ def link_or_create_issue(
     ack_due = now + timedelta(hours=category.sla_ack_hours)
     resolve_due = now + timedelta(hours=category.sla_resolve_hours)
 
+    use_traffic_exposure = (
+        settings.ENABLE_TRAFFIC_EXPOSURE
+        if traffic_exposure_enabled is None
+        else traffic_exposure_enabled
+    )
     exposure_val = 0.5
     exposure_meta = {"source": "static_default", "traffic_exposure_enabled": False}
-    if settings.ENABLE_TRAFFIC_EXPOSURE:
+    if use_traffic_exposure:
         exposure_val, exposure_meta = resolve_traffic_exposure(
             latitude=latitude,
             longitude=longitude,

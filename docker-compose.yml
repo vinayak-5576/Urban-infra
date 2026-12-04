@@ -41,6 +41,7 @@ services:
       - ./validation/results:/app/validation/results:ro
       - ./simulation/traffic/results:/app/simulation/traffic/results:ro
       - ./simulation/governance/results:/app/simulation/governance/results:ro
+      - ./simulation/governance/data:/app/simulation/governance/data:ro
       - ./simulation/viz/results:/app/simulation/viz/results:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/v1/health || exit 1"]
@@ -57,7 +58,8 @@ services:
     depends_on:
       - api
     environment:
-      VITE_API_BASE_URL: http://localhost:8000/api/v1
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+      VITE_API_PROXY_TARGET: http://api:8000
     ports:
       - "5173:5173"
     volumes:
