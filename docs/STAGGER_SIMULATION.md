@@ -27,14 +27,20 @@
 
 ---
 
-## 2. Direct Finding at `w = 0.25` Across All 54 `(world, pulse, c, wave_policy)` Comparisons
+## 2. Finding at `w = 0.25` & Exclusion of ITPL Insertion Delay (`departDelay`)
 
-**Yes** — `5` / `54` wave-policy comparisons beat `no_stagger` on `System Time Index(w=0.25)` with paired 95% CI excluding zero:
-- `world_p_peaked_5m`, `pulse=600`, `c=40 veh/min`, `fixed_3wave_even`: diff = **-10.69 veh-h** 95% CI `[-14.85, -6.53]` (Sign $p=0.0020$, Wilc $p=0.0020$, break-even $w^*=0.3192`)
-- `world_p_peaked_5m`, `pulse=600`, `c=40 veh/min`, `flex_60_2wave_shift`: diff = **-15.30 veh-h** 95% CI `[-19.11, -11.50]` (Sign $p=0.0020$, Wilc $p=0.0020$, break-even $w^*=0.363`)
-- `world_p_peaked_5m`, `pulse=600`, `c=40 veh/min`, `smoothed_3wave_even`: diff = **-32.06 veh-h** 95% CI `[-36.10, -28.02]` (Sign $p=0.0020$, Wilc $p=0.0020$, break-even $w^*=0.5047`)
-- `world_p_peaked_5m`, `pulse=450`, `c=40 veh/min`, `smoothed_3wave_even`: diff = **-8.69 veh-h** 95% CI `[-12.05, -5.33]` (Sign $p=0.0020$, Wilc $p=0.0020$, break-even $w^*=0.3303`)
-- `world_s_spread_30m`, `pulse=600`, `c=40 veh/min`, `smoothed_3wave_even`: diff = **-5.35 veh-h** 95% CI `[-8.80, -1.89]` (Sign $p=0.0215$, Wilc $p=0.0137$, break-even $w^*=0.3055`)
+Wave policies help **only at the highest tested gate capacity (`c = 40 veh/min`)**, where SUMO edge insertion also bottlenecks the short (`109.7 m`) gate approach (`17.49 veh-h` of insertion delay for `no_stagger` at `P=600` in World P and `1.61 veh-h` in World S). At **`c = 10` and `c = 20 veh/min`**, the explicit gate queue already meters departures into the public road network and **none (`0 / 36`) of the wave policies beats `no_stagger` at `w = 0.25`** (`break-even w* <= 0.067`). Note that **`54` policy comparisons across `5` wait weights (`270` cells) were tested with no multiple-comparison correction**, gate capacity **`c` is an explicit ASSUMPTION**, and **traffic routing is static (`DUAROUTER`)** without dynamic route diversion.
+
+### Paired `w = 0.25` Advantage Cells (`c = 40 veh/min`, Including vs Excluding ITPL Insertion Delay)
+Across all 54 comparisons, 5 `c = 40` cells showed negative paired differences at `w = 0.25` when `itpl_insertion_delay` was included. Re-computing `System Time Index(w)` **excluding ITPL SUMO insertion delay (`itpl_on_net_travel` only)** from the exact same 10 deterministic paired seeds (`42..51`) yields **`3 / 5` surviving on t-95% CI** (and **only `1 / 5` (`World P, P=600, smoothed_3wave_even`) remaining cleanly significant on both Sign and Wilcoxon $p < 0.05$**):
+
+| World | Pulse | `c` | Policy | `no_stagger` Excl Ins (`w=0/0.1/0.25/0.5/1.0`) | Policy Excl Ins (`w=0/0.1/0.25/0.5/1.0`) | `w=0.25` Diff Excl Ins [95% CI] | Sign p / Wilc p | `w*` Incl -> Excl Ins | Survives at `w=0.25`? |
+|---|---:|---:|---|---:|---:|---:|---:|---:|:---:|
+| `world_p_peaked_5m` | 600 | 40 | `fixed_3wave_even` | 130.33 / 135.32 / 142.80 / 155.28 / 180.24 | 98.08 / 118.53 / 149.19 / 200.29 / 302.50 | **+6.39** [+3.45, +9.32] | 0.0020 / 0.0020 | 0.319 -> **0.209** | **No** (reverses positive) |
+| `world_p_peaked_5m` | 600 | 40 | `flex_60_2wave_shift` | 130.33 / 135.32 / 142.80 / 155.28 / 180.24 | 98.40 / 116.93 / 144.73 / 191.07 / 283.75 | **+1.93** [-1.24, +5.10] | 0.7539 / 0.3750 | 0.363 -> **0.236** | **No** (crosses zero, +1.93) |
+| `world_p_peaked_5m` | 600 | 40 | `smoothed_3wave_even` | 130.33 / 135.32 / 142.80 / 155.28 / 180.24 | 84.17 / 101.75 / 128.12 / 172.06 / 259.95 | **-14.69** [-17.48, -11.90] | 0.0020 / 0.0020 | 0.505 -> **0.367** | **Yes** |
+| `world_p_peaked_5m` | 450 | 40 | `smoothed_3wave_even` | 93.34 / 95.67 / 99.16 / 104.99 / 116.63 | 62.57 / 75.72 / 95.46 / 128.35 / 194.14 | **-3.70** [-6.88, -0.53] | 0.3438 / 0.0645 | 0.330 -> **0.284** | **Yes (t-CI only)**; nonparam p>0.05 |
+| `world_s_spread_30m` | 600 | 40 | `smoothed_3wave_even` | 115.36 / 115.40 / 115.46 / 115.56 / 115.77 | 87.44 / 97.11 / 111.62 / 135.79 / 184.15 | **-3.84** [-7.62, -0.07] | 0.1094 / 0.0488 | 0.305 -> **0.290** | **Yes (t-CI / Wilc)**; Sign p=0.109 |
 
 ### Policy Definitions (Explicit Flexible Share vs Wave Design)
 | Policy Name | Flexible Share | Wave Design |
@@ -233,9 +239,18 @@ In the prior S5a.1 formulation without an explicit gate-queue release model (`c 
 
 ---
 
-## 5. Provenance & 30s EdgeData Visualisation Manifest
+## 5. Conclusion and Limits
+
+- **Conditional Negative Result for Fixed Staggering**: Under our explicit FIFO gate-queue model, assumed corridor demand (`<= 1,440 veh/h`), and non-zero employee waiting cost weights (`w >= 0.25`), fixed staggering does **not** reduce the `System Time Index` in any gate-metered regime (`c = 10` or `c = 20 veh/min`, `0 / 36` cells). Gains appear only at the highest tested gate capacity (`c = 40 veh/min`), where SUMO edge insertion also bottlenecks `705882202#0` (`109.7 m`); once that insertion artifact (`departDelay`) is excluded, fixed 3-wave (`fixed_3wave_even`) and `flex_60_2wave_shift` cease to beat `no_stagger` (`3 / 5` `smoothed_3wave_even` wins survive on t-CI, and only `1 / 5` stays statistically robust on both Sign and Wilcoxon tests).
+- **Why S5b–S5d Were Deliberately Not Built**: Because gate-metered operations (`c = 10` and `c = 20 veh/min`) already bound corridor inflow below intersection saturation, shifting arrivals further adds employee hold delay faster than it saves public road delay—leaving no positive stagger surplus for virtual-sensor forecasting (`S5b–S5c`) or forecast-driven adaptive wave release (`S5d`) to improve upon.
+- **Key Modeling Limits**: (1) All demands, desired-departure distributions, wave definitions, cost weights `w`, and gate service rates `c` are explicit **ASSUMPTIONS**; (2) `DUAROUTER` routes are static with zero en-route diversion; (3) `54 × 5` hypothesis comparisons were conducted without multiple-comparison adjustment; and (4) stability was checked on the `960 / 480` spread composition rather than every `(pulse, policy)` combination.
+
+---
+
+## 6. Provenance & 30s EdgeData Visualisation Manifest
 - **Git Commit**: `1b28e6795e74f06e7f0523ed14641bf7a0af8ebd` (`git_dirty`: `False`)
+- **Excl-Ins Check Script**: `python simulation/stagger/run_s5a2_excl_ins_check.py` (matches S5a.2 deterministically)
 - **Network SHA-256**: `1502ad538acec7c11c57f1bfde28002bcbbdf43a806aa6fd92c72f35fbf3a75f`
-- **Total S5a.2 SUMO Runs**: `720` (2 worlds × 3 pulses × 3 capacities × 4 policies × 10 seeds)
+- **Total S5a.2 SUMO Runs**: `720` (2 worlds × 3 pulses × 3 capacities × 4 policies × 10 seeds) + `80` deterministic Excl-Ins verification runs
 - **30s EdgeData Seed Rule**: Upper median seed sorted by `(corridor_delay_veh_hrs, seed)` at representative `c = 20 veh/min`, written outside committed results to `simulation/stagger/viz_artifacts/`.
 - **One-Command Reproduction**: `python simulation/stagger/run_s5a.py`
