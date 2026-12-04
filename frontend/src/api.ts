@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import {
   User,
   Zone,
@@ -23,17 +24,25 @@ export class ApiHttpError extends Error {
   }
 }
 
-export const API_BASE =
-  (import.meta as any).env?.VITE_API_BASE_URL ||
-  `http://${typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : '127.0.0.1'}:8000/api/v1`;
+const isNonLocalhostOrigin =
+  typeof window !== 'undefined' &&
+  Boolean(window.location.hostname) &&
+  !['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+
+export const API_BASE = isNonLocalhostOrigin
+  ? '/api/v1'
+  : import.meta.env?.VITE_API_BASE_URL || '/api/v1';
 
 export const getFileUrl = (storagePath?: string): string => {
   if (!storagePath) return '';
   if (storagePath.startsWith('http://') || storagePath.startsWith('https://')) {
     return storagePath;
   }
-  const host = typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : '127.0.0.1';
   const cleanPath = storagePath.startsWith('/') ? storagePath.slice(1) : storagePath;
+  if (isNonLocalhostOrigin || API_BASE.startsWith('/')) {
+    return `/${cleanPath}`;
+  }
+  const host = typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : '127.0.0.1';
   return `http://${host}:8000/${cleanPath}`;
 };
 
