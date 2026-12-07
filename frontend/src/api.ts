@@ -24,14 +24,19 @@ export class ApiHttpError extends Error {
   }
 }
 
+const configuredApiBase = import.meta.env?.VITE_API_BASE_URL?.trim();
+
 const isNonLocalhostOrigin =
   typeof window !== 'undefined' &&
   Boolean(window.location.hostname) &&
   !['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
 
-export const API_BASE = isNonLocalhostOrigin
-  ? '/api/v1'
-  : import.meta.env?.VITE_API_BASE_URL || '/api/v1';
+export const API_BASE =
+  import.meta.env?.PROD && configuredApiBase
+    ? configuredApiBase.replace(/\/+$/, '')
+    : isNonLocalhostOrigin
+      ? '/api/v1'
+      : configuredApiBase || '/api/v1';
 
 export const getFileUrl = (storagePath?: string): string => {
   if (!storagePath) return '';
@@ -39,6 +44,10 @@ export const getFileUrl = (storagePath?: string): string => {
     return storagePath;
   }
   const cleanPath = storagePath.startsWith('/') ? storagePath.slice(1) : storagePath;
+  if (API_BASE.startsWith('http://') || API_BASE.startsWith('https://')) {
+    const apiOrigin = API_BASE.replace(/\/api\/v1\/?$/, '');
+    return `${apiOrigin}/${cleanPath}`;
+  }
   if (isNonLocalhostOrigin || API_BASE.startsWith('/')) {
     return `/${cleanPath}`;
   }
