@@ -61,13 +61,13 @@ def _get_engine_and_sessionmaker() -> tuple[Engine, sessionmaker]:
                 pool_pre_ping=True,
                 pool_size=5,
                 max_overflow=10,
-                connect_args={"options": f"-c search_path={LIVE_LAB_SCHEMA},public"},
+                connect_args={"options": f"-c search_path={LIVE_LAB_SCHEMA},public,extensions"},
             )
 
             @event.listens_for(eng, "connect")
             def _set_live_lab_search_path(dbapi_conn, _connection_record):
                 cur = dbapi_conn.cursor()
-                cur.execute(f"SET search_path TO {LIVE_LAB_SCHEMA}, public")
+                cur.execute(f"SET search_path TO {LIVE_LAB_SCHEMA}, public, extensions")
                 cur.close()
                 dbapi_conn.commit()
 
